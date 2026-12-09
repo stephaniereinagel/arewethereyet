@@ -7,7 +7,7 @@ const KEY = "state";
 const MAX_ITEMS = 60;
 const headers = { "content-type": "application/json", "cache-control": "no-store" };
 
-const blank = () => ({ at: 0, hide: {}, add: { s: [], m: [] }, req: [], t: 0 });
+const blank = () => ({ at: 0, hide: {}, add: { s: [], m: [] }, req: [], quiet: false, shut: false, t: 0 });
 const str = (v, n = 80) => String(v == null ? "" : v).slice(0, n);
 const id = (v) => str(v, 40).replace(/[^\w-]/g, "");
 
@@ -54,6 +54,9 @@ function apply(st, o) {
     st.req = st.req.filter((x) => x.id !== k);
   } else if (o.op === "reqclear") {
     st.req = [];
+  } else if (o.op === "flag") {
+    // grown-up switches every tablet follows: quiet time, snack shack closed
+    if (o.f === "quiet" || o.f === "shut") st[o.f] = !!o.v;
   } else if (o.op === "reset") {
     st.hide = {};
     st.add = { s: [], m: [] };
