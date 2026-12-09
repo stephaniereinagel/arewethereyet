@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Are We There Yet?</title>
-<meta name="claude:search" content="Are We There Yet? is a Christmas-themed kid-friendly road trip app for a long family drive from Gravette, Arkansas to Mesa, Arizona. Kids tap big photo and picture buttons to ask for a snack or pick a holiday movie from picture tiles that say their names out loud, and follow a map of the route with fun facts at each stop. Snowy night sky, Christmas lights and a candy-cane progress road with a car moving toward Mesa. Grown-ups can move the car and hide or add snacks and movies, and those changes show on every device with the app open.">
+<meta name="claude:search" content="Are We There Yet? is a Christmas-themed kid-friendly road trip app for a long family drive from Gravette, Arkansas to Mesa, Arizona. Kids tap big photo and picture buttons to ask for a snack or pick a holiday movie from picture tiles that say their names out loud, play picture games like road trip bingo, a scavenger hunt, guess-what riddles and I spy, and follow a map of the route with fun facts at each stop. Snowy night sky, Christmas lights and a candy-cane progress road with a car moving toward Mesa. Grown-ups can move the car and hide or add snacks and movies, and those changes show on every device with the app open.">
 <meta name="theme-color" content="#0b2238">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -144,10 +144,55 @@ main{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px
     <ol class="stops" id="stops"></ol>
     <p class="note">Grown-ups move the car from the Grown-ups menu. Times are driving hours without breaks, roughly.</p>
   </section>
+
+<style>
+.gpick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.gpick button{--c:var(--red);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:100px;border:4px solid var(--c);border-radius:22px;background:var(--card);font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:17px;line-height:1.1;padding:8px 4px}
+.gpick button span{font-size:40px;line-height:1}
+.gpick button[aria-pressed=true]{background:var(--c);color:#fff}
+@media(max-width:560px){.gpick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gbar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.gbar p{margin:0;font-weight:800;color:var(--mute)}
+.gbar .opts{display:flex;gap:8px;flex-wrap:wrap}
+.bingo{display:grid;gap:8px;grid-template-columns:repeat(var(--n),minmax(0,1fr));max-width:600px;margin:0 auto}
+.bcell{position:relative;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:3px solid var(--line);border-radius:18px;background:var(--card);font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:14px;line-height:1.05;padding:4px;text-align:center}
+.bcell .e{font-size:clamp(32px,8vw,58px);line-height:1}
+.bcell.on{border-color:var(--grn);background:#e3f4e8}
+.bcell.on::after{content:"★";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(54px,14vw,96px);color:rgba(200,16,46,.55)}
+:root[data-theme=dark] .bcell.on{background:#1e4a36}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bcell.on{background:#1e4a36}}
+.stars{font-size:22px;letter-spacing:2px;word-break:break-all}
+.hcard{position:relative}
+.hcard small{display:block;font-family:Nunito,system-ui,sans-serif;font-weight:700;font-size:13px;color:var(--mute)}
+.hcard.on{background:#e3f4e8}
+.hcard.on::after{content:"✓";position:absolute;top:6px;right:10px;font-size:30px;color:var(--grn);font-weight:800}
+:root[data-theme=dark] .hcard.on{background:#1e4a36}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hcard.on{background:#1e4a36}}
+.guess,.spy{max-width:560px;margin:0 auto;text-align:center;background:var(--card);border:3px solid var(--line);border-radius:26px;padding:22px 18px}
+.mystery{font-size:120px;line-height:1.1;margin:6px 0}
+.box{display:inline-flex;align-items:center;justify-content:center;width:150px;height:150px;border-radius:24px;background:repeating-linear-gradient(45deg,#c8102e 0 16px,#e8384f 16px 32px);color:#fff;font-family:Fredoka,system-ui,sans-serif;font-size:96px;font-weight:700;box-shadow:inset 0 0 0 8px #f2c14e}
+.clue{font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:clamp(20px,4vw,26px);min-height:2.4em;margin:14px 0}
+.dots{display:flex;justify-content:center;gap:8px;margin-bottom:14px}
+.dots i{width:16px;height:16px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--red)}
+.row2{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.swatch{width:min(220px,60vw);aspect-ratio:1;border-radius:50%;margin:8px auto 14px;border:6px solid var(--line);box-shadow:0 8px 0 rgba(0,0,0,.12)}
+.spy h3{font-size:clamp(28px,6vw,40px);margin-bottom:16px}
+</style>
+  <section class="view" id="v-games" hidden>
+    <div class="hd"><h2 class="xm">Game Time</h2><p>Pick a game to play!</p></div>
+    <div class="gpick" id="gpick">
+      <button data-g="bingo" style="--c:#c8102e"><span>🎯</span>Bingo</button>
+      <button data-g="hunt" style="--c:#1f6b3a"><span>🔎</span>Scavenger Hunt</button>
+      <button data-g="guess" style="--c:#2f7fd6"><span>❓</span>Guess What?</button>
+      <button data-g="spy" style="--c:#a8790a"><span>👀</span>I Spy</button>
+    </div>
+    <div id="game"></div>
+  </section>
 </main>
 
 <style>
-nav{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px max(12px,3vw) max(10px,env(safe-area-inset-bottom));background:var(--card);border-top:4px solid var(--grn)}
+nav{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:8px max(10px,3vw) max(10px,env(safe-area-inset-bottom));background:var(--card);border-top:4px solid var(--grn)}
 nav button{display:flex;flex-direction:column;align-items:center;gap:2px;border:0;border-radius:18px;background:transparent;padding:8px 4px;min-height:64px;font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:17px}
 nav button span{font-size:30px;line-height:1}
 nav button[aria-current=true]{background:var(--red);color:#fff}
@@ -183,6 +228,7 @@ nav button[aria-current=true]{background:var(--red);color:#fff}
 <nav id="nav">
   <button data-v="snacks" aria-current="true"><span>🍪</span>Snacks</button>
   <button data-v="movies"><span>🎬</span>Movies</button>
+  <button data-v="games"><span>🎲</span>Games</button>
   <button data-v="map"><span>🗺️</span>Map</button>
 </nav>
 
@@ -282,6 +328,7 @@ try{SPEAK=localStorage.getItem(K+'-speak')!=='off'}catch(e){}
 function say(t){try{if(!SPEAK||!t||!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.9;u.pitch=1.1;speechSynthesis.speak(u)}catch(e){}}
 function ticket(k,id){
   const x=(k==='s'?snacks():movies()).find(o=>o.id===id);if(!x)return;
+  $('tkk').textContent='To: Mom and Dad 🎁';
   if(x.img)$('tke').innerHTML='<img src="img/'+esc(x.img)+'" alt="">';else if(x.sc)$('tke').innerHTML=scene(x,1);else $('tke').textContent=x.e;
   CUR=x.n;say(x.n);$('tkn').textContent=x.n;
   if(k==='s')$('tkp').textContent='May I please have this snack?';
@@ -334,11 +381,11 @@ function draw(){
 }
 const ro=new ResizeObserver(draw);ro.observe($('mapfig'));
 
-const views=['snacks','movies','map'];
+const views=['snacks','movies','games','map'];
 function go(v){if(views.indexOf(v)<0)v='snacks';
   views.forEach(n=>{$('v-'+n).hidden=n!==v});
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));
-  $('main').scrollTop=0;if(v==='map')draw();
+  $('main').scrollTop=0;if(v==='map')draw();if(v==='games')renderGame();
   try{if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}catch(e){}}
 $('nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)};
 addEventListener('hashchange',()=>go(location.hash.slice(1)));
@@ -426,6 +473,72 @@ $('edok').onclick=()=>{$('edov').hidden=true};
 $('edov').onclick=e=>{if(e.target===$('edov'))$('edov').hidden=true};
 addEventListener('keydown',e=>{if(e.key==='Escape'){$('tkov').hidden=true;$('edov').hidden=true}});
 
+
+/* games: picture-first so kids who can't read can play; everything tapped is read aloud */
+const GK=K+'-games';
+let G={game:'bingo',size:3,card:[],marks:[],hunt:{},gi:0,gc:0,spy:0};
+try{const o=JSON.parse(localStorage.getItem(GK)||'{}');if(o&&typeof o==='object')Object.assign(G,o)}catch(e){}
+const gsave=()=>{try{localStorage.setItem(GK,JSON.stringify(G))}catch(e){}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const SPOT=[['🐄','Cow'],['🐎','Horse'],['🚚','Big truck'],['🚓','Police car'],['🚌','School bus'],['🚂','Train'],['✈️','Airplane'],['🏍️','Motorcycle'],['🚜','Tractor'],['⛽','Gas station'],['🌉','Bridge'],['🛑','Stop sign'],['🇺🇸','Flag'],['🐕','Dog'],['⛰️','Mountain'],['🌵','Cactus'],['🎄','Christmas tree'],['🦌','Deer'],['🐦','Bird'],['🚒','Fire truck'],['🚑','Ambulance'],['🐑','Sheep'],['☁️','Fluffy cloud'],['🌳','Big tree'],['🎅','Santa'],['⛄','Snowman']];
+const HUNT=[['🌾','Welcome to Oklahoma sign','Oklahoma'],['🛢️','Oil pump','Oklahoma and Texas'],['🌬️','Giant wind turbine','Oklahoma and Texas'],['🏙️','Big city','Oklahoma City'],['⭐','Welcome to Texas sign','Texas'],['🐂','Longhorn cow','Texas'],['🚗','Cadillac Ranch painted cars','Near Amarillo'],['🛣️','Route 66 sign','Along the way'],['☀️','Welcome to New Mexico sign','New Mexico'],['⛰️','Big mountains','New Mexico'],['🪨','Red rocks','New Mexico and Arizona'],['🚂','Really long train','Anywhere'],['🌅','Welcome to Arizona sign','Arizona'],['🦖','Dinosaur statue','Holbrook'],['⛺','Teepee motel','Holbrook'],['🌲','Tall pine trees','Payson'],['❄️','Snow','Mountains'],['🌵','Saguaro cactus with arms','Near Mesa']];
+const RID=[
+ ['🐄','a cow',['I live on a farm.','I say moo!','I give you milk to drink.']],
+ ['🦌','a reindeer',['I live where it is very cold.','I have antlers on my head.',"I help pull Santa's sleigh!"]],
+ ['🌵','a cactus',['I live in the desert.','I am green and I hardly need any water.','Ouch! I am covered in spikes.']],
+ ['🚂','a train',['I am very, very long.','I ride on tracks.','I go choo choo!']],
+ ['⛄','a snowman',['I am cold and white.','I have a carrot nose.','If the sun comes out, I melt!']],
+ ['🐧','a penguin',['I am a bird, but I cannot fly.','I love to swim in icy water.','I look like I am wearing a fancy suit.']],
+ ['🎅','Santa',['I have a big white beard.','I wear a red suit.','I bring presents on Christmas Eve!']],
+ ['🚚','a big truck',['I have lots of big wheels.','I carry heavy things.','You see lots of me on the highway.']],
+ ['🐴','a horse',['I have four legs and a long tail.','People ride on my back.','I say neigh!']],
+ ['🎄','a Christmas tree',['I am green and pointy.','People hang lights and ornaments on me.','Presents go under me!']],
+ ['🌙','the moon',['You see me at night.','Sometimes I am round, sometimes I am thin like a smile.','I glow up in the sky.']],
+ ['🐶','a dog',['I wag my tail when I am happy.','I love to play fetch.','I say woof!']],
+ ['🚗','a car',['I have four wheels.','You buckle up when you ride in me.','We are inside one right now!']],
+ ['✈️','an airplane',['I fly high in the sky.','I have wings, but I am not a bird.','People ride in me to go far away.']],
+ ['⭐','a star',['I twinkle at night.','I sit on top of the Christmas tree.','Twinkle, twinkle, little...']],
+ ['🍪','a cookie',['I am sweet and yummy.','Kids leave me out for Santa.','Sometimes I have chocolate chips.']]];
+const SPY=[['red','#e0262f'],['blue','#2f6fe0'],['green','#2e9a4a'],['yellow','#ffd23d'],['orange','#ff8a2f'],['purple','#8a4fd1'],['white','#ffffff'],['black','#1b1b1b'],['brown','#8a5a2b'],['pink','#ff7eb6'],['silver','#c0c4cc']];
+const LINES=n=>{const L=[],r=[...Array(n).keys()];r.forEach(i=>{L.push(r.map(j=>i*n+j));L.push(r.map(j=>j*n+i))});L.push(r.map(j=>j*n+j));L.push(r.map(j=>j*n+n-1-j));return L};
+const wins=()=>LINES(G.size).filter(l=>l.every(i=>G.marks[i])).length;
+function newCard(){G.card=shuffle([...SPOT.keys()]).slice(0,G.size*G.size);G.marks=G.card.map(()=>false);gsave()}
+if(![3,4].includes(G.size))G.size=3;
+if(!Array.isArray(G.card)||G.card.length!==G.size*G.size||G.card.some(i=>!SPOT[i]))newCard();
+if(!G.hunt||typeof G.hunt!=='object')G.hunt={};
+function cheer(head,text,emo,speech){$('tkk').textContent=head;$('tke').textContent=emo;$('tkn').textContent=text;$('tkp').textContent='';CUR=speech;say(speech);$('tkov').hidden=false;$('tkok').focus()}
+function renderGame(){
+  document.querySelectorAll('#gpick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===G.game));
+  const el=$('game');
+  if(G.game==='bingo'){
+    el.innerHTML='<div class="gbar"><p>Spot it out the window, then tap it!</p><div class="opts"><button class="ghost" data-gs="3">Small card</button><button class="ghost" data-gs="4">Big card</button><button class="ghost" data-gnew="1">New card</button></div></div><div class="bingo" style="--n:'+G.size+'">'+G.card.map((k,i)=>'<button class="bcell'+(G.marks[i]?' on':'')+'" data-b="'+i+'"><span class="e">'+SPOT[k][0]+'</span>'+SPOT[k][1]+'</button>').join('')+'</div>';
+  }else if(G.game==='hunt'){
+    const n=HUNT.filter((_,i)=>G.hunt[i]).length;
+    el.innerHTML='<div class="gbar"><p class="stars">'+(n?'⭐'.repeat(n):'Find these on the way to Mesa!')+' <span style="font-size:15px">'+n+' of '+HUNT.length+'</span></p><div class="opts"><button class="ghost" data-hreset="1">Start over</button></div></div><div class="grid">'+HUNT.map((h,i)=>'<button class="item hcard'+(G.hunt[i]?' on':'')+'" style="--c:#1f6b3a" data-h="'+i+'"><span class="e">'+h[0]+'</span>'+h[1]+'<small>'+h[2]+'</small></button>').join('')+'</div>';
+  }else if(G.game==='guess'){
+    const r=RID[G.gi%RID.length],shown=Math.min(G.gc,3),done=G.gc>3;
+    el.innerHTML='<div class="guess">'+(done?'<div class="mystery">'+r[0]+'</div>':'<div class="box">?</div>')+'<div class="dots">'+[0,1,2].map(i=>'<i class="'+(i<shown?'on':'')+'"></i>').join('')+'</div><div class="clue">'+(done?"It's "+r[1]+'!':shown?r[2][shown-1]:'Listen to the clues and guess what I am!')+'</div><div class="row2">'+(done?'<button class="big" data-gq="next">Next one</button>':(shown<3?'<button class="big" data-gq="clue">'+(shown?'Next clue':'First clue')+'</button>':'')+(shown?'<button class="ghost" data-gq="again">🔊 Again</button><button class="ghost" data-gq="show">Show me!</button>':''))+'</div></div>';
+  }else{
+    const c=SPY[G.spy%SPY.length];
+    el.innerHTML='<div class="spy"><h3 class="xm">I spy something '+c[0]+'!</h3><div class="swatch" style="background:'+c[1]+'"></div><div class="row2"><button class="ghost" data-sy="again">🔊 Again</button><button class="big" data-sy="next">New color</button></div></div>';
+  }
+}
+$('gpick').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;G.game=b.dataset.g;gsave();renderGame();say({bingo:'Road trip bingo!',hunt:'Scavenger hunt!',guess:'Guess what I am!',spy:'I spy!'}[G.game]);if(G.game==='spy')say('I spy something '+SPY[G.spy%SPY.length][0]+'!')});
+$('game').addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  if(d.gs){G.size=+d.gs;newCard();renderGame();return}
+  if(d.gnew){newCard();renderGame();say('New card!');return}
+  if(d.b!=null){const i=+d.b,before=wins();G.marks[i]=!G.marks[i];gsave();renderGame();say(SPOT[G.card[i]][1]);if(wins()>before)setTimeout(()=>cheer('You did it!','BINGO!','🎉','Bingo! You got a whole row!'),500);return}
+  if(d.h!=null){const i=+d.h;if(G.hunt[i])delete G.hunt[i];else G.hunt[i]=true;gsave();renderGame();if(G.hunt[i]){say('You found the '+HUNT[i][1]+'!');if(HUNT.every((_,k)=>G.hunt[k]))setTimeout(()=>cheer('Super spotter!','You found them all!','🏆','You found everything! Great job!'),600)}return}
+  if(d.hreset){G.hunt={};gsave();renderGame();return}
+  if(d.gq){const r=RID[G.gi%RID.length];
+    if(d.gq==='clue'){G.gc=Math.min(3,G.gc+1);say(r[2][G.gc-1])}
+    else if(d.gq==='again'){say(r[2][Math.max(0,Math.min(G.gc,3)-1)])}
+    else if(d.gq==='show'){G.gc=4;say("It's "+r[1]+'!')}
+    else if(d.gq==='next'){G.gi=(G.gi+1)%RID.length;G.gc=0;say('Here is a new one. Listen to the clues!')}
+    gsave();renderGame();return}
+  if(d.sy){if(d.sy==='next'){let n;do{n=Math.floor(Math.random()*SPY.length)}while(n===G.spy%SPY.length);G.spy=n;gsave();renderGame()}say('I spy something '+SPY[G.spy%SPY.length][0]+'!')}
+});
 renderSnacks();renderMovies();progress();go(location.hash.slice(1));
 }
 </script>
