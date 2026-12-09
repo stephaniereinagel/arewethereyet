@@ -1,13 +1,32 @@
 # Are We There Yet?
 
-Our Christmas road trip app.
+Our Christmas road trip app for the kids' tablets, for the drive from Gravette, AR to Mesa, AZ. Live at https://arewethereyet-christmas.netlify.app
 
-A kid-friendly road trip app for the tablets: a snack menu, a movie menu and a map of the drive from Gravette, AR to Mesa, AZ.
+Built for preschoolers who can't read yet: big pictures everywhere, and the app says out loud whatever a kid taps.
+
+## What's in it
+
+- **Snack Shack**: photos of the snacks we packed. Tap one to make a ticket for Mom and Dad, or tap 📨 Send to put it on the grown-up's phone. The "I need…" row (potty, tummy hurts, cold, hug, help) is always there, even when snacks are closed.
+- **North Pole Theater**: each movie has its own picture scene, and the name is read aloud when tapped.
+- **Games**: Road Trip Bingo, a Scavenger Hunt for things on our actual route, Guess What? (a 20 Questions game for little kids), I Spy colors, Memory match, Animal Sounds with a quiz, Counting and a Drawing pad.
+- **Map**: the route with landmarks, a family van that moves as we go, and a big "Are we there yet?" button that answers in movies-to-go.
+- **Buddies**: each tablet picks an animal buddy, so orders and stars know who's who. The grown-up's phone picks 🧑 Grown-up.
+
+## Grown-up controls
+
+Press and hold the ⚙️ / "Grown-ups: hold" button (a single tap on the grown-up's phone) to:
+
+- see and clear snack, movie and potty requests
+- give or take stars per buddy (the kid's tablet celebrates)
+- turn on **Quiet time** (every kid tablet shows a calm night screen and goes silent) or close the Snack Shack
+- move the van to where we are, hide snacks or movies that ran out, or add new ones
+- turn talking and sounds on or off for that tablet
+
+## How it works
 
 - `public/index.html` is the whole app.
-- `netlify/functions/trip.mjs` keeps the shared state (where the car is, which snacks and movies are hidden or added) in Netlify Blobs, so a change on one phone shows on every tablet within about 15 seconds.
-- `public/sw.js` saves a copy of the app so it still opens when the hotspot drops.
-
-Grown-ups: press and hold the "Grown-ups: hold" button to move the car and edit the menus.
+- `netlify/functions/trip.mjs` keeps the shared state (where the van is, menus, requests, stars, switches) in Netlify Blobs. Every device checks in every 10 seconds.
+- `public/sw.js` saves a copy of the app and the snack photos so it still opens when the hotspot drops.
+- Game progress (bingo card, scavenger hunt stars) stays on each tablet.
 
 Deploys on Netlify with no build step: publish directory `public`, functions in `netlify/functions`.
