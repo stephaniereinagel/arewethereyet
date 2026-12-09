@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Are We There Yet?</title>
-<meta name="claude:search" content="Are We There Yet? is a Christmas-themed kid-friendly road trip app for a long family drive from Gravette, Arkansas to Mesa, Arizona. Kids tap big photo and picture buttons to ask for a snack or pick a holiday movie from picture tiles that say their names out loud, play picture games like road trip bingo, a scavenger hunt, guess-what riddles, I spy, memory match, animal sounds, counting and drawing, and follow a map of the route with fun facts at each stop. Snowy night sky, Christmas lights and a candy-cane progress road with a car moving toward Mesa. Grown-ups can move the car and hide or add snacks and movies, and those changes show on every device with the app open.">
+<meta name="claude:search" content="Are We There Yet? is a Christmas-themed kid-friendly road trip app for a long family drive from Gravette, Arkansas to Mesa, Arizona. Kids pick an animal buddy, tap big photo and picture buttons to ask for a snack or a potty break or pick a holiday movie from picture tiles that say their names out loud, play picture games like road trip bingo, a scavenger hunt, guess-what riddles, I spy, memory match, animal sounds, counting and drawing, and follow a map of the route with fun facts at each stop. Snowy night sky, Christmas lights and a candy-cane progress road with a car moving toward Mesa. Grown-ups can move the car and hide or add snacks and movies, and those changes show on every device with the app open.">
 <meta name="theme-color" content="#0b2238">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -74,7 +74,7 @@ header>svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:55%;point
   <div class="top">
     <h1 class="xm">Are We There Yet?</h1>
     <button class="togo" id="togo" aria-label="Are we there yet? Tap to hear how much longer">🙋 <span id="togot">About 18 hours to go</span></button>
-    <button class="buddy" id="buddy" aria-label="Pick your buddy"><span id="bud">🙂</span></button>
+    <button class="buddy" id="buddy" aria-label="Pick your buddy"><span id="bud">🙂</span><i id="budst" hidden></i></button>
     <button class="gu" id="gu" aria-label="Grown-ups: press and hold to edit menus"><span class="lg">Grown-ups: hold</span><span class="sm">⚙️</span><b class="badge" id="badge" hidden></b></button>
   </div>
   <div class="road"><div class="tar"></div><div class="fill" id="fill"></div><div id="ticks"></div><div class="car" id="car"><svg viewBox="0 0 64 40" class="van" aria-hidden="true"><path d="M12 9.5Q12 6 18 5L36 3.5Q38 6 36 9.5z" fill="#2e8f52"/><rect x="36" y="5.2" width="4" height="2.6" fill="#7a4a2a"/><path d="M20 4.2v6M29 3.6v6.4" stroke="#f2c14e" stroke-width="1.2"/><path d="M6 31V16q0-6 6-6h30q4 0 7 3l9 9q2 2 2 5v4z" fill="#c8102e"/><path d="M14 13h10v8H12v-6q0-2 2-2z" fill="#cdeeff"/><rect x="27" y="13" width="11" height="8" rx="1" fill="#cdeeff"/><path d="M41 13h2q2 0 4 2l5 6H41z" fill="#cdeeff"/><rect x="6" y="24" width="54" height="2.2" fill="#fff" opacity=".85"/><rect x="56.5" y="27" width="3.5" height="2.4" rx="1" fill="#ffd23d"/><circle cx="17" cy="32" r="5.6" fill="#222"/><circle cx="17" cy="32" r="2.3" fill="#d6d6d6"/><circle cx="47" cy="32" r="5.6" fill="#222"/><circle cx="47" cy="32" r="2.3" fill="#d6d6d6"/></svg></div></div>
@@ -135,6 +135,18 @@ body.net nav{padding-bottom:calc(max(10px,env(safe-area-inset-bottom)) + 34px)}
 .moon{width:120px;height:120px;border-radius:50%;margin:0 auto 18px;box-shadow:-26px 10px 0 0 #ffe9a8;transform:translateX(13px)}
 .quiet h2{font-size:clamp(44px,9vw,64px);color:#ffe9a8}.quiet p{font-size:22px;font-weight:700;line-height:1.4}
 .qgu{position:absolute;right:16px;bottom:16px;width:48px;height:48px;border-radius:50%;border:2px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:20px;opacity:.5;touch-action:none;-webkit-user-select:none;user-select:none}
+.needs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.needs button{display:flex;flex-direction:column;align-items:center;gap:4px;border:4px solid #2f7fd6;border-radius:22px;background:var(--card);padding:10px 4px;min-height:104px;font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:16px;line-height:1.1;box-shadow:0 4px 0 #2f7fd6}
+.needs button span{font-size:42px;line-height:1}
+.needs button:active{transform:translateY(3px);box-shadow:0 1px 0 #2f7fd6}
+@media(max-width:560px){.needs{gap:6px}.needs button{min-height:86px;font-size:12px;border-width:3px;border-radius:16px}.needs button span{font-size:32px}}
+.stars-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:8px}
+.stg{display:flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:16px;padding:6px 8px;background:var(--card)}
+.stg .w{font-size:28px}.stg b{flex:1;font-weight:800;font-size:16px;white-space:nowrap}
+.stg button{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:var(--bg);font-size:18px;font-weight:800;color:var(--ink)}
+.stg button.plus{background:#ffd23d;border-color:#e0b020;color:#231512}
+.buddy{position:relative}.buddy i{position:absolute;bottom:-6px;right:-8px;min-width:22px;height:22px;border-radius:11px;background:#ffd23d;color:#231512;font:800 12px/22px Nunito,system-ui,sans-serif;font-style:normal;padding:0 4px;box-shadow:0 1px 0 rgba(0,0,0,.3)}
+.mystars{font-size:26px;margin:-4px 0 12px;min-height:1em;word-break:break-all}
 .closed{text-align:center;padding:36px 16px;border:4px dashed var(--line);border-radius:28px;margin-top:14px}
 .closed div{font-size:90px;line-height:1}.closed h3{font-size:32px;margin:12px 0 6px;color:var(--red)}.closed p{margin:0;font-weight:700;color:var(--mute)}
 .pick{width:100%;max-width:620px;max-height:90%;overflow-y:auto;background:#fffaf3;color:#231512;border-radius:28px;padding:22px;text-align:center}
@@ -152,6 +164,7 @@ body.net nav{padding-bottom:calc(max(10px,env(safe-area-inset-bottom)) + 34px)}
 <main id="main">
   <section class="view" id="v-snacks">
     <div class="hd"><h2 class="xm">Santa's Snack Shack</h2><p>Tap a snack, then show a grown-up!</p></div>
+    <h3 class="cat f" style="color:#2f7fd6">I need…</h3><div class="needs" id="needs"></div>
     <div id="snackList"></div>
     <p class="note">Grown-ups: hide a snack when it runs out, or add more.</p>
   </section>
@@ -305,13 +318,14 @@ nav button[aria-current=true]{background:var(--red);color:#fff}
 <div class="ov" id="tkov" hidden><div class="tk" role="dialog" aria-modal="true" aria-labelledby="tkn"><div class="k" id="tkk">To: Mom and Dad 🎁</div><div class="e" id="tke"></div><h2 class="f" id="tkn"></h2><p id="tkp"></p><div class="tkb"><button class="ghost hear" id="tksay" aria-label="Say the name again">🔊</button><button class="big send" id="tksend" hidden>📨 Send</button><button class="big" id="tkok">Got it!</button></div></div></div>
 
 <div class="quiet" id="quiet" hidden><div class="qsky"></div><div class="qin"><div class="moon"></div><h2 class="xm">Quiet time</h2><p>Close your eyes and rest.<br>We will play again soon. 💤</p></div><button class="qgu" id="qgu" aria-label="Grown-ups: press and hold">⚙️</button></div>
-<div class="ov" id="budov" hidden><div class="pick" role="dialog" aria-modal="true" aria-labelledby="budh"><h2 class="xm" id="budh">Who is playing?</h2><p>Tap your buddy!</p><div class="buds" id="buds"></div><button class="ghost" id="budx">Not now</button></div></div>
+<div class="ov" id="budov" hidden><div class="pick" role="dialog" aria-modal="true" aria-labelledby="budh"><h2 class="xm" id="budh">Who is playing?</h2><p>Tap your buddy!</p><div class="mystars" id="mystars"></div><div class="buds" id="buds"></div><button class="ghost" id="budx">Not now</button></div></div>
 <div class="ov" id="edov" hidden><div class="ed" role="dialog" aria-modal="true" aria-labelledby="edh">
   <h2 class="f" id="edh" tabindex="-1">Grown-up menu</h2>
   <div class="sync" id="sync">Checking sync…</div>
-  <div id="ordbox" hidden><h3 class="f">Snack and movie orders</h3><div id="orders"></div></div>
+  <div id="ordbox" hidden><h3 class="f">Orders and needs</h3><div id="orders"></div></div>
   <label class="row spk"><input type="checkbox" id="spk" checked> Talk out loud on this tablet</label>
   <label class="row spk"><input type="checkbox" id="snd" checked> Play happy sounds on this tablet</label>
+  <h3 class="f">Give stars ⭐</h3><div class="stars-g" id="starsg"></div>
   <h3 class="f">Switches for every tablet</h3>
   <div class="flags"><button class="flag" id="fq" aria-pressed="false"><span>😴</span>Quiet time</button><button class="flag" id="fs" aria-pressed="false"><span>🚫</span>Snack Shack closed</button></div>
   <h3 class="f">Where are we now?</h3><div class="where" id="where"></div>
@@ -441,25 +455,42 @@ function howLong(){$('tksend').hidden=true;
   say(CUR);$('tkov').hidden=false;$('tkok').focus();
 }
 $('togo').onclick=howLong;$('ask2').onclick=howLong;
+const NEEDS=[['🚽','Potty','a potty break'],['🤢','Tummy hurts','help, my tummy hurts'],['🥶','Cold','a blanket'],['🤗','Hug','a hug'],['😢','Help','help']];
+let STARS={};
+const NK='need-';
 const BUD=[['🦊','Fox'],['🐻','Bear'],['🐰','Bunny'],['🐸','Frog'],['🦁','Lion'],['🐧','Penguin'],['🦄','Unicorn'],['🐶','Puppy'],['🐱','Kitty'],['🐵','Monkey'],['🧑','Grown-up']];
 const GROWN=BUD.length-1;
 let ME=-1,MINE={},SEEN={},CURT=null;S.req=[];
 try{ME=parseInt(localStorage.getItem(K+'-buddy'),10);if(!(ME>=0&&ME<BUD.length))ME=-1;MINE=JSON.parse(localStorage.getItem(K+'-mine')||'{}')||{}}catch(e){}
 const saveMine=()=>{try{localStorage.setItem(K+'-mine',JSON.stringify(MINE))}catch(e){}};
-function showBud(){$('bud').textContent=ME>=0?BUD[ME][0]:'🙂';$('buddy').setAttribute('aria-label',ME>=0?'Your buddy is '+BUD[ME][1]+'. Tap to change.':'Pick your buddy')}
-function pickBud(){$('buds').innerHTML=BUD.map((b,i)=>'<button data-bud="'+i+'" aria-pressed="'+(i===ME)+'"><span>'+b[0]+'</span>'+b[1]+'</button>').join('');$('budov').hidden=false;say('Who is playing? Tap your buddy!')}
+function showBud(){const n=ME>=0&&ME!==GROWN?(STARS[ME]||0):0;$('budst').hidden=!n;$('budst').textContent='⭐'+n;$('bud').textContent=ME>=0?BUD[ME][0]:'🙂';$('buddy').setAttribute('aria-label',ME>=0?'Your buddy is '+BUD[ME][1]+'. Tap to change.':'Pick your buddy')}
+function pickBud(){const n=ME>=0&&ME!==GROWN?(STARS[ME]||0):0;$('mystars').textContent=n?BUD[ME][1]+' has '+n+' star'+(n>1?'s':'')+'! '+'⭐'.repeat(Math.min(n,30)):'';$('buds').innerHTML=BUD.map((b,i)=>'<button data-bud="'+i+'" aria-pressed="'+(i===ME)+'"><span>'+b[0]+'</span>'+b[1]+'</button>').join('');$('budov').hidden=false;say('Who is playing? Tap your buddy!')}
 $('buddy').onclick=pickBud;
 $('budx').onclick=()=>{$('budov').hidden=true};
 $('buds').addEventListener('click',e=>{const b=e.target.closest('[data-bud]');if(!b)return;ME=+b.dataset.bud;try{localStorage.setItem(K+'-buddy',String(ME))}catch(x){}showBud();renderOrders();renderFlags();beep('yes');say(ME===GROWN?'Hi, grown-up! Snack orders will show up here.':'Hi, '+BUD[ME][1]+'!');setTimeout(()=>{$('budov').hidden=true},700)});
+function renderStars(){
+  $('starsg').innerHTML=BUD.slice(0,GROWN).map((b,i)=>'<div class="stg"><span class="w">'+b[0]+'</span><b>⭐ '+(STARS[i]||0)+'</b><button data-st="'+i+'" data-sd="-1" aria-label="Take a star from '+b[1]+'">−</button><button class="plus" data-st="'+i+'" data-sd="1" aria-label="Give '+b[1]+' a star">+</button></div>').join('');
+}
+function setStars(o,speak){
+  const before=ME>=0&&ME!==GROWN?(STARS[ME]||0):0;STARS={};Object.keys(o||{}).forEach(k=>{const n=parseInt(o[k],10);if(n>0&&+k>=0&&+k<GROWN)STARS[+k]=Math.min(999,n)});
+  const now=ME>=0&&ME!==GROWN?(STARS[ME]||0):0;showBud();renderStars();
+  if(speak&&now>before){beep('win');confetti();say('Yay! Mom and Dad gave you a star! You have '+now+' star'+(now>1?'s':'')+'!')}
+}
+$('starsg').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;const w=+b.dataset.st,d=+b.dataset.sd,o=Object.assign({},STARS);o[w]=Math.max(0,(o[w]||0)+d);setStars(o,false);beep(d>0?'yes':'tap');send({op:'star',w:w,d:d})});
+$('needs').innerHTML=NEEDS.map((n,i)=>'<button data-need="'+i+'"><span>'+n[0]+'</span>'+n[1]+'</button>').join('');
+$('needs').addEventListener('click',e=>{const b=e.target.closest('[data-need]');if(!b)return;tapFx(b);const n=NEEDS[+b.dataset.need];
+  $('tkk').textContent=ME>=0&&ME!==GROWN?BUD[ME][0]+' '+BUD[ME][1]+' needs…':'To: Mom and Dad 🎁';$('tke').textContent=n[0];$('tkn').textContent=n[1];
+  $('tkp').textContent=MODE==='local'?'Show this to Mom or Dad!':'Tap Send so Mom and Dad know!';CUR='I need '+n[2];say(CUR);beep('tap');
+  CURT={k:'h',id:NK+b.dataset.need,n:n[2],e:n[0],img:''};$('tksend').hidden=MODE==='local'||ME===GROWN;$('tkov').hidden=false;$('tkok').focus()});
 function renderOrders(){
-  const R=S.req||[],g=ME===GROWN;
+  const R=(S.req||[]).slice().sort((a,b)=>(b.k==='h')-(a.k==='h')||a.t-b.t),g=ME===GROWN;
   $('badge').hidden=!(g&&R.length);$('badge').textContent=R.length;
   $('ordbox').hidden=!R.length&&!g;
-  $('orders').innerHTML=R.length?R.map(r=>'<div class="ord"><span class="who">'+(BUD[r.w]?BUD[r.w][0]:'🙂')+'</span>'+(r.img?'<img src="img/'+esc(r.img)+'" alt="">':'<span class="em">'+esc(r.e)+'</span>')+'<b>'+esc(BUD[r.w]?BUD[r.w][1]:'Someone')+' wants '+esc(r.n)+'</b><button data-done="'+esc(r.id)+'">✓ Done</button></div>').join('')+'<p style="margin:10px 0 0"><button class="ghost" data-done="*">Clear all</button></p>':'<p style="color:var(--mute);margin:4px 0">No orders right now. When a kid taps 📨 Send, it shows up here.</p>';
+  $('orders').innerHTML=R.length?R.map(r=>'<div class="ord"><span class="who">'+(BUD[r.w]?BUD[r.w][0]:'🙂')+'</span>'+(r.img?'<img src="img/'+esc(r.img)+'" alt="">':'<span class="em">'+esc(r.e)+'</span>')+'<b>'+esc(BUD[r.w]?BUD[r.w][1]:'Someone')+(r.k==='h'?' needs ':' wants ')+esc(r.n)+'</b><button data-done="'+esc(r.id)+'">✓ Done</button></div>').join('')+'<p style="margin:10px 0 0"><button class="ghost" data-done="*">Clear all</button></p>':'<p style="color:var(--mute);margin:4px 0">Nothing right now. When a kid taps 📨 Send on a snack, movie or potty break, it shows up here.</p>';
 }
 function onReq(list){
   const ids={};(list||[]).forEach(r=>{ids[r.id]=1});
-  if(ME===GROWN)(list||[]).forEach(r=>{if(!SEEN[r.id]&&r.t>Date.now()-10*60e3){beep('yes');say((BUD[r.w]?BUD[r.w][1]:'Someone')+' wants '+r.n)}});
+  if(ME===GROWN)(list||[]).forEach(r=>{if(!SEEN[r.id]&&r.t>Date.now()-10*60e3){beep('yes');say((BUD[r.w]?BUD[r.w][1]:'Someone')+(r.k==='h'?' needs ':' wants ')+r.n)}});
   Object.keys(MINE).forEach(id=>{if(SEEN[id]&&!ids[id]){beep('yes');say('Mom and Dad saw your order for '+MINE[id]+'!');delete MINE[id];saveMine()}});
   SEEN=ids;S.req=list||[];renderOrders();
 }
@@ -571,6 +602,7 @@ function dbOp(o){
   else if(o.op==='hide'){if(o.off)put('hidden/'+o.id,{id:o.id,off:true});else del('hidden/'+o.id)}
   else if(o.op==='add')put('custom/'+o.item.id,Object.assign({k:o.k},o.item));
   else if(o.op==='del'){del('custom/'+o.id);del('hidden/'+o.id)}
+  else if(o.op==='star')put('stars/'+o.w,{w:o.w,n:STARS[o.w]||0});
   else if(o.op==='flag')put('trip/flags',{quiet:o.f==='quiet'?!!o.v:FL.quiet,shut:o.f==='shut'?!!o.v:FL.shut});
   else if(o.op==='req')put('req/'+o.r.id,o.r);
   else if(o.op==='reqdone')del('req/'+o.id);
@@ -585,7 +617,8 @@ function applyRemote(st){
   const h={};if(st.hide&&typeof st.hide==='object')Object.keys(st.hide).forEach(id=>{if(st.hide[id])h[String(id)]=true});S.hide=h;
   const A=st.add||{};S.add={s:(Array.isArray(A.s)?A.s:[]).map(cleanS).filter(Boolean),m:(Array.isArray(A.m)?A.m:[]).map(cleanM).filter(Boolean)};
   setFlags({quiet:st.quiet,shut:st.shut},true);
-  onReq((Array.isArray(st.req)?st.req:[]).filter(r=>r&&r.id&&r.n).map(r=>({id:String(r.id),w:r.w|0,k:r.k==='m'?'m':'s',n:String(r.n),e:String(r.e||''),img:/^[\w.-]+$/.test(r.img||'')?r.img:'',t:+r.t||0})));
+  setStars(st.stars,true);
+  onReq((Array.isArray(st.req)?st.req:[]).filter(r=>r&&r.id&&r.n).map(r=>({id:String(r.id),w:r.w|0,k:r.k==='m'?'m':r.k==='h'?'h':'s',n:String(r.n),e:String(r.e||''),img:/^[\w.-]+$/.test(r.img||'')?r.img:'',t:+r.t||0})));
   save();progress();all();
 }
 async function poll(){
@@ -615,8 +648,9 @@ if(inClaude){
       DB=db;MODE='db';syncMsg(true,ON);
       db.doc('trip/state').onSnapshot(s=>{if(!s.exists)return;S.at=Math.min(ST.length-1,Math.max(0,s.data().at|0));save();progress()},fail);
       db.collection('hidden').onSnapshot(q=>{if(q.metadata&&q.metadata.fromCache&&!q.docs.length)return;const h={};q.docs.forEach(d=>{const x=d.data();if(x&&x.off)h[String(x.id||d.id)]=true});S.hide=h;save();all()},fail);
+      db.collection('stars').onSnapshot(q=>{if(q.metadata&&q.metadata.fromCache&&!q.docs.length)return;const o={};q.docs.forEach(d=>{const v=d.data();if(v&&v.w!=null)o[v.w]=v.n|0});setStars(o,true)},fail);
       db.doc('trip/flags').onSnapshot(s=>{if(!s.exists)return;const v=s.data()||{};setFlags({quiet:v.quiet,shut:v.shut},true)},fail);
-      db.collection('req').onSnapshot(q=>{if(q.metadata&&q.metadata.fromCache&&!q.docs.length)return;onReq(q.docs.map(d=>d.data()).filter(r=>r&&r.id&&r.n).sort((a,b)=>(a.t||0)-(b.t||0)).map(r=>({id:String(r.id),w:r.w|0,k:r.k==='m'?'m':'s',n:String(r.n),e:String(r.e||''),img:/^[\w.-]+$/.test(r.img||'')?r.img:'',t:+r.t||0})))},fail);
+      db.collection('req').onSnapshot(q=>{if(q.metadata&&q.metadata.fromCache&&!q.docs.length)return;onReq(q.docs.map(d=>d.data()).filter(r=>r&&r.id&&r.n).sort((a,b)=>(a.t||0)-(b.t||0)).map(r=>({id:String(r.id),w:r.w|0,k:r.k==='m'?'m':r.k==='h'?'h':'s',n:String(r.n),e:String(r.e||''),img:/^[\w.-]+$/.test(r.img||'')?r.img:'',t:+r.t||0})))},fail);
       db.collection('custom').onSnapshot(q=>{if(q.metadata&&q.metadata.fromCache&&!q.docs.length)return;const a={s:[],m:[]};
         q.docs.map(d=>d.data()).filter(x=>x&&x.n&&x.id).sort((x,y)=>(x.t||0)-(y.t||0)).forEach(x=>{if(x.k==='m')a.m.push(cleanM(x));else a.s.push(cleanS(x))});
         S.add=a;save();all()},fail);
@@ -745,7 +779,7 @@ $('game').addEventListener('click',e=>{
   if(d.pclear){PAD.img=null;beep('tap');renderGame();return}
   if(d.sy){if(d.sy==='next'){let n;do{n=Math.floor(Math.random()*SPY.length)}while(n===G.spy%SPY.length);G.spy=n;gsave();renderGame()}say('I spy something '+SPY[G.spy%SPY.length][0]+'!')}
 });
-showBud();renderOrders();
+showBud();renderOrders();renderStars();
 renderSnacks();renderMovies();progress();go(location.hash.slice(1));
 if(ME<0)setTimeout(pickBud,700);
 }

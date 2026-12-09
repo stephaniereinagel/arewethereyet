@@ -7,7 +7,7 @@ const KEY = "state";
 const MAX_ITEMS = 60;
 const headers = { "content-type": "application/json", "cache-control": "no-store" };
 
-const blank = () => ({ at: 0, hide: {}, add: { s: [], m: [] }, req: [], quiet: false, shut: false, t: 0 });
+const blank = () => ({ at: 0, hide: {}, add: { s: [], m: [] }, req: [], stars: {}, quiet: false, shut: false, t: 0 });
 const str = (v, n = 80) => String(v == null ? "" : v).slice(0, n);
 const id = (v) => str(v, 40).replace(/[^\w-]/g, "");
 
@@ -46,7 +46,7 @@ function apply(st, o) {
   } else if (o.op === "req") {
     // a kid's snack or movie request, shown on the grown-up's phone until marked done
     const r = o.r || {};
-    const it = { id: id(r.id), w: Math.max(0, Math.min(20, parseInt(r.w, 10) || 0)), k: r.k === "m" ? "m" : "s", i: id(r.i), n: str(r.n), e: str(r.e, 8), img: str(r.img, 40).replace(/[^\w.-]/g, ""), t: Number(r.t) || Date.now() };
+    const it = { id: id(r.id), w: Math.max(0, Math.min(20, parseInt(r.w, 10) || 0)), k: r.k === "m" ? "m" : r.k === "h" ? "h" : "s", i: id(r.i), n: str(r.n), e: str(r.e, 8), img: str(r.img, 40).replace(/[^\w.-]/g, ""), t: Number(r.t) || Date.now() };
     if (!it.id || !it.n) return;
     st.req = st.req.filter((x) => x.id !== it.id).concat(it).slice(-40);
   } else if (o.op === "reqdone") {
@@ -54,6 +54,11 @@ function apply(st, o) {
     st.req = st.req.filter((x) => x.id !== k);
   } else if (o.op === "reqclear") {
     st.req = [];
+  } else if (o.op === "star") {
+    // stars a grown-up gives a kid's buddy; never below zero
+    const w = String(Math.max(0, Math.min(20, parseInt(o.w, 10) || 0)));
+    const n = Math.max(0, Math.min(999, (st.stars[w] || 0) + (o.d < 0 ? -1 : 1)));
+    st.stars[w] = n;
   } else if (o.op === "flag") {
     // grown-up switches every tablet follows: quiet time, snack shack closed
     if (o.f === "quiet" || o.f === "shut") st[o.f] = !!o.v;
@@ -70,6 +75,7 @@ export default async (req) => {
   st.hide = st.hide && typeof st.hide === "object" ? st.hide : {};
   st.add = { s: (st.add && st.add.s) || [], m: (st.add && st.add.m) || [] };
   st.req = Array.isArray(st.req) ? st.req : [];
+  st.stars = st.stars && typeof st.stars === "object" ? st.stars : {};
 
   if (req.method === "GET") return new Response(JSON.stringify(st), { headers });
   if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
