@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Are We There Yet?</title>
-<meta name="claude:search" content="Are We There Yet? is a Christmas-themed kid-friendly road trip app for a long family drive from Gravette, Arkansas to Mesa, Arizona. Kids tap big picture buttons to ask for a snack or pick a holiday movie, and follow a map of the route with fun facts at each stop. Snowy night sky, Christmas lights and a candy-cane progress road with a car moving toward Mesa. Grown-ups can move the car and hide or add snacks and movies, and those changes show on every device with the app open.">
+<meta name="claude:search" content="Are We There Yet? is a Christmas-themed kid-friendly road trip app for a long family drive from Gravette, Arkansas to Mesa, Arizona. Kids tap big photo and picture buttons to ask for a snack or pick a holiday movie, and follow a map of the route with fun facts at each stop. Snowy night sky, Christmas lights and a candy-cane progress road with a car moving toward Mesa. Grown-ups can move the car and hide or add snacks and movies, and those changes show on every device with the app open.">
 <meta name="theme-color" content="#0b2238">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -86,6 +86,10 @@ main{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px
 .item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:150px;padding:14px 8px;border-radius:24px;border:4px solid var(--c);background:var(--card);box-shadow:0 5px 0 var(--c);text-align:center;font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:19px;line-height:1.1;transition:transform .12s}
 .item:active{transform:translateY(4px);box-shadow:0 1px 0 var(--c)}
 .item .e{font-size:56px;line-height:1}
+.item .ph{display:block;height:104px;max-width:100%;object-fit:contain;border-radius:12px}
+.tk .e img{display:block;margin:0 auto;max-height:190px;max-width:80%;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.ed .th{width:36px;height:36px;object-fit:cover;border-radius:8px}
+.ed .th.em{display:inline-block;width:36px;font-size:24px;text-align:center}
 .mgrid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
 .mv{padding:0;overflow:hidden;justify-content:flex-start;gap:0}
 .mv .e{display:flex;align-items:center;justify-content:center;width:100%;height:112px;background:var(--c);font-size:64px}
@@ -189,20 +193,20 @@ nav button[aria-current=true]{background:var(--red);color:#fff}
 const K='roadtrip-mesa-v1';
 const CAT={'Fruit and pouches':'#1f8a4c','Crunchy':'#e8742c','Protein':'#c8102e','Sweet':'#a8790a','Drinks':'#2f7fd6'};
 const SN=[
- {id:'banana',e:'🍌',n:'Banana',c:'Fruit and pouches'},
+ {id:'banana',img:'banana.jpg',e:'🍌',n:'Banana',c:'Fruit and pouches'},
  {id:'orange',e:'🍊',n:'Orange',c:'Fruit and pouches'},
  {id:'apple',e:'🍎',n:'Apple',c:'Fruit and pouches'},
- {id:'applesauce',e:'🍏',n:'Applesauce pouch',c:'Fruit and pouches'},
- {id:'yog-straw',e:'🍓',n:'Strawberry yogurt pouch',c:'Fruit and pouches'},
- {id:'yog-sb',e:'🍓🍌',n:'Strawberry banana yogurt pouch',c:'Fruit and pouches'},
+ {id:'applesauce',img:'applesauce.jpg',e:'🍏',n:'Applesauce pouch',c:'Fruit and pouches'},
+ {id:'yog-straw',img:'yog-straw.jpg',e:'🍓',n:'Strawberry yogurt pouch',c:'Fruit and pouches'},
+ {id:'yog-sb',img:'yog-sb.jpg',e:'🍓🍌',n:'Strawberry banana yogurt pouch',c:'Fruit and pouches'},
  {id:'carrots',e:'🥕',n:'Baby carrots',c:'Crunchy'},
- {id:'dor-nacho',e:'🔺',n:'Nacho Cheese Doritos',c:'Crunchy',col:'#d62828'},
- {id:'dor-ranch',e:'😎',n:'Cool Ranch Doritos',c:'Crunchy',col:'#1e6fd9'},
- {id:'cheetos',e:'☁️',n:'Cheetos Puffs',c:'Crunchy',col:'#f28c1b'},
- {id:'cheese',e:'🧀',n:'String cheese',c:'Protein'},
- {id:'beef',e:'🥩',n:'Beef stick',c:'Protein'},
- {id:'granola',e:'🍫',n:'Chocolate chip granola bar',c:'Sweet'},
- {id:'juice',e:'🧃',n:'Apple juice',c:'Drinks'},
+ {id:'dor-nacho',img:'dor-nacho.jpg',e:'🔺',n:'Nacho Cheese Doritos',c:'Crunchy',col:'#d62828'},
+ {id:'dor-ranch',img:'dor-ranch.jpg',e:'😎',n:'Cool Ranch Doritos',c:'Crunchy',col:'#1e6fd9'},
+ {id:'cheetos',img:'cheetos.jpg',e:'☁️',n:'Cheetos Puffs',c:'Crunchy',col:'#f28c1b'},
+ {id:'cheese',img:'cheese.jpg',e:'🧀',n:'String cheese',c:'Protein'},
+ {id:'beef',img:'beef.jpg',e:'🥩',n:'Beef stick',c:'Protein'},
+ {id:'granola',img:'granola.jpg',e:'🍫',n:'Chocolate chip granola bar',c:'Sweet'},
+ {id:'juice',img:'juice.jpg',e:'🧃',n:'Apple juice',c:'Drinks'},
  {id:'water',e:'💧',n:'Water',c:'Drinks'}];
 const MG=['The Grinch','Charlie Brown','Barbie','Christmas Classics','More movies'];
 const MV=[
@@ -245,12 +249,13 @@ const $=id=>document.getElementById(id);
 const snacks=()=>SN.concat(S.add.s), movies=()=>MV.concat(S.add.m);
 const len=m=>{if(!m)return '';const h=Math.floor(m/60),r=m%60;return 'About '+(h?h+' hr ':'')+(r?r+' min':'')};
 
+const pic=(x,c)=>x.img?'<img class="'+(c||'ph')+'" src="img/'+esc(x.img)+'" alt="">':'<span class="'+(c?c+' em':'e')+'">'+esc(x.e)+'</span>';
 function renderSnacks(){
   const list=snacks().filter(x=>!S.hide[x.id]);
   if(!list.length){$('snackList').innerHTML='<div class="empty">The Snack Shack is empty! Grown-ups can add snacks.</div>';return}
   $('snackList').innerHTML=Object.keys(CAT).map(c=>{
     const it=list.filter(x=>x.c===c);if(!it.length)return '';
-    return '<h3 class="cat f" style="color:'+CAT[c]+'">'+c+'</h3><div class="grid">'+it.map(x=>'<button class="item" style="--c:'+esc(x.col||CAT[c])+'" data-k="s" data-id="'+esc(x.id)+'"><span class="e">'+esc(x.e)+'</span>'+esc(x.n)+'</button>').join('')+'</div>'}).join('');
+    return '<h3 class="cat f" style="color:'+CAT[c]+'">'+c+'</h3><div class="grid">'+it.map(x=>'<button class="item" style="--c:'+esc(x.col||CAT[c])+'" data-k="s" data-id="'+esc(x.id)+'">'+pic(x)+esc(x.n)+'</button>').join('')+'</div>'}).join('');
 }
 function renderMovies(){
   const list=movies().filter(x=>!S.hide[x.id]);
@@ -261,7 +266,7 @@ function renderMovies(){
 }
 function ticket(k,id){
   const x=(k==='s'?snacks():movies()).find(o=>o.id===id);if(!x)return;
-  $('tke').textContent=x.e;$('tkn').textContent=x.n;
+  if(x.img)$('tke').innerHTML='<img src="img/'+esc(x.img)+'" alt="">';else $('tke').textContent=x.e;$('tkn').textContent=x.n;
   if(k==='s')$('tkp').textContent='May I please have this snack?';
   else $('tkp').textContent=x.m?'Can we watch this next? We will drive about '+Math.max(10,Math.round(x.m/60*MPH/10)*10)+' miles while it plays.':'Can we watch this next?';
   $('tkov').hidden=false;$('tkok').focus();
@@ -327,7 +332,7 @@ gu.addEventListener('pointerdown',e=>{e.preventDefault();gu.classList.add('hold'
 gu.addEventListener('contextmenu',e=>e.preventDefault());
 gu.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEd()}});
 $('aSc').innerHTML=Object.keys(CAT).map(c=>'<option>'+c+'</option>').join('');
-function rowsFor(list,custom){return list.map(x=>'<label class="row"><input type="checkbox" data-h="'+esc(x.id)+'"'+(S.hide[x.id]?'':' checked')+'><span style="font-size:24px">'+esc(x.e)+'</span><span>'+esc(x.n)+'</span>'+(custom.indexOf(x)>=0?'<button type="button" class="x" data-del="'+esc(x.id)+'" aria-label="Remove '+esc(x.n)+'">✕</button>':'')+'</label>').join('')}
+function rowsFor(list,custom){return list.map(x=>'<label class="row"><input type="checkbox" data-h="'+esc(x.id)+'"'+(S.hide[x.id]?'':' checked')+'>'+pic(x,'th')+'<span>'+esc(x.n)+'</span>'+(custom.indexOf(x)>=0?'<button type="button" class="x" data-del="'+esc(x.id)+'" aria-label="Remove '+esc(x.n)+'">✕</button>':'')+'</label>').join('')}
 function renderEd(){$('edS').innerHTML=rowsFor(snacks(),S.add.s);$('edM').innerHTML=rowsFor(movies(),S.add.m)}
 function openEd(){renderEd();$('edov').hidden=false;$('edok').focus()}
 function all(){renderSnacks();renderMovies();renderEd()}

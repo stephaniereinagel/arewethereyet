@@ -1,8 +1,8 @@
 // Keeps the app opening when the hotspot drops: network first, saved copy as backup.
-const CACHE = "road-trip-v1";
+const CACHE = "road-trip-v2";
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["./", "./index.html", "./manifest.webmanifest", "./icon-192.png"])));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./img/banana.jpg", "./img/applesauce.jpg", "./img/yog-straw.jpg", "./img/yog-sb.jpg", "./img/dor-nacho.jpg", "./img/dor-ranch.jpg", "./img/cheetos.jpg", "./img/cheese.jpg", "./img/beef.jpg", "./img/granola.jpg", "./img/juice.jpg"])));
   self.skipWaiting();
 });
 
