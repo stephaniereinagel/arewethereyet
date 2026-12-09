@@ -340,7 +340,7 @@ nav button[aria-current=true]{background:var(--red);color:#fff}
 </div></div>
 
 <script>
-{
+(function(){
 const K='roadtrip-mesa-v1';
 const CAT={'Fruit and pouches':'#1f8a4c','Crunchy':'#e8742c','Protein':'#c8102e','Sweet':'#a8790a','Drinks':'#2f7fd6'};
 const SN=[
@@ -792,7 +792,7 @@ $('game').addEventListener('click',e=>{
 showBud();renderOrders();renderStars();
 renderSnacks();renderMovies();progress();go(location.hash.slice(1));
 if(ME<0)setTimeout(pickBud,700);
-}
+})();
 </script>
 </body>
 </html>
