@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Are We There Yet?</title>
+<meta name="claude:search" content="Are We There Yet? is a Christmas-themed kid-friendly road trip app for a long family drive from Gravette, Arkansas to Mesa, Arizona. Kids tap big picture buttons to ask for a snack or pick a holiday movie, and follow a map of the route with fun facts at each stop. Snowy night sky, Christmas lights and a candy-cane progress road with a car moving toward Mesa. Grown-ups can move the car and hide or add snacks and movies, and those changes show on every device with the app open.">
+<meta name="theme-color" content="#0b2238">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Are We There Yet?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion for small kids at Christmas: bright, big, cozy, almost no reading needed
+   IDEA Santa's diner menu plus a candy-cane gift tag you hand to Mom or Dad
+   PICTURE snowy night band with Christmas lights and a candy-cane road; a real map of the route
+   COLOUR snow white ground, Christmas red, evergreen, gold, night blue-green header
+   TYPE Mountains of Christmas for titles + Fredoka buttons + Nunito text
+   LAYOUT snowy header, scrolling menu, big tab bar at the bottom; same on phone and tablet */
+:root{color-scheme:light;--bg:#fffaf3;--ink:#231512;--card:#fff;--line:#f0ddd0;--mute:#7a5248;--g:#efe8dc;--halo:#fffaf3;--red:#c8102e;--grn:#1f6b3a;--gold:#f2c14e;--tq:#1f6b3a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e2119;--ink:#fdf3e7;--card:#17352a;--line:#26503e;--mute:#b9d3c4;--g:#143025;--halo:#0e2119;--tq:#2e8f52}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e2119;--ink:#fdf3e7;--card:#17352a;--line:#26503e;--mute:#b9d3c4;--g:#143025;--halo:#0e2119;--tq:#2e8f52}
+*{box-sizing:border-box;min-width:0}
+html{height:100%}
+body{margin:0;height:100%;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:17px/1.45 Nunito,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3,.f{font-family:Fredoka,"Arial Rounded MT Bold",system-ui,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+.xm{font-family:"Mountains of Christmas",Fredoka,Georgia,serif;font-weight:700;letter-spacing:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:relative;flex:none;background:linear-gradient(#0b2238,#123c2e);color:#fff;padding:22px max(16px,4vw) 10px;overflow:hidden}
+.lights{position:absolute;left:0;right:0;top:0;height:20px;background:radial-gradient(circle,#ff4d4d 0 5px,transparent 6px) 0 2px/88px 18px repeat-x,radial-gradient(circle,#ffd23d 0 5px,transparent 6px) 22px 2px/88px 18px repeat-x,radial-gradient(circle,#3fd17a 0 5px,transparent 6px) 44px 2px/88px 18px repeat-x,radial-gradient(circle,#4db3ff 0 5px,transparent 6px) 66px 2px/88px 18px repeat-x,linear-gradient(#2b4a3a,#2b4a3a) 0 6px/100% 2px no-repeat}
+.snow{position:absolute;inset:0;pointer-events:none;opacity:.7;background:radial-gradient(#fff 1.6px,transparent 2.2px) 0 0/40px 40px,radial-gradient(#fff 1px,transparent 1.6px) 10px 14px/20px 20px;animation:snow 9s linear infinite}
+@keyframes snow{to{background-position:0 80px,10px 94px}}
+header>svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:55%;pointer-events:none}
+.top{position:relative;display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap}
+.top h1{font-size:clamp(30px,5.2vw,46px);flex:1 1 auto;color:#fff;text-shadow:0 2px 0 #7a0c1c}
+.togo{font-weight:800;font-size:15px;background:#fff;color:var(--red);border-radius:99px;padding:6px 12px;white-space:nowrap}
+.gu{position:relative;border:2px solid rgba(255,255,255,.8);background:transparent;color:#fff;border-radius:99px;padding:8px 14px;font-size:13px;font-weight:800;min-height:40px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overflow:hidden}
+.gu::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.35);transform:scaleX(0);transform-origin:left}
+.gu.hold::before{transform:scaleX(1);transition:transform 1.2s linear}
+.gu span{position:relative}
+.road{position:relative;height:52px;margin:6px 8px 0}
+.tar{position:absolute;left:0;right:0;top:30px;height:12px;border-radius:8px;background:#3a2a24 repeating-linear-gradient(90deg,transparent 0 14px,#ffd23d 14px 26px,transparent 26px 40px) center/100% 2px no-repeat}
+.fill{position:absolute;left:0;top:30px;height:12px;border-radius:8px;background:repeating-linear-gradient(45deg,#c8102e 0 8px,#fff 8px 16px);transition:width 1s}
+.tick{position:absolute;top:32px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#fff}
+.car{position:absolute;top:0;font-size:32px;line-height:1;transform:translateX(-50%);transition:left 1s;text-align:center}
+.car i{display:block;font-style:normal;transform:scaleX(-1)}
+.car b{position:absolute;left:50%;top:-12px;font-size:18px;transform:translateX(-30%)}
+.ends{position:relative;display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:13px;color:#2b1a10}
+.ends span{background:rgba(255,255,255,.85);border-radius:99px;padding:1px 8px}
+</style>
+<header>
+  <div class="snow"></div>
+  <svg viewBox="0 0 400 60" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M0 60V46q40-12 90-4t110 2 100-6 100 6v16z" fill="#fff" opacity=".9"/>
+    <g fill="#1f6b3a"><path d="M30 46l9-22 9 22z"/><path d="M50 44l7-16 7 16z"/><path d="M330 42l9-22 9 22z"/><path d="M352 44l6-14 6 14z"/></g>
+  </svg>
+  <div class="lights"></div>
+  <div class="top">
+    <h1 class="xm">Are We There Yet?</h1>
+    <span class="togo" id="togo">About 18 hours to go</span>
+    <button class="gu" id="gu" aria-label="Grown-ups: press and hold to edit menus"><span>Grown-ups: hold</span></button>
+  </div>
+  <div class="road"><div class="tar"></div><div class="fill" id="fill"></div><div id="ticks"></div><div class="car" id="car"><b>🎄</b><i>🚐</i></div></div>
+  <div class="ends"><span>Home 🏠</span><span id="next">Next: Tulsa</span><span>Mesa 🌵</span></div>
+</header>
+
+<style>
+main{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px max(16px,4vw) 28px}
+.view{max-width:1100px;margin:0 auto}
+.view[hidden]{display:none}
+.hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin-bottom:6px}
+.hd h2{font-size:clamp(34px,6vw,50px);color:var(--red)}
+.hd p{margin:0;color:var(--mute);font-weight:700}
+.cat{display:flex;align-items:center;gap:10px;margin:18px 0 10px;font-size:22px}
+.cat::after{content:"";flex:1;height:4px;border-radius:2px;background:repeating-linear-gradient(90deg,currentColor 0 10px,transparent 10px 16px);opacity:.35}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px}
+.item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:150px;padding:14px 8px;border-radius:24px;border:4px solid var(--c);background:var(--card);box-shadow:0 5px 0 var(--c);text-align:center;font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:19px;line-height:1.1;transition:transform .12s}
+.item:active{transform:translateY(4px);box-shadow:0 1px 0 var(--c)}
+.item .e{font-size:56px;line-height:1}
+.mgrid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.mv{padding:0;overflow:hidden;justify-content:flex-start;gap:0}
+.mv .e{display:flex;align-items:center;justify-content:center;width:100%;height:112px;background:var(--c);font-size:64px}
+.mv b{display:block;padding:10px 8px 2px;font-weight:600}
+.mv small{display:block;padding-bottom:12px;font-family:Nunito,system-ui,sans-serif;font-weight:700;font-size:14px;color:var(--mute)}
+.note{margin:22px 0 0;font-size:14px;color:var(--mute)}
+.empty{padding:30px;text-align:center;border:3px dashed var(--line);border-radius:24px;color:var(--mute);font-weight:700}
+</style>
+<main id="main">
+  <section class="view" id="v-snacks">
+    <div class="hd"><h2 class="xm">Santa's Snack Shack</h2><p>Tap a snack, then show a grown-up!</p></div>
+    <div id="snackList"></div>
+    <p class="note">Grown-ups: hide a snack when it runs out, or add more.</p>
+  </section>
+
+  <section class="view" id="v-movies" hidden>
+    <div class="hd"><h2 class="xm">North Pole Theater</h2><p>Pick the next movie!</p></div>
+    <div id="movieList"></div>
+    <p class="note">Movie lengths are approximate.</p>
+  </section>
+
+<style>
+.mapcard{background:var(--card);border:3px solid var(--line);border-radius:24px;overflow:hidden}
+.fig{position:relative;min-height:clamp(230px,42vh,440px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{paint-order:stroke;stroke:var(--halo);stroke-width:4px;stroke-linejoin:round;font-family:Fredoka,system-ui,sans-serif}
+.stops{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.stop{display:grid;grid-template-columns:auto 22px minmax(0,1fr);align-items:start;gap:12px;width:100%;text-align:left;background:var(--card);border:3px solid var(--line);border-radius:20px;padding:12px 14px;min-height:44px}
+.stop .t{font-weight:800;font-size:14px;color:var(--mute);white-space:nowrap;min-width:4.2em;padding-top:3px}
+.stop .d{width:22px;height:22px;border-radius:50%;border:4px solid var(--grn);background:var(--card);margin-top:2px}
+.stop b{font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:20px}
+.stop small{display:block;font-size:15px;margin-top:2px}
+.stop.done .d{background:var(--grn)}
+.stop.done{opacity:.72}
+.stop.now{border-color:var(--red);background:linear-gradient(90deg,rgba(200,16,46,.13),var(--card));opacity:1}
+.stop.now .d{background:var(--red);border-color:var(--red)}
+</style>
+  <section class="view" id="v-map" hidden>
+    <div class="hd"><h2 class="xm">Our Route to Mesa</h2><p>About 18 hours of driving, 1,150 miles</p></div>
+    <div class="mapcard"><div class="fig" id="mapfig"><svg id="map" role="img" aria-label="Map of the route from Gravette, Arkansas to Mesa, Arizona"></svg></div></div>
+    <ol class="stops" id="stops"></ol>
+    <p class="note">Grown-ups move the car from the Grown-ups menu. Times are driving hours without breaks, roughly.</p>
+  </section>
+</main>
+
+<style>
+nav{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px max(12px,3vw) max(10px,env(safe-area-inset-bottom));background:var(--card);border-top:4px solid var(--grn)}
+nav button{display:flex;flex-direction:column;align-items:center;gap:2px;border:0;border-radius:18px;background:transparent;padding:8px 4px;min-height:64px;font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:17px}
+nav button span{font-size:30px;line-height:1}
+nav button[aria-current=true]{background:var(--red);color:#fff}
+.ov{position:fixed;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(5,20,14,.65)}
+.ov[hidden]{display:none}
+.tk{width:100%;max-width:420px;background:#fffaf3;color:#231512;border:14px solid #c8102e;border-image:repeating-linear-gradient(45deg,#c8102e 0 14px,#fff 14px 28px) 14;padding:24px 20px;text-align:center;animation:pop .35s cubic-bezier(.3,1.6,.6,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.tk .k{font-weight:800;color:#1f6b3a;font-size:16px}
+.tk .e{font-size:110px;line-height:1.05;margin-top:4px}
+.tk h2{font-size:clamp(30px,8vw,42px);margin:6px 0 8px;color:#c8102e}
+.tk p{margin:0 0 18px;font-weight:700}
+.big{border:0;border-radius:99px;background:var(--tq);color:#fff;font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:22px;padding:12px 34px;min-height:54px}
+.tk .big{background:#1f6b3a}
+.ed{width:100%;max-width:560px;max-height:88%;overflow-y:auto;background:var(--bg);color:var(--ink);border-radius:24px;padding:20px}
+.ed h2{font-size:30px;margin-bottom:4px}
+.ed h3{font-size:22px;margin:18px 0 8px}
+.ed label.row{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid var(--line);min-height:44px}
+.ed input[type=checkbox]{width:24px;height:24px;accent-color:var(--red)}
+.ed .x{margin-left:auto;border:0;background:transparent;font-size:20px;min-width:44px;min-height:40px}
+.add{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.add input,.add select{font:16px Nunito,system-ui,sans-serif;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:44px}
+.add .em{width:4.2em;text-align:center}
+.add .nm{flex:1 1 9em}
+.add .mn{width:6.5em}
+.btns{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:20px}
+.sync{font-size:15px;font-weight:700;padding:8px 12px;border-radius:12px;background:var(--card);border:2px solid var(--line)}
+.sync.on{border-color:var(--grn);color:var(--grn)}
+.where{display:flex;flex-wrap:wrap;gap:8px}
+.where button{border:2px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;min-height:44px;font-weight:800}
+.where button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.ghost{border:2px solid var(--line);background:transparent;border-radius:99px;padding:10px 18px;min-height:48px;font-weight:800}
+</style>
+<nav id="nav">
+  <button data-v="snacks" aria-current="true"><span>🍪</span>Snacks</button>
+  <button data-v="movies"><span>🎬</span>Movies</button>
+  <button data-v="map"><span>🗺️</span>Map</button>
+</nav>
+
+<div class="ov" id="tkov" hidden><div class="tk" role="dialog" aria-modal="true" aria-labelledby="tkn"><div class="k" id="tkk">To: Mom and Dad 🎁</div><div class="e" id="tke"></div><h2 class="f" id="tkn"></h2><p id="tkp"></p><button class="big" id="tkok">Got it!</button></div></div>
+
+<div class="ov" id="edov" hidden><div class="ed" role="dialog" aria-modal="true" aria-labelledby="edh">
+  <h2 class="f" id="edh">Grown-up menu</h2>
+  <div class="sync" id="sync">Checking sync…</div>
+  <h3 class="f">Where are we now?</h3><div class="where" id="where"></div>
+  <h3 class="f">Snacks</h3><div style="color:var(--mute);font-size:15px">Untick anything that's run out.</div><div id="edS"></div>
+  <form class="add" id="addS"><input class="em" id="aSe" maxlength="4" placeholder="🥨" aria-label="Snack picture (emoji)"><input class="nm" id="aSn" placeholder="New snack" aria-label="Snack name"><select id="aSc" aria-label="Snack group"></select><button class="ghost">Add</button></form>
+  <h3 class="f">Movies</h3><div id="edM"></div>
+  <form class="add" id="addM"><input class="em" id="aMe" maxlength="4" placeholder="🎞️" aria-label="Movie picture (emoji)"><input class="nm" id="aMn" placeholder="New movie or show" aria-label="Movie name"><input class="mn" id="aMm" type="number" min="1" max="300" placeholder="Minutes" aria-label="Minutes long"><button class="ghost">Add</button></form>
+  <div class="btns"><button class="ghost" id="reset">Reset menus</button><button class="big" id="edok">Done</button></div>
+</div></div>
+
+<script>
+{
+const K='roadtrip-mesa-v1';
+const CAT={'Fruit and pouches':'#1f8a4c','Crunchy':'#e8742c','Protein':'#c8102e','Sweet':'#a8790a','Drinks':'#2f7fd6'};
+const SN=[
+ {id:'banana',e:'🍌',n:'Banana',c:'Fruit and pouches'},
+ {id:'orange',e:'🍊',n:'Orange',c:'Fruit and pouches'},
+ {id:'apple',e:'🍎',n:'Apple',c:'Fruit and pouches'},
+ {id:'applesauce',e:'🍏',n:'Applesauce pouch',c:'Fruit and pouches'},
+ {id:'yog-straw',e:'🍓',n:'Strawberry yogurt pouch',c:'Fruit and pouches'},
+ {id:'yog-sb',e:'🍓🍌',n:'Strawberry banana yogurt pouch',c:'Fruit and pouches'},
+ {id:'carrots',e:'🥕',n:'Baby carrots',c:'Crunchy'},
+ {id:'dor-nacho',e:'🔺',n:'Nacho Cheese Doritos',c:'Crunchy',col:'#d62828'},
+ {id:'dor-ranch',e:'😎',n:'Cool Ranch Doritos',c:'Crunchy',col:'#1e6fd9'},
+ {id:'cheetos',e:'☁️',n:'Cheetos Puffs',c:'Crunchy',col:'#f28c1b'},
+ {id:'cheese',e:'🧀',n:'String cheese',c:'Protein'},
+ {id:'beef',e:'🥩',n:'Beef stick',c:'Protein'},
+ {id:'granola',e:'🍫',n:'Chocolate chip granola bar',c:'Sweet'},
+ {id:'juice',e:'🧃',n:'Apple juice',c:'Drinks'},
+ {id:'water',e:'💧',n:'Water',c:'Drinks'}];
+const MG=['The Grinch','Charlie Brown','Barbie','Christmas Classics','More movies'];
+const MV=[
+ {id:'grinch',e:'💚',n:'The Grinch',m:86,g:'The Grinch',c:'#3f9a4a'},
+ {id:'cb-xmas',e:'🎄',n:'A Charlie Brown Christmas',m:25,g:'Charlie Brown',c:'#2f7fd6'},
+ {id:'cb-thx',e:'🦃',n:'A Charlie Brown Thanksgiving',m:25,g:'Charlie Brown',c:'#b5651d'},
+ {id:'cb-pump',e:'🎃',n:"It's the Great Pumpkin, Charlie Brown",m:25,g:'Charlie Brown',c:'#f08a24'},
+ {id:'b-nut',e:'🎀',n:'Barbie in the Nutcracker',m:78,g:'Barbie',c:'#e0559a'},
+ {id:'b-perfect',e:'🎁',n:'Barbie: A Perfect Christmas',m:80,g:'Barbie',c:'#c8102e'},
+ {id:'b-carol',e:'🕯️',n:'Barbie in A Christmas Carol',m:76,g:'Barbie',c:'#a8790a'},
+ {id:'home',e:'🏠',n:'Home Alone',m:103,g:'Christmas Classics',c:'#c8102e'},
+ {id:'jingle',e:'🦸',n:'Jingle All the Way',m:89,g:'Christmas Classics',c:'#e8742c'},
+ {id:'miracle',e:'🎅',n:'Miracle on 34th Street',m:114,g:'Christmas Classics',c:'#1f6b3a'},
+ {id:'carol',e:'🎩',n:'A Christmas Carol',m:100,g:'Christmas Classics',c:'#4a4a6a'}];
+const ST=[
+ {n:'Gravette',s:'AR',lo:-94.45,la:36.42,h:0,p:'n',f:'Home! Wave goodbye to the house and buckle up.'},
+ {n:'Tulsa',s:'OK',lo:-95.99,la:36.15,h:1.8,p:'s',f:'Welcome to Oklahoma! Tulsa sits on the Arkansas River, named just like our home state.'},
+ {n:'Oklahoma City',s:'OK',lo:-97.52,la:35.47,h:3.5,p:'n',f:'We turn onto Highway 40 here and ride it west for more than 10 hours, toward the sunset.'},
+ {n:'Amarillo',s:'TX',lo:-101.83,la:35.22,h:7.5,p:'s',f:'Texas! Just past Amarillo, look for Cadillac Ranch: 10 old cars stuck nose-down in a field, covered in paint.'},
+ {n:'Tucumcari',s:'NM',lo:-103.72,la:35.17,h:9.2,p:'n',f:'New Mexico! We switch to Mountain Time, so the clock goes back 1 hour. Bonus hour!'},
+ {n:'Albuquerque',s:'NM',lo:-106.65,la:35.08,h:11.8,p:'s',f:'Big mountains! "Sandía" means watermelon in Spanish. The Sandia Mountains glow pink at sunset.'},
+ {n:'Gallup',s:'NM',lo:-108.74,la:35.53,h:13.8,p:'n',f:'We cross the Continental Divide. Rain on one side flows to the Atlantic Ocean, and on the other side to the Pacific!'},
+ {n:'Holbrook',s:'AZ',lo:-110.16,la:34.9,h:15.2,p:'s',f:'Arizona! Dinosaur statues, a motel made of giant teepees, and nearby, whole trees that turned to stone.'},
+ {n:'Payson',s:'AZ',lo:-111.33,la:34.23,h:17,p:'w',f:'Tall pine trees, like a forest of Christmas trees! We drive down the Mogollon Rim, a giant cliff edge. Watch for snow.'},
+ {n:'Mesa',s:'AZ',lo:-111.83,la:33.42,h:18.3,p:'s',f:'We made it! Look for saguaro cactuses with arms. Some get wrapped in Christmas lights!'}];
+const TOT=ST[ST.length-1].h, MPH=63;
+const POLY={
+ AZ:{c:'#f4a259',l:[-112.7,36.3],p:[[-114.05,37],[-109.05,37],[-109.05,31.33],[-111.07,31.33],[-114.82,32.5],[-114.6,34.9],[-114.05,36]]},
+ NM:{c:'#f6c667',l:[-105.2,33.2],p:[[-109.05,37],[-103,37],[-103,32],[-106.62,32],[-106.53,31.78],[-108.21,31.78],[-108.21,31.33],[-109.05,31.33]]},
+ TX:{c:'#eab089',l:[-101.4,33.3],p:[[-103,36.5],[-100,36.5],[-100,34.56],[-99.2,34.2],[-97.5,33.9],[-96,33.85],[-94.48,33.64],[-94.04,33.55],[-94.04,31],[-93.5,31],[-93.5,30],[-106.6,30],[-106.62,32],[-103,32]]},
+ OK:{c:'#c3d98f',l:[-98.6,36.3],p:[[-103,37],[-94.62,37],[-94.43,35.4],[-94.48,33.64],[-96,33.85],[-97.5,33.9],[-99.2,34.2],[-100,34.56],[-100,36.5],[-103,36.5]]},
+ AR:{c:'#93c98a',l:[-93.3,34.4],p:[[-94.62,36.5],[-90.15,36.5],[-89.7,36],[-90.6,34.9],[-91.2,33],[-94.04,33],[-94.04,33.55],[-94.48,33.64],[-94.43,35.4]]}};
+
+let S={hide:{},add:{s:[],m:[]},at:0};
+try{const r=localStorage.getItem(K);if(r){const o=JSON.parse(r);S.hide=o.hide||{};S.add={s:(o.add&&o.add.s)||[],m:(o.add&&o.add.m)||[]};S.at=Math.min(ST.length-1,Math.max(0,o.at|0))}}catch(e){}
+S.add.s.forEach(x=>{if(!CAT[x.c])x.c='Sweet'});
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const snacks=()=>SN.concat(S.add.s), movies=()=>MV.concat(S.add.m);
+const len=m=>{if(!m)return '';const h=Math.floor(m/60),r=m%60;return 'About '+(h?h+' hr ':'')+(r?r+' min':'')};
+
+function renderSnacks(){
+  const list=snacks().filter(x=>!S.hide[x.id]);
+  if(!list.length){$('snackList').innerHTML='<div class="empty">The Snack Shack is empty! Grown-ups can add snacks.</div>';return}
+  $('snackList').innerHTML=Object.keys(CAT).map(c=>{
+    const it=list.filter(x=>x.c===c);if(!it.length)return '';
+    return '<h3 class="cat f" style="color:'+CAT[c]+'">'+c+'</h3><div class="grid">'+it.map(x=>'<button class="item" style="--c:'+esc(x.col||CAT[c])+'" data-k="s" data-id="'+esc(x.id)+'"><span class="e">'+esc(x.e)+'</span>'+esc(x.n)+'</button>').join('')+'</div>'}).join('');
+}
+function renderMovies(){
+  const list=movies().filter(x=>!S.hide[x.id]);
+  if(!list.length){$('movieList').innerHTML='<div class="empty">No movies on the list. Grown-ups can add some.</div>';return}
+  $('movieList').innerHTML=MG.map(g=>{
+    const it=list.filter(x=>(x.g||'More movies')===g);if(!it.length)return '';
+    return '<h3 class="cat f" style="color:var(--grn)">'+g+'</h3><div class="grid mgrid">'+it.map(x=>'<button class="item mv" style="--c:'+esc(x.c||'#c8102e')+'" data-k="m" data-id="'+esc(x.id)+'"><span class="e">'+esc(x.e)+'</span><b>'+esc(x.n)+'</b><small>'+esc(len(x.m))+'</small></button>').join('')+'</div>'}).join('');
+}
+function ticket(k,id){
+  const x=(k==='s'?snacks():movies()).find(o=>o.id===id);if(!x)return;
+  $('tke').textContent=x.e;$('tkn').textContent=x.n;
+  if(k==='s')$('tkp').textContent='May I please have this snack?';
+  else $('tkp').textContent=x.m?'Can we watch this next? We will drive about '+Math.max(10,Math.round(x.m/60*MPH/10)*10)+' miles while it plays.':'Can we watch this next?';
+  $('tkov').hidden=false;$('tkok').focus();
+}
+$('main').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)ticket(b.dataset.k,b.dataset.id)});
+$('tkok').onclick=()=>{$('tkov').hidden=true};
+$('tkov').onclick=e=>{if(e.target===$('tkov'))$('tkov').hidden=true};
+
+function progress(){
+  const cur=ST[S.at],pct=cur.h/TOT*100;
+  $('car').style.left=pct+'%';$('fill').style.width=pct+'%';
+  const left=TOT-cur.h;
+  $('togo').textContent=S.at===ST.length-1?'We made it! 🎉':left<1?'Less than an hour to go':'About '+Math.round(left)+' hours to go';
+  $('next').textContent=S.at<ST.length-1?'Next: '+ST[S.at+1].n:'Merry Christmas!';
+  $('stops').innerHTML=ST.map((s,i)=>'<li class="stop '+(i<S.at?'done':i===S.at?'now':'')+'"><span class="t">'+(i?'~'+Math.round(s.h)+' hr':'Start')+'</span><span class="d"></span><span><b>'+s.n+'</b>, '+s.s+(i===S.at?' · we are here':'')+'<small>'+s.f+'</small></span></li>').join('');
+  $('where').innerHTML=ST.map((s,i)=>'<button type="button" data-at="'+i+'" aria-pressed="'+(i===S.at)+'">'+s.n+'</button>').join('');
+  draw();
+}
+$('ticks').innerHTML=ST.slice(1,-1).map(s=>'<span class="tick" style="left:'+(s.h/TOT*100)+'%"></span>').join('');
+
+const svg=$('map');
+const X0=-114.3,X1=-92.8,Y0=31.7,Y1=37.3,KX=.819;
+function draw(){
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  const pad=22,sc=Math.min((W-2*pad)/((X1-X0)*KX),(H-2*pad)/(Y1-Y0));
+  const ox=(W-(X1-X0)*KX*sc)/2,oy=(H-(Y1-Y0)*sc)/2;
+  const P=(lo,la)=>[ox+(lo-X0)*KX*sc,oy+(Y1-la)*sc];
+  const pts=a=>a.map(q=>P(q[0],q[1]).map(v=>v.toFixed(1)).join(',')).join(' ');
+  const fs=W<520?12:14;
+  let o='<rect width="'+W+'" height="'+H+'" fill="var(--g)"/>';
+  for(const k in POLY){const s=POLY[k],l=P(s.l[0],s.l[1]);
+    o+='<polygon points="'+pts(s.p)+'" fill="'+s.c+'" opacity=".85" stroke="var(--halo)" stroke-width="2" stroke-linejoin="round"/>';
+    o+='<text x="'+l[0]+'" y="'+l[1]+'" text-anchor="middle" font-size="'+(fs+4)+'" font-weight="700" fill="#6b3a1e" opacity=".8" style="stroke:none">'+k+'</text>'}
+  const all=ST.map(s=>[s.lo,s.la]);
+  o+='<polyline points="'+pts(all)+'" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>';
+  o+='<polyline points="'+pts(all)+'" fill="none" stroke="#5a3a2a" stroke-width="4" stroke-dasharray="2 7" stroke-linecap="round" stroke-linejoin="round"/>';
+  if(S.at>0)o+='<polyline points="'+pts(all.slice(0,S.at+1))+'" fill="none" stroke="#c8102e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>';
+  ST.forEach((s,i)=>{const [x,y]=P(s.lo,s.la);
+    o+='<circle cx="'+x+'" cy="'+y+'" r="'+(i===0||i===ST.length-1?8:6)+'" fill="'+(i<=S.at?'#c8102e':'#fff')+'" stroke="#1f6b3a" stroke-width="3"/>';
+    const show=W>=520||i===0||i===ST.length-1||i===S.at;if(!show)return;
+    const d={n:[0,-14,'middle'],s:[0,24,'middle'],w:[-12,5,'end'],e:[12,5,'start']}[s.p];
+    o+='<text x="'+(x+d[0])+'" y="'+(y+d[1])+'" text-anchor="'+d[2]+'" font-size="'+fs+'" font-weight="600" fill="var(--ink)">'+s.n+'</text>'});
+  const c=P(ST[S.at].lo,ST[S.at].la);
+  o+='<g transform="translate('+c[0]+','+(c[1]-(ST[S.at].p==='n'?34:18))+')"><text x="0" y="0" text-anchor="middle" font-size="'+(W<520?24:30)+'" style="stroke:none" transform="scale(-1,1)">🚐</text></g>';
+  svg.innerHTML=o;
+}
+const ro=new ResizeObserver(draw);ro.observe($('mapfig'));
+
+const views=['snacks','movies','map'];
+function go(v){if(views.indexOf(v)<0)v='snacks';
+  views.forEach(n=>{$('v-'+n).hidden=n!==v});
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));
+  $('main').scrollTop=0;if(v==='map')draw();
+  try{if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}catch(e){}}
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)};
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+
+/* grown-up editor, opened by press-and-hold so little fingers don't stumble in */
+const gu=$('gu');let ht=null;
+const stop=()=>{clearTimeout(ht);gu.classList.remove('hold')};
+gu.addEventListener('pointerdown',e=>{e.preventDefault();gu.classList.add('hold');ht=setTimeout(()=>{stop();openEd()},1200)});
+['pointerup','pointerleave','pointercancel'].forEach(t=>gu.addEventListener(t,stop));
+gu.addEventListener('contextmenu',e=>e.preventDefault());
+gu.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEd()}});
+$('aSc').innerHTML=Object.keys(CAT).map(c=>'<option>'+c+'</option>').join('');
+function rowsFor(list,custom){return list.map(x=>'<label class="row"><input type="checkbox" data-h="'+esc(x.id)+'"'+(S.hide[x.id]?'':' checked')+'><span style="font-size:24px">'+esc(x.e)+'</span><span>'+esc(x.n)+'</span>'+(custom.indexOf(x)>=0?'<button type="button" class="x" data-del="'+esc(x.id)+'" aria-label="Remove '+esc(x.n)+'">✕</button>':'')+'</label>').join('')}
+function renderEd(){$('edS').innerHTML=rowsFor(snacks(),S.add.s);$('edM').innerHTML=rowsFor(movies(),S.add.m)}
+function openEd(){renderEd();$('edov').hidden=false;$('edok').focus()}
+function all(){renderSnacks();renderMovies();renderEd()}
+/* shared sync: on claude.ai it uses the artifact's database; on the family website it uses the site's own small server at /api/trip; otherwise it stays on this device */
+let MODE='local',DB=null,PEND=[],LAST='',busy=false;
+const API='/api/trip';
+try{PEND=JSON.parse(localStorage.getItem(K+'-pending')||'[]')||[]}catch(e){PEND=[]}
+const savePend=()=>{try{localStorage.setItem(K+'-pending',JSON.stringify(PEND.slice(-100)))}catch(e){}};
+const syncMsg=(on,t)=>{const s=$('sync');s.className='sync'+(on?' on':'');s.textContent=t};
+const ON='✓ Shared: changes here show up on every phone and tablet with the app open.';
+const fail=()=>syncMsg(false,'Not syncing right now. Changes stay on this device and catch up when the connection is back.');
+const cleanS=x=>x&&x.n&&x.id?{id:String(x.id),e:String(x.e||'🍽️'),n:String(x.n),c:CAT[x.c]?x.c:'Sweet',t:x.t||0}:null;
+const cleanM=x=>x&&x.n&&x.id?{id:String(x.id),e:String(x.e||'🎬'),n:String(x.n),m:Math.max(0,Math.min(300,x.m|0)),g:'More movies',c:/^#[0-9a-f]{6}$/i.test(x.c)?x.c:'#c8102e',t:x.t||0}:null;
+const put=(p,v)=>{if(DB)DB.doc(p).set(v).catch(fail)};
+const del=p=>{if(DB)DB.doc(p).delete().catch(fail)};
+function dbOp(o){
+  if(o.op==='at')put('trip/state',{at:o.at});
+  else if(o.op==='hide'){if(o.off)put('hidden/'+o.id,{id:o.id,off:true});else del('hidden/'+o.id)}
+  else if(o.op==='add')put('custom/'+o.item.id,Object.assign({k:o.k},o.item));
+  else if(o.op==='del'){del('custom/'+o.id);del('hidden/'+o.id)}
+  else if(o.op==='reset'){(o.hide||[]).forEach(id=>del('hidden/'+id));(o.custom||[]).forEach(id=>del('custom/'+id))}
+}
+function send(o){if(MODE==='db')dbOp(o);else if(MODE==='net'){PEND.push(o);savePend();poll()}}
+function applyRemote(st){
+  if(!st||typeof st!=='object')return;
+  const j=JSON.stringify(st);if(j===LAST)return;LAST=j;
+  S.at=Math.min(ST.length-1,Math.max(0,st.at|0));
+  const h={};if(st.hide&&typeof st.hide==='object')Object.keys(st.hide).forEach(id=>{if(st.hide[id])h[String(id)]=true});S.hide=h;
+  const A=st.add||{};S.add={s:(Array.isArray(A.s)?A.s:[]).map(cleanS).filter(Boolean),m:(Array.isArray(A.m)?A.m:[]).map(cleanM).filter(Boolean)};
+  save();progress();all();
+}
+async function poll(){
+  if(MODE!=='net')return;if(busy){setTimeout(poll,800);return}busy=true;
+  try{
+    while(PEND.length){const batch=PEND.slice();const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(batch)});if(!r.ok)throw new Error(r.status);PEND=PEND.slice(batch.length);savePend();applyRemote(await r.json())}
+    const r=await fetch(API,{cache:'no-store'});if(!r.ok)throw new Error(r.status);applyRemote(await r.json());syncMsg(true,ON);
+  }catch(e){fail()}
+  busy=false;
+}
+function setAt(i){S.at=i;save();progress();send({op:'at',at:i})}
+function setHide(id,off){if(off)S.hide[id]=true;else delete S.hide[id];save();renderSnacks();renderMovies();send({op:'hide',id:id,off:!!off})}
+function addItem(k,it){it.t=Date.now();(k==='m'?S.add.m:S.add.s).push(it);save();all();send({op:'add',k:k,item:it})}
+function delItem(id){S.add.s=S.add.s.filter(x=>x.id!==id);S.add.m=S.add.m.filter(x=>x.id!==id);delete S.hide[id];save();all();send({op:'del',id:id})}
+$('edov').addEventListener('change',e=>{const id=e.target.dataset.h;if(id)setHide(id,!e.target.checked)});
+$('edov').addEventListener('click',e=>{const a=e.target.closest('[data-at]');if(a){setAt(+a.dataset.at);return}const d=e.target.closest('[data-del]');if(!d)return;e.preventDefault();delItem(d.dataset.del)});
+$('addS').onsubmit=e=>{e.preventDefault();const n=$('aSn').value.trim();if(!n)return;addItem('s',{id:'cs'+Date.now(),e:$('aSe').value.trim()||'🍽️',n:n,c:$('aSc').value});$('aSn').value='';$('aSe').value=''};
+$('addM').onsubmit=e=>{e.preventDefault();const n=$('aMn').value.trim();if(!n)return;const cols=['#c8102e','#1f6b3a','#2f7fd6','#e0559a','#a8790a','#e8742c'];addItem('m',{id:'cm'+Date.now(),e:$('aMe').value.trim()||'🎬',n:n,m:Math.max(0,Math.min(300,parseInt($('aMm').value,10)||0)),g:'More movies',c:cols[S.add.m.length%cols.length]});$('aMn').value='';$('aMe').value='';$('aMm').value=''};
+$('reset').onclick=()=>{send({op:'reset',hide:Object.keys(S.hide),custom:S.add.s.concat(S.add.m).map(x=>x.id)});S.hide={};S.add={s:[],m:[]};save();all()};
+syncMsg(false,'This device only.');
+const inClaude=!!(window.claude&&window.claude.use);
+if(inClaude){
+  syncMsg(false,'Connecting…');
+  (async()=>{
+    try{
+      const db=await window.claude.use('db');if(!db){syncMsg(false,'This device only. Sharing works when the app is opened while signed in to Claude.');return}
+      DB=db;MODE='db';syncMsg(true,ON);
+      db.doc('trip/state').onSnapshot(s=>{if(!s.exists)return;S.at=Math.min(ST.length-1,Math.max(0,s.data().at|0));save();progress()},fail);
+      db.collection('hidden').onSnapshot(q=>{if(q.metadata&&q.metadata.fromCache&&!q.docs.length)return;const h={};q.docs.forEach(d=>{const x=d.data();if(x&&x.off)h[String(x.id||d.id)]=true});S.hide=h;save();all()},fail);
+      db.collection('custom').onSnapshot(q=>{if(q.metadata&&q.metadata.fromCache&&!q.docs.length)return;const a={s:[],m:[]};
+        q.docs.map(d=>d.data()).filter(x=>x&&x.n&&x.id).sort((x,y)=>(x.t||0)-(y.t||0)).forEach(x=>{if(x.k==='m')a.m.push(cleanM(x));else a.s.push(cleanS(x))});
+        S.add=a;save();all()},fail);
+    }catch(e){fail()}
+  })();
+}else if(/^https?:$/.test(location.protocol)){
+  MODE='net';syncMsg(false,'Connecting…');poll();
+  setInterval(()=>{if(!document.hidden)poll()},15000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
+  addEventListener('online',poll);
+  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+$('edok').onclick=()=>{$('edov').hidden=true};
+$('edov').onclick=e=>{if(e.target===$('edov'))$('edov').hidden=true};
+addEventListener('keydown',e=>{if(e.key==='Escape'){$('tkov').hidden=true;$('edov').hidden=true}});
+
+renderSnacks();renderMovies();progress();go(location.hash.slice(1));
+}
+</script>
+</body>
+</html>

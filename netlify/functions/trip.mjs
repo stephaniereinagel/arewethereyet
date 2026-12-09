@@ -1,0 +1,75 @@
+// Shared trip state for the road trip app: where the car is, which snacks and
+// movies are hidden, and any snacks or movies the grown-ups added.
+// GET /api/trip returns the state; POST /api/trip takes one change or a list of them.
+import { getStore } from "@netlify/blobs";
+
+const KEY = "state";
+const MAX_ITEMS = 60;
+const headers = { "content-type": "application/json", "cache-control": "no-store" };
+
+const blank = () => ({ at: 0, hide: {}, add: { s: [], m: [] }, t: 0 });
+const str = (v, n = 80) => String(v == null ? "" : v).slice(0, n);
+const id = (v) => str(v, 40).replace(/[^\w-]/g, "");
+
+function cleanItem(k, it) {
+  if (!it || typeof it !== "object") return null;
+  const out = { id: id(it.id), e: str(it.e, 8), n: str(it.n), t: Number(it.t) || Date.now() };
+  if (!out.id || !out.n) return null;
+  if (k === "m") {
+    out.m = Math.max(0, Math.min(300, parseInt(it.m, 10) || 0));
+    out.c = /^#[0-9a-f]{6}$/i.test(it.c) ? it.c : "#c8102e";
+    out.g = "More movies";
+  } else {
+    out.c = str(it.c, 30);
+  }
+  return out;
+}
+
+function apply(st, o) {
+  if (!o || typeof o !== "object") return;
+  if (o.op === "at") st.at = Math.max(0, Math.min(50, parseInt(o.at, 10) || 0));
+  else if (o.op === "hide") {
+    const k = id(o.id);
+    if (!k) return;
+    if (o.off) st.hide[k] = true;
+    else delete st.hide[k];
+  } else if (o.op === "add") {
+    const k = o.k === "m" ? "m" : "s";
+    const it = cleanItem(k, o.item);
+    if (!it) return;
+    st.add[k] = st.add[k].filter((x) => x.id !== it.id).concat(it).slice(-MAX_ITEMS);
+  } else if (o.op === "del") {
+    const k = id(o.id);
+    st.add.s = st.add.s.filter((x) => x.id !== k);
+    st.add.m = st.add.m.filter((x) => x.id !== k);
+    delete st.hide[k];
+  } else if (o.op === "reset") {
+    st.hide = {};
+    st.add = { s: [], m: [] };
+  }
+}
+
+export default async (req) => {
+  const store = getStore({ name: "road-trip", consistency: "strong" });
+  const saved = await store.get(KEY, { type: "json" });
+  const st = Object.assign(blank(), saved || {});
+  st.hide = st.hide && typeof st.hide === "object" ? st.hide : {};
+  st.add = { s: (st.add && st.add.s) || [], m: (st.add && st.add.m) || [] };
+
+  if (req.method === "GET") return new Response(JSON.stringify(st), { headers });
+  if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
+
+  let ops;
+  try {
+    const body = await req.json();
+    ops = Array.isArray(body) ? body : [body];
+  } catch {
+    return new Response("Bad request", { status: 400 });
+  }
+  ops.slice(0, 100).forEach((o) => apply(st, o));
+  st.t = Date.now();
+  await store.setJSON(KEY, st);
+  return new Response(JSON.stringify(st), { headers });
+};
+
+export const config = { path: "/api/trip" };
