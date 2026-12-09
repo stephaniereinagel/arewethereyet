@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Are We There Yet?</title>
-<meta name="claude:search" content="Are We There Yet? is a Christmas-themed kid-friendly road trip app for a long family drive from Gravette, Arkansas to Mesa, Arizona. Kids tap big photo and picture buttons to ask for a snack or pick a holiday movie, and follow a map of the route with fun facts at each stop. Snowy night sky, Christmas lights and a candy-cane progress road with a car moving toward Mesa. Grown-ups can move the car and hide or add snacks and movies, and those changes show on every device with the app open.">
+<meta name="claude:search" content="Are We There Yet? is a Christmas-themed kid-friendly road trip app for a long family drive from Gravette, Arkansas to Mesa, Arizona. Kids tap big photo and picture buttons to ask for a snack or pick a holiday movie from picture tiles that say their names out loud, and follow a map of the route with fun facts at each stop. Snowy night sky, Christmas lights and a candy-cane progress road with a car moving toward Mesa. Grown-ups can move the car and hide or add snacks and movies, and those changes show on every device with the app open.">
 <meta name="theme-color" content="#0b2238">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -92,6 +92,17 @@ main{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px
 .ed .th.em{display:inline-block;width:36px;font-size:24px;text-align:center}
 .mgrid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
 .mv{padding:0;overflow:hidden;justify-content:flex-start;gap:0}
+.sc{position:relative;display:block;width:100%;height:118px;overflow:hidden}
+.sc::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-18px;height:36px;border-radius:50%;background:var(--gr)}
+.sc i{position:absolute;z-index:1;font-style:normal;line-height:1}
+.sc .h{left:50%;bottom:8px;font-size:64px;transform:translateX(-50%)}
+.sc .a{left:10px;top:10px;font-size:30px}
+.sc .b{right:10px;top:12px;font-size:30px}
+.sc.big{height:190px;border-radius:18px;margin:0 auto;max-width:300px}
+.sc.big .h{font-size:104px}.sc.big .a,.sc.big .b{font-size:46px}
+.tkb{display:flex;gap:10px;justify-content:center;align-items:center}
+.hear{font-size:24px;min-width:54px;min-height:54px;padding:0;border-color:#e3d3c4;color:#231512}
+.ed .spk{border:0;font-weight:700}
 .mv .e{display:flex;align-items:center;justify-content:center;width:100%;height:112px;background:var(--c);font-size:64px}
 .mv b{display:block;padding:10px 8px 2px;font-weight:600}
 .mv small{display:block;padding-bottom:12px;font-family:Nunito,system-ui,sans-serif;font-weight:700;font-size:14px;color:var(--mute)}
@@ -175,11 +186,12 @@ nav button[aria-current=true]{background:var(--red);color:#fff}
   <button data-v="map"><span>🗺️</span>Map</button>
 </nav>
 
-<div class="ov" id="tkov" hidden><div class="tk" role="dialog" aria-modal="true" aria-labelledby="tkn"><div class="k" id="tkk">To: Mom and Dad 🎁</div><div class="e" id="tke"></div><h2 class="f" id="tkn"></h2><p id="tkp"></p><button class="big" id="tkok">Got it!</button></div></div>
+<div class="ov" id="tkov" hidden><div class="tk" role="dialog" aria-modal="true" aria-labelledby="tkn"><div class="k" id="tkk">To: Mom and Dad 🎁</div><div class="e" id="tke"></div><h2 class="f" id="tkn"></h2><p id="tkp"></p><div class="tkb"><button class="ghost hear" id="tksay" aria-label="Say the name again">🔊</button><button class="big" id="tkok">Got it!</button></div></div></div>
 
 <div class="ov" id="edov" hidden><div class="ed" role="dialog" aria-modal="true" aria-labelledby="edh">
   <h2 class="f" id="edh">Grown-up menu</h2>
   <div class="sync" id="sync">Checking sync…</div>
+  <label class="row spk"><input type="checkbox" id="spk" checked> Say snack and movie names out loud on this tablet</label>
   <h3 class="f">Where are we now?</h3><div class="where" id="where"></div>
   <h3 class="f">Snacks</h3><div style="color:var(--mute);font-size:15px">Untick anything that's run out.</div><div id="edS"></div>
   <form class="add" id="addS"><input class="em" id="aSe" maxlength="4" placeholder="🥨" aria-label="Snack picture (emoji)"><input class="nm" id="aSn" placeholder="New snack" aria-label="Snack name"><select id="aSc" aria-label="Snack group"></select><button class="ghost">Add</button></form>
@@ -210,17 +222,17 @@ const SN=[
  {id:'water',e:'💧',n:'Water',c:'Drinks'}];
 const MG=['The Grinch','Charlie Brown','Barbie','Christmas Classics','More movies'];
 const MV=[
- {id:'grinch',e:'💚',n:'The Grinch',m:86,g:'The Grinch',c:'#3f9a4a'},
- {id:'cb-xmas',e:'🎄',n:'A Charlie Brown Christmas',m:25,g:'Charlie Brown',c:'#2f7fd6'},
- {id:'cb-thx',e:'🦃',n:'A Charlie Brown Thanksgiving',m:25,g:'Charlie Brown',c:'#b5651d'},
- {id:'cb-pump',e:'🎃',n:"It's the Great Pumpkin, Charlie Brown",m:25,g:'Charlie Brown',c:'#f08a24'},
- {id:'b-nut',e:'🎀',n:'Barbie in the Nutcracker',m:78,g:'Barbie',c:'#e0559a'},
- {id:'b-perfect',e:'🎁',n:'Barbie: A Perfect Christmas',m:80,g:'Barbie',c:'#c8102e'},
- {id:'b-carol',e:'🕯️',n:'Barbie in A Christmas Carol',m:76,g:'Barbie',c:'#a8790a'},
- {id:'home',e:'🏠',n:'Home Alone',m:103,g:'Christmas Classics',c:'#c8102e'},
- {id:'jingle',e:'🦸',n:'Jingle All the Way',m:89,g:'Christmas Classics',c:'#e8742c'},
- {id:'miracle',e:'🎅',n:'Miracle on 34th Street',m:114,g:'Christmas Classics',c:'#1f6b3a'},
- {id:'carol',e:'🎩',n:'A Christmas Carol',m:100,g:'Christmas Classics',c:'#4a4a6a'}];
+ {id:'grinch',sc:['#1d5c3a','#0b2b1c','#fff','💚','🎄','🛷'],e:'💚',n:'The Grinch',m:86,g:'The Grinch',c:'#3f9a4a'},
+ {id:'cb-xmas',sc:['#6aa9e9','#cfe6ff','#fff','⛸️','❄️','🎄'],e:'🎄',n:'A Charlie Brown Christmas',m:25,g:'Charlie Brown',c:'#2f7fd6'},
+ {id:'cb-thx',sc:['#f0a030','#c47a2a','#6b3a1e','🦃','🍂','🥧'],e:'🦃',n:'A Charlie Brown Thanksgiving',m:25,g:'Charlie Brown',c:'#b5651d'},
+ {id:'cb-pump',sc:['#1a1a40','#3b2a6b','#3a5a2a','🎃','🌕','🍂'],e:'🎃',n:"It's the Great Pumpkin, Charlie Brown",m:25,g:'Charlie Brown',c:'#f08a24'},
+ {id:'b-nut',sc:['#f7c6dc','#e0559a','#8a1538','🩰','💂','✨'],e:'🎀',n:'Barbie in the Nutcracker',m:78,g:'Barbie',c:'#e0559a'},
+ {id:'b-perfect',sc:['#9fd3ff','#e9f6ff','#fff','🎁','🐕','❄️'],e:'🎁',n:'Barbie: A Perfect Christmas',m:80,g:'Barbie',c:'#c8102e'},
+ {id:'b-carol',sc:['#3b2a6b','#e0559a','#fff','👑','🕯️','⭐'],e:'🕯️',n:'Barbie in A Christmas Carol',m:76,g:'Barbie',c:'#a8790a'},
+ {id:'home',sc:['#0b2238','#123c6b','#fff','🏠','❄️','😱'],e:'🏠',n:'Home Alone',m:103,g:'Christmas Classics',c:'#c8102e'},
+ {id:'jingle',sc:['#e8742c','#ffd23d','#c8102e','🦸','🛍️','🎄'],e:'🦸',n:'Jingle All the Way',m:89,g:'Christmas Classics',c:'#e8742c'},
+ {id:'miracle',sc:['#0b2238','#1f6b3a','#fff','🎅','🏙️','✉️'],e:'🎅',n:'Miracle on 34th Street',m:114,g:'Christmas Classics',c:'#1f6b3a'},
+ {id:'carol',sc:['#2a2a3a','#55557a','#dcdce8','🎩','🕯️','👻'],e:'🎩',n:'A Christmas Carol',m:100,g:'Christmas Classics',c:'#4a4a6a'}];
 const ST=[
  {n:'Gravette',s:'AR',lo:-94.45,la:36.42,h:0,p:'n',f:'Home! Wave goodbye to the house and buckle up.'},
  {n:'Tulsa',s:'OK',lo:-95.99,la:36.15,h:1.8,p:'s',f:'Welcome to Oklahoma! Tulsa sits on the Arkansas River, named just like our home state.'},
@@ -250,6 +262,7 @@ const snacks=()=>SN.concat(S.add.s), movies=()=>MV.concat(S.add.m);
 const len=m=>{if(!m)return '';const h=Math.floor(m/60),r=m%60;return 'About '+(h?h+' hr ':'')+(r?r+' min':'')};
 
 const pic=(x,c)=>x.img?'<img class="'+(c||'ph')+'" src="img/'+esc(x.img)+'" alt="">':'<span class="'+(c?c+' em':'e')+'">'+esc(x.e)+'</span>';
+const scene=(x,big)=>x.sc?'<span class="sc'+(big?' big':'')+'" style="background:linear-gradient('+x.sc[0]+','+x.sc[1]+');--gr:'+x.sc[2]+'"><i class="a">'+x.sc[4]+'</i><i class="b">'+x.sc[5]+'</i><i class="h">'+x.sc[3]+'</i></span>':'<span class="e">'+esc(x.e)+'</span>';
 function renderSnacks(){
   const list=snacks().filter(x=>!S.hide[x.id]);
   if(!list.length){$('snackList').innerHTML='<div class="empty">The Snack Shack is empty! Grown-ups can add snacks.</div>';return}
@@ -262,17 +275,23 @@ function renderMovies(){
   if(!list.length){$('movieList').innerHTML='<div class="empty">No movies on the list. Grown-ups can add some.</div>';return}
   $('movieList').innerHTML=MG.map(g=>{
     const it=list.filter(x=>(x.g||'More movies')===g);if(!it.length)return '';
-    return '<h3 class="cat f" style="color:var(--grn)">'+g+'</h3><div class="grid mgrid">'+it.map(x=>'<button class="item mv" style="--c:'+esc(x.c||'#c8102e')+'" data-k="m" data-id="'+esc(x.id)+'"><span class="e">'+esc(x.e)+'</span><b>'+esc(x.n)+'</b><small>'+esc(len(x.m))+'</small></button>').join('')+'</div>'}).join('');
+    return '<h3 class="cat f" style="color:var(--grn)">'+g+'</h3><div class="grid mgrid">'+it.map(x=>'<button class="item mv" style="--c:'+esc(x.c||'#c8102e')+'" data-k="m" data-id="'+esc(x.id)+'">'+scene(x)+'<b>'+esc(x.n)+'</b><small>'+esc(len(x.m))+'</small></button>').join('')+'</div>'}).join('');
 }
+let CUR='',SPEAK=true;
+try{SPEAK=localStorage.getItem(K+'-speak')!=='off'}catch(e){}
+function say(t){try{if(!SPEAK||!t||!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.9;u.pitch=1.1;speechSynthesis.speak(u)}catch(e){}}
 function ticket(k,id){
   const x=(k==='s'?snacks():movies()).find(o=>o.id===id);if(!x)return;
-  if(x.img)$('tke').innerHTML='<img src="img/'+esc(x.img)+'" alt="">';else $('tke').textContent=x.e;$('tkn').textContent=x.n;
+  if(x.img)$('tke').innerHTML='<img src="img/'+esc(x.img)+'" alt="">';else if(x.sc)$('tke').innerHTML=scene(x,1);else $('tke').textContent=x.e;
+  CUR=x.n;say(x.n);$('tkn').textContent=x.n;
   if(k==='s')$('tkp').textContent='May I please have this snack?';
   else $('tkp').textContent=x.m?'Can we watch this next? We will drive about '+Math.max(10,Math.round(x.m/60*MPH/10)*10)+' miles while it plays.':'Can we watch this next?';
   $('tkov').hidden=false;$('tkok').focus();
 }
 $('main').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)ticket(b.dataset.k,b.dataset.id)});
 $('tkok').onclick=()=>{$('tkov').hidden=true};
+$('tksay').onclick=()=>say(CUR);
+$('spk').checked=SPEAK;$('spk').onchange=e=>{SPEAK=e.target.checked;try{localStorage.setItem(K+'-speak',SPEAK?'on':'off')}catch(x){}if(!SPEAK)try{speechSynthesis.cancel()}catch(x){}};
 $('tkov').onclick=e=>{if(e.target===$('tkov'))$('tkov').hidden=true};
 
 function progress(){
