@@ -42,34 +42,42 @@ header{position:relative;flex:none;background:linear-gradient(#0b2238,#123c2e);c
 header>svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:55%;pointer-events:none}
 .top{position:relative;display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap}
 .top h1{font-size:clamp(30px,5.2vw,46px);flex:1 1 auto;color:#fff;text-shadow:0 2px 0 #7a0c1c}
-.togo{font-weight:800;font-size:15px;background:#fff;color:var(--red);border-radius:99px;padding:6px 12px;white-space:nowrap}
+.togo{font:800 15px/1.2 Nunito,system-ui,sans-serif;background:#fff;color:var(--red);border:0;border-radius:99px;padding:9px 14px;min-height:40px;white-space:nowrap;box-shadow:0 3px 0 #7a0c1c}
+.togo:active{transform:translateY(2px);box-shadow:0 1px 0 #7a0c1c}
+.buddy{width:46px;height:46px;border-radius:50%;border:3px solid #fff;background:#f2c14e;font-size:26px;line-height:1;padding:0;box-shadow:0 3px 0 rgba(0,0,0,.3)}
 .gu{position:relative;border:2px solid rgba(255,255,255,.8);background:transparent;color:#fff;border-radius:99px;padding:8px 14px;font-size:13px;font-weight:800;min-height:40px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overflow:hidden}
 .gu::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.35);transform:scaleX(0);transform-origin:left}
 .gu.hold::before{transform:scaleX(1);transition:transform 1.2s linear}
 .gu span{position:relative}
+.gu .sm{display:none;font-size:20px}
+.badge{position:absolute;top:-2px;right:-2px;min-width:22px;height:22px;border-radius:11px;background:#ffd23d;color:#231512;font:800 13px/22px Nunito,system-ui,sans-serif;text-align:center;padding:0 5px}
+.gu{overflow:visible}.gu::before{border-radius:99px}
+@media(max-width:600px){header{padding-top:20px}.top{flex-wrap:nowrap;gap:8px}.top h1{font-size:clamp(22px,7vw,30px);flex:1 1 auto}.togo{padding:8px 10px;font-size:14px}.gu{padding:6px 8px;min-width:44px}.gu .lg{display:none}.gu .sm{display:inline}.buddy{width:42px;height:42px;font-size:23px;flex:none}}
+@media(max-width:900px){.gu{padding:6px 8px;min-width:44px}.gu .lg{display:none}.gu .sm{display:inline}}
+@media(max-width:600px){#togot{display:none}.togo::after{content:attr(data-s)}}
 .road{position:relative;height:52px;margin:6px 8px 0}
 .tar{position:absolute;left:0;right:0;top:30px;height:12px;border-radius:8px;background:#3a2a24 repeating-linear-gradient(90deg,transparent 0 14px,#ffd23d 14px 26px,transparent 26px 40px) center/100% 2px no-repeat}
 .fill{position:absolute;left:0;top:30px;height:12px;border-radius:8px;background:repeating-linear-gradient(45deg,#c8102e 0 8px,#fff 8px 16px);transition:width 1s}
 .tick{position:absolute;top:32px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#fff}
-.car{position:absolute;top:0;font-size:32px;line-height:1;transform:translateX(-50%);transition:left 1s;text-align:center}
-.car i{display:block;font-style:normal;transform:scaleX(-1)}
-.car b{position:absolute;left:50%;top:-12px;font-size:18px;transform:translateX(-30%)}
+.car{position:absolute;top:-2px;line-height:1;transform:translateX(-50%);transition:left 1s;text-align:center}
+.car .van{display:block;width:58px;height:36px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
 .ends{position:relative;display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:13px;color:#2b1a10}
 .ends span{background:rgba(255,255,255,.85);border-radius:99px;padding:1px 8px}
 </style>
 <header>
   <div class="snow"></div>
   <svg viewBox="0 0 400 60" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <path d="M0 60V46q40-12 90-4t110 2 100-6 100 6v16z" fill="#fff" opacity=".9"/>
+    <path d="M0 48V38h26l6-8h34l6 8h70l6-10h40l6 10h58l8-7h30l6 9h104v8z" fill="#2a3a5c"/><path d="M0 60V46q40-12 90-4t110 2 100-6 100 6v16z" fill="#fff" opacity=".9"/>
     <g fill="#1f6b3a"><path d="M30 46l9-22 9 22z"/><path d="M50 44l7-16 7 16z"/><path d="M330 42l9-22 9 22z"/><path d="M352 44l6-14 6 14z"/></g>
   </svg>
   <div class="lights"></div>
   <div class="top">
     <h1 class="xm">Are We There Yet?</h1>
-    <span class="togo" id="togo">About 18 hours to go</span>
-    <button class="gu" id="gu" aria-label="Grown-ups: press and hold to edit menus"><span>Grown-ups: hold</span></button>
+    <button class="togo" id="togo" aria-label="Are we there yet? Tap to hear how much longer">🙋 <span id="togot">About 18 hours to go</span></button>
+    <button class="buddy" id="buddy" aria-label="Pick your buddy"><span id="bud">🙂</span></button>
+    <button class="gu" id="gu" aria-label="Grown-ups: press and hold to edit menus"><span class="lg">Grown-ups: hold</span><span class="sm">⚙️</span><b class="badge" id="badge" hidden></b></button>
   </div>
-  <div class="road"><div class="tar"></div><div class="fill" id="fill"></div><div id="ticks"></div><div class="car" id="car"><b>🎄</b><i>🚐</i></div></div>
+  <div class="road"><div class="tar"></div><div class="fill" id="fill"></div><div id="ticks"></div><div class="car" id="car"><svg viewBox="0 0 64 40" class="van" aria-hidden="true"><path d="M12 9.5Q12 6 18 5L36 3.5Q38 6 36 9.5z" fill="#2e8f52"/><rect x="36" y="5.2" width="4" height="2.6" fill="#7a4a2a"/><path d="M20 4.2v6M29 3.6v6.4" stroke="#f2c14e" stroke-width="1.2"/><path d="M6 31V16q0-6 6-6h30q4 0 7 3l9 9q2 2 2 5v4z" fill="#c8102e"/><path d="M14 13h10v8H12v-6q0-2 2-2z" fill="#cdeeff"/><rect x="27" y="13" width="11" height="8" rx="1" fill="#cdeeff"/><path d="M41 13h2q2 0 4 2l5 6H41z" fill="#cdeeff"/><rect x="6" y="24" width="54" height="2.2" fill="#fff" opacity=".85"/><rect x="56.5" y="27" width="3.5" height="2.4" rx="1" fill="#ffd23d"/><circle cx="17" cy="32" r="5.6" fill="#222"/><circle cx="17" cy="32" r="2.3" fill="#d6d6d6"/><circle cx="47" cy="32" r="5.6" fill="#222"/><circle cx="47" cy="32" r="2.3" fill="#d6d6d6"/></svg></div></div>
   <div class="ends"><span>Home 🏠</span><span id="next">Next: Tulsa</span><span>Mesa 🌵</span></div>
 </header>
 
@@ -107,6 +115,25 @@ main{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px
 .mv b{display:block;padding:10px 8px 2px;font-weight:600}
 .mv small{display:block;padding-bottom:12px;font-family:Nunito,system-ui,sans-serif;font-weight:700;font-size:14px;color:var(--mute)}
 .note{margin:22px 0 0;font-size:14px;color:var(--mute)}
+body.net nav{padding-bottom:calc(max(10px,env(safe-area-inset-bottom)) + 34px)}
+.tap{animation:tap .28s ease-out}
+@keyframes tap{40%{transform:scale(.92)}100%{transform:scale(1)}}
+#edh:focus{outline:none}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+.howrow{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;font-size:40px;line-height:1;margin:10px 0 4px}
+.ask{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin:0 0 14px;border:0;border-radius:24px;padding:16px;min-height:72px;background:linear-gradient(90deg,#c8102e,#e8384f);color:#fff;font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:clamp(22px,4.5vw,30px);box-shadow:0 5px 0 #7a0c1c}
+.ask:active{transform:translateY(4px);box-shadow:0 1px 0 #7a0c1c}
+.send{background:var(--red)}
+.pick{width:100%;max-width:620px;max-height:90%;overflow-y:auto;background:#fffaf3;color:#231512;border-radius:28px;padding:22px;text-align:center}
+.pick h2{font-size:clamp(34px,7vw,46px);color:#c8102e}.pick p{margin:4px 0 14px;font-weight:700}
+.buds{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-bottom:16px}
+.buds button{display:flex;flex-direction:column;align-items:center;gap:4px;border:4px solid #f0ddd0;border-radius:22px;background:#fff;color:#231512;padding:10px 4px;font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:16px}
+.buds button span{font-size:50px;line-height:1}
+.buds button[aria-pressed=true]{border-color:#c8102e;background:#ffe9ec}
+.ord{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid var(--line)}
+.ord .who{font-size:30px}.ord img,.ord .em{width:44px;height:44px;border-radius:10px;object-fit:cover;font-size:30px;text-align:center;line-height:44px}
+.ord b{flex:1;font-family:Fredoka,system-ui,sans-serif;font-weight:600}
+.ord button{border:0;border-radius:99px;background:var(--grn);color:#fff;font-weight:800;padding:8px 14px;min-height:44px}
 .empty{padding:30px;text-align:center;border:3px dashed var(--line);border-radius:24px;color:var(--mute);font-weight:700}
 </style>
 <main id="main">
@@ -140,7 +167,8 @@ main{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px
 </style>
   <section class="view" id="v-map" hidden>
     <div class="hd"><h2 class="xm">Our Route to Mesa</h2><p>About 18 hours of driving, 1,150 miles</p></div>
-    <div class="mapcard"><div class="fig" id="mapfig"><svg id="map" role="img" aria-label="Map of the route from Gravette, Arkansas to Mesa, Arizona"></svg></div></div>
+    <button class="ask" id="ask2"><span style="font-size:38px">🙋</span> Are we there yet?</button>
+    <div class="mapcard"><div class="fig" id="mapfig"><svg id="mapsvg" role="img" aria-label="Map of the route from Gravette, Arkansas to Mesa, Arizona"></svg></div></div>
     <ol class="stops" id="stops"></ol>
     <p class="note">Grown-ups move the car from the Grown-ups menu. Times are driving hours without breaks, roughly.</p>
   </section>
@@ -156,7 +184,7 @@ main{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px
 .gbar .opts{display:flex;gap:8px;flex-wrap:wrap}
 .bingo{display:grid;gap:8px;grid-template-columns:repeat(var(--n),minmax(0,1fr));max-width:600px;margin:0 auto}
 .bcell{position:relative;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:3px solid var(--line);border-radius:18px;background:var(--card);font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:14px;line-height:1.05;padding:4px;text-align:center}
-.bcell .e{font-size:clamp(32px,8vw,58px);line-height:1}
+.bcell .e{font-size:clamp(30px,7vw,54px);line-height:1;margin-bottom:6px}
 .bcell.on{border-color:var(--grn);background:#e3f4e8}
 .bcell.on::after{content:"★";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(54px,14vw,96px);color:rgba(200,16,46,.55)}
 :root[data-theme=dark] .bcell.on{background:#1e4a36}
@@ -232,12 +260,15 @@ nav button[aria-current=true]{background:var(--red);color:#fff}
   <button data-v="map"><span>🗺️</span>Map</button>
 </nav>
 
-<div class="ov" id="tkov" hidden><div class="tk" role="dialog" aria-modal="true" aria-labelledby="tkn"><div class="k" id="tkk">To: Mom and Dad 🎁</div><div class="e" id="tke"></div><h2 class="f" id="tkn"></h2><p id="tkp"></p><div class="tkb"><button class="ghost hear" id="tksay" aria-label="Say the name again">🔊</button><button class="big" id="tkok">Got it!</button></div></div></div>
+<div class="ov" id="tkov" hidden><div class="tk" role="dialog" aria-modal="true" aria-labelledby="tkn"><div class="k" id="tkk">To: Mom and Dad 🎁</div><div class="e" id="tke"></div><h2 class="f" id="tkn"></h2><p id="tkp"></p><div class="tkb"><button class="ghost hear" id="tksay" aria-label="Say the name again">🔊</button><button class="big send" id="tksend" hidden>📨 Send</button><button class="big" id="tkok">Got it!</button></div></div></div>
 
+<div class="ov" id="budov" hidden><div class="pick" role="dialog" aria-modal="true" aria-labelledby="budh"><h2 class="xm" id="budh">Who is playing?</h2><p>Tap your buddy!</p><div class="buds" id="buds"></div><button class="ghost" id="budx">Not now</button></div></div>
 <div class="ov" id="edov" hidden><div class="ed" role="dialog" aria-modal="true" aria-labelledby="edh">
-  <h2 class="f" id="edh">Grown-up menu</h2>
+  <h2 class="f" id="edh" tabindex="-1">Grown-up menu</h2>
   <div class="sync" id="sync">Checking sync…</div>
-  <label class="row spk"><input type="checkbox" id="spk" checked> Say snack and movie names out loud on this tablet</label>
+  <div id="ordbox" hidden><h3 class="f">Snack and movie orders</h3><div id="orders"></div></div>
+  <label class="row spk"><input type="checkbox" id="spk" checked> Talk out loud on this tablet</label>
+  <label class="row spk"><input type="checkbox" id="snd" checked> Play happy sounds on this tablet</label>
   <h3 class="f">Where are we now?</h3><div class="where" id="where"></div>
   <h3 class="f">Snacks</h3><div style="color:var(--mute);font-size:15px">Untick anything that's run out.</div><div id="edS"></div>
   <form class="add" id="addS"><input class="em" id="aSe" maxlength="4" placeholder="🥨" aria-label="Snack picture (emoji)"><input class="nm" id="aSn" placeholder="New snack" aria-label="Snack name"><select id="aSc" aria-label="Snack group"></select><button class="ghost">Add</button></form>
@@ -326,18 +357,76 @@ function renderMovies(){
 let CUR='',SPEAK=true;
 try{SPEAK=localStorage.getItem(K+'-speak')!=='off'}catch(e){}
 function say(t){try{if(!SPEAK||!t||!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.9;u.pitch=1.1;speechSynthesis.speak(u)}catch(e){}}
+let SOUND=true,AC=null;
+try{SOUND=localStorage.getItem(K+'-sound')!=='off'}catch(e){}
+function beep(kind){
+  if(!SOUND)return;
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+    const seq={tap:[[660,.07]],yes:[[660,.09],[990,.14]],win:[[523,.12],[659,.12],[784,.12],[1047,.3]],no:[[300,.18]]}[kind]||[[660,.07]];
+    let t=AC.currentTime;seq.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.02);t+=d*.9});
+  }catch(e){}
+}
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const c=document.createElement('canvas');c.id='confetti';document.body.appendChild(c);
+  const x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight,cols=['#c8102e','#1f6b3a','#f2c14e','#2f7fd6','#ff7eb6','#fff'];
+  const P=[...Array(140)].map(()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,s:6+Math.random()*7,r:Math.random()*6,c:cols[Math.floor(Math.random()*cols.length)]}));
+  const t0=performance.now();
+  (function f(t){x.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.r+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(t-t0<2200)requestAnimationFrame(f);else c.remove()})(t0);
+}
+function tapFx(el){if(!el)return;el.classList.remove('tap');void el.offsetWidth;el.classList.add('tap')}
+function howLong(){$('tksend').hidden=true;
+  const left=TOT-ST[S.at].h,mv=Math.max(1,Math.round(left/1.5));
+  $('tkk').textContent='Are we there yet?';
+  if(S.at===ST.length-1){$('tke').textContent='🎉';$('tkn').textContent='Yes! We made it!';$('tkp').textContent='Welcome to Mesa!';CUR='Yes! We made it to Mesa!';beep('win');confetti()}
+  else if(left<1){$('tke').textContent='🏁';$('tkn').textContent='Almost!';$('tkp').textContent='Less than one movie to go!';CUR='Almost there! Less than one movie to go!';beep('yes')}
+  else{$('tke').innerHTML='<div class="howrow">'+'🎬'.repeat(Math.min(mv,14))+'</div>';$('tkn').textContent='Not yet!';$('tkp').textContent='About '+Math.round(left)+' hours. That is about '+mv+' movie'+(mv>1?'s':'')+'!';CUR='Not yet! We have about '+Math.round(left)+' hours to go. That is about '+mv+' movie'+(mv>1?'s':'')+'!';beep('tap')}
+  say(CUR);$('tkov').hidden=false;$('tkok').focus();
+}
+$('togo').onclick=howLong;$('ask2').onclick=howLong;
+const BUD=[['🦊','Fox'],['🐻','Bear'],['🐰','Bunny'],['🐸','Frog'],['🦁','Lion'],['🐧','Penguin'],['🦄','Unicorn'],['🐶','Puppy'],['🐱','Kitty'],['🐵','Monkey'],['🧑','Grown-up']];
+const GROWN=BUD.length-1;
+let ME=-1,MINE={},SEEN={},CURT=null;S.req=[];
+try{ME=parseInt(localStorage.getItem(K+'-buddy'),10);if(!(ME>=0&&ME<BUD.length))ME=-1;MINE=JSON.parse(localStorage.getItem(K+'-mine')||'{}')||{}}catch(e){}
+const saveMine=()=>{try{localStorage.setItem(K+'-mine',JSON.stringify(MINE))}catch(e){}};
+function showBud(){$('bud').textContent=ME>=0?BUD[ME][0]:'🙂';$('buddy').setAttribute('aria-label',ME>=0?'Your buddy is '+BUD[ME][1]+'. Tap to change.':'Pick your buddy')}
+function pickBud(){$('buds').innerHTML=BUD.map((b,i)=>'<button data-bud="'+i+'" aria-pressed="'+(i===ME)+'"><span>'+b[0]+'</span>'+b[1]+'</button>').join('');$('budov').hidden=false;say('Who is playing? Tap your buddy!')}
+$('buddy').onclick=pickBud;
+$('budx').onclick=()=>{$('budov').hidden=true};
+$('buds').addEventListener('click',e=>{const b=e.target.closest('[data-bud]');if(!b)return;ME=+b.dataset.bud;try{localStorage.setItem(K+'-buddy',String(ME))}catch(x){}showBud();renderOrders();beep('yes');say(ME===GROWN?'Hi, grown-up! Snack orders will show up here.':'Hi, '+BUD[ME][1]+'!');setTimeout(()=>{$('budov').hidden=true},700)});
+function renderOrders(){
+  const R=S.req||[],g=ME===GROWN;
+  $('badge').hidden=!(g&&R.length);$('badge').textContent=R.length;
+  $('ordbox').hidden=!R.length&&!g;
+  $('orders').innerHTML=R.length?R.map(r=>'<div class="ord"><span class="who">'+(BUD[r.w]?BUD[r.w][0]:'🙂')+'</span>'+(r.img?'<img src="img/'+esc(r.img)+'" alt="">':'<span class="em">'+esc(r.e)+'</span>')+'<b>'+esc(BUD[r.w]?BUD[r.w][1]:'Someone')+' wants '+esc(r.n)+'</b><button data-done="'+esc(r.id)+'">✓ Done</button></div>').join('')+'<p style="margin:10px 0 0"><button class="ghost" data-done="*">Clear all</button></p>':'<p style="color:var(--mute);margin:4px 0">No orders right now. When a kid taps 📨 Send, it shows up here.</p>';
+}
+function onReq(list){
+  const ids={};(list||[]).forEach(r=>{ids[r.id]=1});
+  if(ME===GROWN)(list||[]).forEach(r=>{if(!SEEN[r.id]&&r.t>Date.now()-10*60e3){beep('yes');say((BUD[r.w]?BUD[r.w][1]:'Someone')+' wants '+r.n)}});
+  Object.keys(MINE).forEach(id=>{if(SEEN[id]&&!ids[id]){beep('yes');say('Mom and Dad saw your order for '+MINE[id]+'!');delete MINE[id];saveMine()}});
+  SEEN=ids;S.req=list||[];renderOrders();
+}
+$('orders').addEventListener('click',e=>{const b=e.target.closest('[data-done]');if(!b)return;const id=b.dataset.done;if(id==='*'){send({op:'reqclear'});onReq([])}else{send({op:'reqdone',id:id});onReq(S.req.filter(r=>r.id!==id))}});
+$('tksend').onclick=()=>{
+  if(!CURT)return;const x=CURT,id='r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const r={id:id,w:ME>=0?ME:0,k:x.k,i:x.id,n:x.n,e:x.e||'',img:x.img||'',t:Date.now()};
+  MINE[id]=x.n;saveMine();send({op:'req',r:r});
+  $('tksend').hidden=true;$('tkp').textContent='Sent! Mom and Dad will see it on their phone.';beep('yes');CUR='I told Mom and Dad!';say(CUR);
+};
 function ticket(k,id){
   const x=(k==='s'?snacks():movies()).find(o=>o.id===id);if(!x)return;
-  $('tkk').textContent='To: Mom and Dad 🎁';
+  $('tkk').textContent=ME>=0&&ME!==GROWN?BUD[ME][0]+' '+BUD[ME][1]+' wants…':'To: Mom and Dad 🎁';beep('tap');
+  CURT=Object.assign({k:k},x);$('tksend').hidden=MODE==='local'||ME===GROWN;
   if(x.img)$('tke').innerHTML='<img src="img/'+esc(x.img)+'" alt="">';else if(x.sc)$('tke').innerHTML=scene(x,1);else $('tke').textContent=x.e;
   CUR=x.n;say(x.n);$('tkn').textContent=x.n;
   if(k==='s')$('tkp').textContent='May I please have this snack?';
   else $('tkp').textContent=x.m?'Can we watch this next? We will drive about '+Math.max(10,Math.round(x.m/60*MPH/10)*10)+' miles while it plays.':'Can we watch this next?';
   $('tkov').hidden=false;$('tkok').focus();
 }
-$('main').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)ticket(b.dataset.k,b.dataset.id)});
+$('main').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b){tapFx(b);ticket(b.dataset.k,b.dataset.id)}});
 $('tkok').onclick=()=>{$('tkov').hidden=true};
 $('tksay').onclick=()=>say(CUR);
+$('snd').checked=SOUND;$('snd').onchange=e=>{SOUND=e.target.checked;try{localStorage.setItem(K+'-sound',SOUND?'on':'off')}catch(x){}};
 $('spk').checked=SPEAK;$('spk').onchange=e=>{SPEAK=e.target.checked;try{localStorage.setItem(K+'-speak',SPEAK?'on':'off')}catch(x){}if(!SPEAK)try{speechSynthesis.cancel()}catch(x){}};
 $('tkov').onclick=e=>{if(e.target===$('tkov'))$('tkov').hidden=true};
 
@@ -345,7 +434,7 @@ function progress(){
   const cur=ST[S.at],pct=cur.h/TOT*100;
   $('car').style.left=pct+'%';$('fill').style.width=pct+'%';
   const left=TOT-cur.h;
-  $('togo').textContent=S.at===ST.length-1?'We made it! 🎉':left<1?'Less than an hour to go':'About '+Math.round(left)+' hours to go';
+  $('togot').textContent=S.at===ST.length-1?'We made it! 🎉':left<1?'Less than an hour to go':'About '+Math.round(left)+' hours to go';$('togo').dataset.s=S.at===ST.length-1?'🎉':left<1?'Almost!':Math.round(left)+' hrs';
   $('next').textContent=S.at<ST.length-1?'Next: '+ST[S.at+1].n:'Merry Christmas!';
   $('stops').innerHTML=ST.map((s,i)=>'<li class="stop '+(i<S.at?'done':i===S.at?'now':'')+'"><span class="t">'+(i?'~'+Math.round(s.h)+' hr':'Start')+'</span><span class="d"></span><span><b>'+s.n+'</b>, '+s.s+(i===S.at?' · we are here':'')+'<small>'+s.f+'</small></span></li>').join('');
   $('where').innerHTML=ST.map((s,i)=>'<button type="button" data-at="'+i+'" aria-pressed="'+(i===S.at)+'">'+s.n+'</button>').join('');
@@ -353,7 +442,8 @@ function progress(){
 }
 $('ticks').innerHTML=ST.slice(1,-1).map(s=>'<span class="tick" style="left:'+(s.h/TOT*100)+'%"></span>').join('');
 
-const svg=$('map');
+const svg=$('mapsvg');
+const VAN=$('car').querySelector('svg').innerHTML;
 const X0=-114.3,X1=-92.8,Y0=31.7,Y1=37.3,KX=.819;
 function draw(){
   const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
@@ -375,8 +465,10 @@ function draw(){
     const show=W>=520||i===0||i===ST.length-1||i===S.at;if(!show)return;
     const d={n:[0,-14,'middle'],s:[0,24,'middle'],w:[-12,5,'end'],e:[12,5,'start']}[s.p];
     o+='<text x="'+(x+d[0])+'" y="'+(y+d[1])+'" text-anchor="'+d[2]+'" font-size="'+fs+'" font-weight="600" fill="var(--ink)">'+s.n+'</text>'});
-  const c=P(ST[S.at].lo,ST[S.at].la);
-  o+='<g transform="translate('+c[0]+','+(c[1]-(ST[S.at].p==='n'?34:18))+')"><text x="0" y="0" text-anchor="middle" font-size="'+(W<520?24:30)+'" style="stroke:none" transform="scale(-1,1)">🚐</text></g>';
+  const LM=[['🛢️',-96.75,35.8,0,22],['🌬️',-99.7,35.33,0,-20],['🚗',-102.1,35.2,0,-18],['⛰️',-106.2,35.12,0,-20],['🪨',-108.0,35.32,0,22],['🦖',-110.16,34.9,0,-20],['🌲',-111.33,34.23,20,4],['🌵',-111.83,33.42,22,4]];
+  LM.forEach((m,i)=>{if(W<520&&i%2)return;const q=P(m[1],m[2]);o+='<text x="'+(q[0]+m[3])+'" y="'+(q[1]+m[4])+'" text-anchor="middle" dominant-baseline="middle" font-size="'+(W<520?15:19)+'" style="stroke:none">'+m[0]+'</text>'});
+  const c=P(ST[S.at].lo,ST[S.at].la),vw=W<520?44:58;
+  o+='<svg x="'+(c[0]-vw/2)+'" y="'+(c[1]-vw*.62-(ST[S.at].p==='n'?20:6))+'" width="'+vw+'" height="'+(vw*.625)+'" viewBox="0 0 64 40">'+VAN+'</svg>';
   svg.innerHTML=o;
 }
 const ro=new ResizeObserver(draw);ro.observe($('mapfig'));
@@ -393,14 +485,14 @@ addEventListener('hashchange',()=>go(location.hash.slice(1)));
 /* grown-up editor, opened by press-and-hold so little fingers don't stumble in */
 const gu=$('gu');let ht=null;
 const stop=()=>{clearTimeout(ht);gu.classList.remove('hold')};
-gu.addEventListener('pointerdown',e=>{e.preventDefault();gu.classList.add('hold');ht=setTimeout(()=>{stop();openEd()},1200)});
+gu.addEventListener('pointerdown',e=>{e.preventDefault();if(ME===GROWN){openEd();return}gu.classList.add('hold');ht=setTimeout(()=>{stop();openEd()},1200)});
 ['pointerup','pointerleave','pointercancel'].forEach(t=>gu.addEventListener(t,stop));
 gu.addEventListener('contextmenu',e=>e.preventDefault());
 gu.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEd()}});
 $('aSc').innerHTML=Object.keys(CAT).map(c=>'<option>'+c+'</option>').join('');
 function rowsFor(list,custom){return list.map(x=>'<label class="row"><input type="checkbox" data-h="'+esc(x.id)+'"'+(S.hide[x.id]?'':' checked')+'>'+pic(x,'th')+'<span>'+esc(x.n)+'</span>'+(custom.indexOf(x)>=0?'<button type="button" class="x" data-del="'+esc(x.id)+'" aria-label="Remove '+esc(x.n)+'">✕</button>':'')+'</label>').join('')}
 function renderEd(){$('edS').innerHTML=rowsFor(snacks(),S.add.s);$('edM').innerHTML=rowsFor(movies(),S.add.m)}
-function openEd(){renderEd();$('edov').hidden=false;$('edok').focus()}
+function openEd(){renderEd();renderOrders();$('edov').hidden=false;const d=$('edov').querySelector('.ed');d.scrollTop=0;$('edh').focus({preventScroll:true})}
 function all(){renderSnacks();renderMovies();renderEd()}
 /* shared sync: on claude.ai it uses the artifact's database; on the family website it uses the site's own small server at /api/trip; otherwise it stays on this device */
 let MODE='local',DB=null,PEND=[],LAST='',busy=false;
@@ -419,6 +511,9 @@ function dbOp(o){
   else if(o.op==='hide'){if(o.off)put('hidden/'+o.id,{id:o.id,off:true});else del('hidden/'+o.id)}
   else if(o.op==='add')put('custom/'+o.item.id,Object.assign({k:o.k},o.item));
   else if(o.op==='del'){del('custom/'+o.id);del('hidden/'+o.id)}
+  else if(o.op==='req')put('req/'+o.r.id,o.r);
+  else if(o.op==='reqdone')del('req/'+o.id);
+  else if(o.op==='reqclear')(S.req||[]).forEach(r=>del('req/'+r.id));
   else if(o.op==='reset'){(o.hide||[]).forEach(id=>del('hidden/'+id));(o.custom||[]).forEach(id=>del('custom/'+id))}
 }
 function send(o){if(MODE==='db')dbOp(o);else if(MODE==='net'){PEND.push(o);savePend();poll()}}
@@ -428,6 +523,7 @@ function applyRemote(st){
   S.at=Math.min(ST.length-1,Math.max(0,st.at|0));
   const h={};if(st.hide&&typeof st.hide==='object')Object.keys(st.hide).forEach(id=>{if(st.hide[id])h[String(id)]=true});S.hide=h;
   const A=st.add||{};S.add={s:(Array.isArray(A.s)?A.s:[]).map(cleanS).filter(Boolean),m:(Array.isArray(A.m)?A.m:[]).map(cleanM).filter(Boolean)};
+  onReq((Array.isArray(st.req)?st.req:[]).filter(r=>r&&r.id&&r.n).map(r=>({id:String(r.id),w:r.w|0,k:r.k==='m'?'m':'s',n:String(r.n),e:String(r.e||''),img:/^[\w.-]+$/.test(r.img||'')?r.img:'',t:+r.t||0})));
   save();progress();all();
 }
 async function poll(){
@@ -457,14 +553,15 @@ if(inClaude){
       DB=db;MODE='db';syncMsg(true,ON);
       db.doc('trip/state').onSnapshot(s=>{if(!s.exists)return;S.at=Math.min(ST.length-1,Math.max(0,s.data().at|0));save();progress()},fail);
       db.collection('hidden').onSnapshot(q=>{if(q.metadata&&q.metadata.fromCache&&!q.docs.length)return;const h={};q.docs.forEach(d=>{const x=d.data();if(x&&x.off)h[String(x.id||d.id)]=true});S.hide=h;save();all()},fail);
+      db.collection('req').onSnapshot(q=>{if(q.metadata&&q.metadata.fromCache&&!q.docs.length)return;onReq(q.docs.map(d=>d.data()).filter(r=>r&&r.id&&r.n).sort((a,b)=>(a.t||0)-(b.t||0)).map(r=>({id:String(r.id),w:r.w|0,k:r.k==='m'?'m':'s',n:String(r.n),e:String(r.e||''),img:/^[\w.-]+$/.test(r.img||'')?r.img:'',t:+r.t||0})))},fail);
       db.collection('custom').onSnapshot(q=>{if(q.metadata&&q.metadata.fromCache&&!q.docs.length)return;const a={s:[],m:[]};
         q.docs.map(d=>d.data()).filter(x=>x&&x.n&&x.id).sort((x,y)=>(x.t||0)-(y.t||0)).forEach(x=>{if(x.k==='m')a.m.push(cleanM(x));else a.s.push(cleanS(x))});
         S.add=a;save();all()},fail);
     }catch(e){fail()}
   })();
 }else if(/^https?:$/.test(location.protocol)){
-  MODE='net';syncMsg(false,'Connecting…');poll();
-  setInterval(()=>{if(!document.hidden)poll()},15000);
+  MODE='net';document.body.classList.add('net');syncMsg(false,'Connecting…');poll();
+  setInterval(()=>{if(!document.hidden)poll()},10000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
   addEventListener('online',poll);
   if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -506,7 +603,7 @@ function newCard(){G.card=shuffle([...SPOT.keys()]).slice(0,G.size*G.size);G.mar
 if(![3,4].includes(G.size))G.size=3;
 if(!Array.isArray(G.card)||G.card.length!==G.size*G.size||G.card.some(i=>!SPOT[i]))newCard();
 if(!G.hunt||typeof G.hunt!=='object')G.hunt={};
-function cheer(head,text,emo,speech){$('tkk').textContent=head;$('tke').textContent=emo;$('tkn').textContent=text;$('tkp').textContent='';CUR=speech;say(speech);$('tkov').hidden=false;$('tkok').focus()}
+function cheer(head,text,emo,speech){beep('win');confetti();$('tksend').hidden=true;$('tkk').textContent=head;$('tke').textContent=emo;$('tkn').textContent=text;$('tkp').textContent='';CUR=speech;say(speech);$('tkov').hidden=false;$('tkok').focus()}
 function renderGame(){
   document.querySelectorAll('#gpick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===G.game));
   const el=$('game');
@@ -525,11 +622,11 @@ function renderGame(){
 }
 $('gpick').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;G.game=b.dataset.g;gsave();renderGame();say({bingo:'Road trip bingo!',hunt:'Scavenger hunt!',guess:'Guess what I am!',spy:'I spy!'}[G.game]);if(G.game==='spy')say('I spy something '+SPY[G.spy%SPY.length][0]+'!')});
 $('game').addEventListener('click',e=>{
-  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  const t=e.target.closest('button');if(!t)return;const d=t.dataset;tapFx(t);
   if(d.gs){G.size=+d.gs;newCard();renderGame();return}
   if(d.gnew){newCard();renderGame();say('New card!');return}
-  if(d.b!=null){const i=+d.b,before=wins();G.marks[i]=!G.marks[i];gsave();renderGame();say(SPOT[G.card[i]][1]);if(wins()>before)setTimeout(()=>cheer('You did it!','BINGO!','🎉','Bingo! You got a whole row!'),500);return}
-  if(d.h!=null){const i=+d.h;if(G.hunt[i])delete G.hunt[i];else G.hunt[i]=true;gsave();renderGame();if(G.hunt[i]){say('You found the '+HUNT[i][1]+'!');if(HUNT.every((_,k)=>G.hunt[k]))setTimeout(()=>cheer('Super spotter!','You found them all!','🏆','You found everything! Great job!'),600)}return}
+  if(d.b!=null){const i=+d.b,before=wins();G.marks[i]=!G.marks[i];beep(G.marks[i]?'yes':'tap');gsave();renderGame();say(SPOT[G.card[i]][1]);if(wins()>before)setTimeout(()=>cheer('You did it!','BINGO!','🎉','Bingo! You got a whole row!'),500);return}
+  if(d.h!=null){const i=+d.h;if(G.hunt[i])delete G.hunt[i];else G.hunt[i]=true;gsave();renderGame();if(G.hunt[i]){beep('yes');say('You found the '+HUNT[i][1]+'!');if(HUNT.every((_,k)=>G.hunt[k]))setTimeout(()=>cheer('Super spotter!','You found them all!','🏆','You found everything! Great job!'),600)}return}
   if(d.hreset){G.hunt={};gsave();renderGame();return}
   if(d.gq){const r=RID[G.gi%RID.length];
     if(d.gq==='clue'){G.gc=Math.min(3,G.gc+1);say(r[2][G.gc-1])}
@@ -539,7 +636,9 @@ $('game').addEventListener('click',e=>{
     gsave();renderGame();return}
   if(d.sy){if(d.sy==='next'){let n;do{n=Math.floor(Math.random()*SPY.length)}while(n===G.spy%SPY.length);G.spy=n;gsave();renderGame()}say('I spy something '+SPY[G.spy%SPY.length][0]+'!')}
 });
+showBud();renderOrders();
 renderSnacks();renderMovies();progress();go(location.hash.slice(1));
+if(ME<0)setTimeout(pickBud,700);
 }
 </script>
 </body>

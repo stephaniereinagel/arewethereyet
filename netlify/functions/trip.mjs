@@ -7,7 +7,7 @@ const KEY = "state";
 const MAX_ITEMS = 60;
 const headers = { "content-type": "application/json", "cache-control": "no-store" };
 
-const blank = () => ({ at: 0, hide: {}, add: { s: [], m: [] }, t: 0 });
+const blank = () => ({ at: 0, hide: {}, add: { s: [], m: [] }, req: [], t: 0 });
 const str = (v, n = 80) => String(v == null ? "" : v).slice(0, n);
 const id = (v) => str(v, 40).replace(/[^\w-]/g, "");
 
@@ -43,6 +43,17 @@ function apply(st, o) {
     st.add.s = st.add.s.filter((x) => x.id !== k);
     st.add.m = st.add.m.filter((x) => x.id !== k);
     delete st.hide[k];
+  } else if (o.op === "req") {
+    // a kid's snack or movie request, shown on the grown-up's phone until marked done
+    const r = o.r || {};
+    const it = { id: id(r.id), w: Math.max(0, Math.min(20, parseInt(r.w, 10) || 0)), k: r.k === "m" ? "m" : "s", i: id(r.i), n: str(r.n), e: str(r.e, 8), img: str(r.img, 40).replace(/[^\w.-]/g, ""), t: Number(r.t) || Date.now() };
+    if (!it.id || !it.n) return;
+    st.req = st.req.filter((x) => x.id !== it.id).concat(it).slice(-40);
+  } else if (o.op === "reqdone") {
+    const k = id(o.id);
+    st.req = st.req.filter((x) => x.id !== k);
+  } else if (o.op === "reqclear") {
+    st.req = [];
   } else if (o.op === "reset") {
     st.hide = {};
     st.add = { s: [], m: [] };
@@ -55,6 +66,7 @@ export default async (req) => {
   const st = Object.assign(blank(), saved || {});
   st.hide = st.hide && typeof st.hide === "object" ? st.hide : {};
   st.add = { s: (st.add && st.add.s) || [], m: (st.add && st.add.m) || [] };
+  st.req = Array.isArray(st.req) ? st.req : [];
 
   if (req.method === "GET") return new Response(JSON.stringify(st), { headers });
   if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
