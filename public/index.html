@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Are We There Yet?</title>
-<meta name="claude:search" content="Are We There Yet? is a Christmas-themed kid-friendly road trip app for a long family drive from Gravette, Arkansas to Mesa, Arizona. Kids pick an animal buddy, tap big photo and picture buttons to ask for a snack or a potty break or pick a holiday movie from picture tiles that say their names out loud, play picture games like road trip bingo, a scavenger hunt, guess-what riddles, I spy, memory match, animal sounds, counting, drawing, and logic puzzles like patterns, odd one out and picture sudoku, and follow a map of the route that can move along with a grown-up's phone location with fun facts at each stop. Snowy night sky, Christmas lights and a candy-cane progress road with a car moving toward Mesa. Grown-ups can move the car and hide or add snacks and movies, and those changes show on every device with the app open.">
+<meta name="claude:search" content="Are We There Yet? is a Christmas-themed kid-friendly road trip app for a long family drive from Gravette, Arkansas to Mesa, Arizona. Kids pick an animal buddy, tap big photo and picture buttons to ask for a snack or a potty break or pick a holiday movie from picture tiles that say their names out loud, play picture games like road trip bingo, a scavenger hunt, guess-what riddles, I spy, memory match, animal sounds, counting, drawing, logic puzzles like patterns, odd one out and picture sudoku, and play tic-tac-toe, a battleship-style sea battle or a reindeer race with each other across tablets, and follow a map of the route that can move along with a grown-up's phone location with fun facts at each stop. Snowy night sky, Christmas lights and a candy-cane progress road with a car moving toward Mesa. Grown-ups can move the car and hide or add snacks and movies, and those changes show on every device with the app open.">
 <meta name="theme-color" content="#0b2238">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -247,6 +247,33 @@ body.net nav{padding-bottom:calc(max(10px,env(safe-area-inset-bottom)) + 34px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sud button.sel{background:#5a4a10}}
 .pal{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 .pal button{width:72px;height:72px;border-radius:20px;border:4px solid var(--line);background:var(--card);font-size:40px;box-shadow:0 4px 0 var(--line)}
+.pls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 8px}
+.pl{padding:6px 12px;border-radius:99px;background:var(--card);border:3px solid var(--line);font-weight:800;font-size:16px}
+.pl.on{border-color:var(--red);background:#ffe9ec;color:#231512}
+.mstat{text-align:center;font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:clamp(24px,5vw,34px);margin:6px 0 14px}
+.mhelp{text-align:center;font-weight:700;color:var(--mute);margin:0 0 14px}
+.joins{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:10px;max-width:620px;margin:0 auto}
+.joins button{display:flex;flex-direction:column;align-items:center;gap:2px;border:4px solid var(--line);border-radius:20px;background:var(--card);padding:8px 4px;font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:15px}
+.joins button span{font-size:44px;line-height:1}
+.joins button.me{border-color:var(--red)}
+.ttt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:min(400px,84vw);margin:0 auto}
+.ttt button{height:min(128px,27vw);border-radius:20px;border:4px solid var(--line);background:var(--card);font-size:min(72px,15vw);padding:0}
+.ttt button.win{background:#e3f4e8;border-color:#2e8f52}
+.seas{display:flex;flex-wrap:wrap;gap:18px;justify-content:center}
+.sea h4{text-align:center;margin:0 0 6px;font-family:Fredoka,system-ui,sans-serif;font-size:20px}
+.seag{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;width:min(330px,84vw);padding:6px;border-radius:16px;background:#1f5f99}
+.seag button,.seag span{height:min(60px,15vw);border:0;border-radius:10px;background:#4fa3e0;font-size:min(30px,7vw);padding:0;display:flex;align-items:center;justify-content:center}
+.seag .boat{background:#a9b6c2}.seag .hit{background:#ff8a7a}.seag .miss{background:#cfe9ff}.seag .sunk{background:#6b7780}
+.seag button:disabled{cursor:default}
+.rb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;width:min(540px,92vw);margin:0 auto}
+.rb div{position:relative;height:min(92px,17vw);border-radius:14px;background:var(--card);border:3px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:min(26px,6vw);line-height:1.05}
+.rb small{position:absolute;top:2px;left:6px;font-size:12px;font-weight:800;color:var(--mute)}
+.rb .up{background:#ffe9ec;color:#231512}.rb .down{background:#e3f1ff;color:#231512}.rb .fin{background:#e3f4e8;color:#231512}
+.rb i{font-style:normal;font-size:11px;font-weight:800}
+.rb .tok{font-size:min(24px,5.5vw);line-height:1;letter-spacing:-2px}
+.die{display:flex;align-items:center;justify-content:center;gap:16px;margin:14px 0;flex-wrap:wrap}
+.die b{width:80px;height:80px;border-radius:18px;background:#fff;color:#231512;border:4px solid var(--line);font:700 44px/72px Fredoka,system-ui,sans-serif;text-align:center}
+.mfoot{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
 .pad{position:relative;height:min(58vh,560px);min-height:300px;border:4px solid var(--line);border-radius:24px;background:#fff;overflow:hidden;touch-action:none}
 .pad canvas{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;touch-action:none}
 .swatches{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-bottom:12px}
@@ -283,6 +310,13 @@ body.net nav{padding-bottom:calc(max(10px,env(safe-area-inset-bottom)) + 34px)}
 </style>
   <section class="view" id="v-games" hidden>
     <div class="hd"><h2 class="xm">Game Time</h2><p>Pick a game to play!</p></div>
+    <h3 class="cat f" style="color:var(--hred);margin-top:4px">Play together</h3>
+    <div class="gpick" id="gpick2">
+      <button data-g="ttt" style="--c:#c8102e"><span>⭕</span>Tic-Tac-Toe</button>
+      <button data-g="bs" style="--c:#2f7fd6"><span>🚢</span>Sea Battle</button>
+      <button data-g="race" style="--c:#1f6b3a"><span>🦌</span>Reindeer Race</button>
+    </div>
+    <h3 class="cat f" style="color:var(--grn)">Play by yourself</h3>
     <div class="gpick" id="gpick">
       <button data-g="bingo" style="--c:#c8102e"><span>🎯</span>Bingo</button>
       <button data-g="hunt" style="--c:#1f6b3a"><span>🔎</span>Scavenger Hunt</button>
@@ -296,7 +330,7 @@ body.net nav{padding-bottom:calc(max(10px,env(safe-area-inset-bottom)) + 34px)}
       <button data-g="odd" style="--c:#1f6b3a"><span>🤔</span>Odd One Out</button>
       <button data-g="sud" style="--c:#2f7fd6"><span>🔲</span>Picture Sudoku</button>
     </div>
-    <div id="game"></div>
+    <div id="game" style="scroll-margin-top:8px"></div>
   </section>
 </main>
 
@@ -634,10 +668,10 @@ function draw(){
 if(window.ResizeObserver){const ro=new ResizeObserver(draw);ro.observe($('mapfig'))}else{addEventListener('resize',draw);addEventListener('orientationchange',()=>setTimeout(draw,300))}
 
 const views=['snacks','movies','games','map'];
-function go(v){if(views.indexOf(v)<0)v='snacks';
+function go(v){if(views.indexOf(v)<0)v='snacks';CURV=v;
   views.forEach(n=>{$('v-'+n).hidden=n!==v});
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));
-  $('main').scrollTop=0;if(v==='map')draw();if(v==='games')renderGame();
+  $('main').scrollTop=0;if(v==='map')draw();if(v==='games')renderGame();else clearTimeout(MP.tm),MP.tm=null;
   try{if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}catch(e){}}
 $('nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)};
 addEventListener('hashchange',()=>go(location.hash.slice(1)));
@@ -783,6 +817,78 @@ let MEM=null,AQ=null,CN=null,PAD={c:'#e0262f',w:10,img:null},memLock=false;
 function newMem(){const n=G.memHard?8:6,pick=shuffle([...MEMSET.keys()]).slice(0,n);MEM={cards:shuffle(pick.concat(pick)),open:[],done:{}}}
 function newQuiz(){const opts=shuffle([...ANI.keys()]).slice(0,3);AQ={opts:opts,ans:opts[Math.floor(Math.random()*3)]}}
 function newCount(){const max=G.cntBig?10:5;CN={n:1+Math.floor(Math.random()*max),t:Math.floor(Math.random()*CNT.length),on:[]}}
+/* multiplayer: rooms on the site's game server, one seat per buddy, polled quickly while open */
+const MPR=['ttt','bs','race'],TLINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+let DEV='';try{DEV=localStorage.getItem(K+'-dev')||'';if(!DEV){DEV='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem(K+'-dev',DEV)}}catch(e){DEV='d'+Math.random().toString(36).slice(2,10)}
+let MP={s:null,tm:null,busy:false,err:false,fly:false},CURV='snacks';
+const inMP=()=>MPR.includes(G.game)&&CURV==='games'&&MODE==='net';
+function mpTick(){
+  clearTimeout(MP.tm);if(!inMP()||MP.fly)return;MP.fly=true;const room=G.game;
+  fetch('/api/game?room='+room+'&me='+encodeURIComponent(DEV),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(ns=>{MP.err=false;mpUpdate(ns)}).catch(()=>{if(!MP.err){MP.err=true;if(G.game===room)renderGame()}})
+    .then(()=>{MP.fly=false;MP.tm=setTimeout(mpTick,document.hidden?6000:1500)});
+}
+function mpSend(o){
+  if(MP.busy)return;MP.busy=true;o.room=G.game;o.me=DEV;
+  fetch('/api/game',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(o)}).then(r=>r.json()).then(ns=>{MP.err=false;mpUpdate(ns)}).catch(()=>{MP.err=true;renderGame()}).then(()=>{MP.busy=false});
+}
+const bn=w=>BUD[w]?BUD[w][1]:'Someone',be=w=>BUD[w]?BUD[w][0]:'🙂';
+function mpUpdate(ns){
+  if(!ns||!ns.room)return;const prev=MP.s&&MP.s.room===ns.room?MP.s:null;MP.s=ns;
+  if(prev&&prev.v===ns.v)return;
+  const mine=ns.mine||[],L=ns.last;
+  if(prev&&mine.length){
+    if(L&&JSON.stringify(L)!==JSON.stringify(prev.last)){
+      const who=ns.seats[L.by]?ns.seats[L.by].w:0;
+      if(ns.room==='bs'){if(mine.includes(L.by)){beep(L.hit?'yes':'tap');say(L.sunk?'You sank a boat!':L.hit?'Hit!':'Splash! You missed.')}else if(L.hit){beep('no');say(L.sunk?'Oh no, they sank your boat!':'Oh no, they hit your boat!')}}
+      else if(ns.room==='race'&&mine.includes(L.by)){beep('tap');let t=bn(who)+' rolled a '+L.roll+'!';if(L.jump!=null)t+=L.jump>L.to?' Candy cane! Zoom up to '+L.jump+'!':' Oh no, a snowdrift! Slide back to '+L.jump+'.';say(t)}
+      else if(ns.room==='ttt')beep('tap');
+    }
+    if(ns.st==='over'&&prev.st!=='over'){const w=ns.win;setTimeout(()=>{if(w>=0){const mineWin=mine.includes(w);cheer(mineWin?'You win!':'Good game!',be(ns.seats[w].w)+' '+bn(ns.seats[w].w)+' wins!','🏆',bn(ns.seats[w].w)+' wins! Good game!')}else{cheer('Good game!',"It's a tie!",'🤝',"It's a tie! Good game!")}},L&&ns.room==='race'?2500:600)}
+    else if(ns.st==='play'&&mine.includes(ns.turn)&&(prev.st!=='play'||prev.turn!==ns.turn||(mine.length>1&&prev.v!==ns.v&&prev.turn!==ns.turn))){setTimeout(()=>{beep('yes');say('Your turn, '+bn(ns.seats[ns.turn].w)+'!')},ns.room==='race'?2600:900)}
+  }
+  if(CURV==='games'&&G.game===ns.room)renderGame();
+}
+function renderMP(el){
+  const room=G.game,title={ttt:'Tic-Tac-Toe',bs:'Sea Battle',race:'Reindeer Race'}[room];
+  if(MODE!=='net'){el.innerHTML='<div class="empty">Playing together works on the family website (arewethereyet-christmas.netlify.app) with internet.</div>';return}
+  const s=MP.s&&MP.s.room===room?MP.s:null;
+  if(!s){el.innerHTML='<div class="mstat">'+title+'</div><p class="mhelp">'+(MP.err?'Can not reach the game right now. Check the internet.':'Getting the game ready…')+'</p>';mpTick();return}
+  const mine=s.mine||[],max=s.rules.max,seatW=s.seats.map(x=>x.w);
+  const pls='<div class="pls">'+s.seats.map((x,i)=>'<span class="pl'+(s.st==='play'&&i===s.turn?' on':'')+'">'+be(x.w)+' '+bn(x.w)+(mine.includes(i)?' (this tablet)':'')+(s.st==='lobby'&&mine.includes(i)?' <button class="ghost" style="min-height:30px;padding:0 8px" data-mleave="'+i+'" aria-label="Leave">✕</button>':'')+'</span>').join('')+'</div>';
+  const foot='<div class="mfoot">'+(s.st!=='lobby'?'<button class="big" data-mreset="1">Play again</button>':'')+'<button class="ghost" data-mclear="1">'+(s.st==='lobby'?'Start over':'Change players')+'</button></div>'+(MP.err?'<p class="mhelp">Trying to reconnect…</p>':'');
+  if(s.st==='lobby'){
+    const canJoin=s.seats.length<max&&!(room==='bs'&&mine.length);
+    const free=BUD.slice(0,GROWN).map((b,i)=>i).filter(i=>!seatW.includes(i)).sort((a,b)=>(b===ME)-(a===ME));
+    const need=room==='race'?'2 to 4 players':'2 players';
+    el.innerHTML='<div class="mstat">'+title+'</div>'+pls+'<p class="mhelp">'+(canJoin?'Who is playing? Tap your animal to join. '+(room==='bs'?'Each player uses their own tablet.':'Two players can share one tablet, or use two tablets.'):'Waiting for more players…')+' ('+need+')</p>'+
+      (canJoin?'<div class="joins">'+free.map(i=>'<button class="'+(i===ME?'me':'')+'" data-mjoin="'+i+'"><span>'+BUD[i][0]+'</span>'+BUD[i][1]+'</button>').join('')+'</div>':'')+
+      (room==='race'&&s.seats.length>=2&&mine.length?'<div class="mfoot"><button class="big" data-mstart="1">🏁 Start the race!</button></div>':'')+foot;
+    return;
+  }
+  const myTurn=s.st==='play'&&mine.includes(s.turn),tw=s.seats[s.turn]?s.seats[s.turn].w:0;
+  let stat=s.st==='over'?(s.win>=0?be(s.seats[s.win].w)+' '+bn(s.seats[s.win].w)+' wins! 🎉':"It's a tie! 🤝"):myTurn?'Your turn, '+be(tw)+' '+bn(tw)+'!':be(tw)+' '+bn(tw)+'\'s turn…';
+  let board='';
+  if(room==='ttt'){
+    const wl=s.st==='over'&&s.win>=0?TLINES.find(l=>l.every(x=>s.b[x]===s.win))||[]:[];
+    board='<div class="ttt">'+s.b.map((v,k)=>'<button class="'+(wl.includes(k)?'win':'')+'" data-mk="'+k+'"'+(myTurn&&v<0?'':' disabled')+' aria-label="'+(v>=0?bn(s.seats[v].w):'empty')+'">'+(v>=0?be(s.seats[v].w):'')+'</button>').join('')+'</div>';
+  }else if(room==='bs'){
+    const N=s.rules.n,me=mine.length?mine[0]:-1,shipAt=(i,k)=>(s.ships[i]||[]).find(sh=>sh.includes(k)),boatE=sh=>sh.length>2?'🚢':'⛵';
+    const grid=(owner,shooter,click)=>'<div class="seag">'+[...Array(N*N).keys()].map(k=>{const sh=shipAt(owner,k),shot=(s.shots[shooter]||{})[k],sunk=sh&&sh.every(x=>(s.shots[shooter]||{})[x]==='h');
+      const cls=shot==='h'?(sunk?'sunk':'hit'):shot==='m'?'miss':sh?'boat':'';const txt=shot==='h'?(sunk?boatE(sh):'💥'):shot==='m'?'💦':sh?boatE(sh):'';
+      return click?'<button class="'+cls+'" data-mk="'+k+'"'+(myTurn&&!shot?'':' disabled')+' aria-label="'+(shot?(shot==='h'?'hit':'miss'):'water')+'">'+txt+'</button>':'<span class="'+cls+'">'+txt+'</span>'}).join('')+'</div>';
+    const sunkCount=i=>(s.ships[i]||[]).filter(sh=>sh.every(x=>(s.shots[1-i]||{})[x]==='h')).length;
+    if(me>=0){const op=1-me;board='<div class="seas"><div class="sea"><h4>Find '+bn(s.seats[op].w)+'\'s boats! ('+sunkCount(op)+' of 3 sunk)</h4>'+grid(op,me,true)+'</div><div class="sea"><h4>Your boats</h4>'+grid(me,op,false)+'</div></div>'+(Object.keys(s.shots[0]||{}).length+Object.keys(s.shots[1]||{}).length===0?'<div class="mfoot"><button class="ghost" data-mshuf="'+me+'">🔀 Move my boats</button></div>':'');}
+    else board='<div class="seas">'+[0,1].map(i=>'<div class="sea"><h4>'+be(s.seats[i].w)+' '+bn(s.seats[i].w)+'\'s boats</h4>'+grid(i,1-i,false)+'</div>').join('')+'</div>';
+  }else{
+    const E=s.rules.end,J=s.rules.jumps,rows=[];
+    for(let vr=0;vr<5;vr++){const r=4-vr;for(let c=0;c<5;c++){const k=r*5+(r%2?4-c:c);rows.push(k)}}
+    board='<div class="rb">'+rows.map(k=>{const j=J[k],toks=s.seats.map((x,i)=>s.pos[i]===k?be(x.w):'').join('');const cls=k===E?'fin':j==null?'':j>k?'up':'down';
+      return '<div class="'+cls+'"><small>'+k+'</small>'+(k===0?'🏠':k===E?'🎄':j==null?'':(j>k?'🍭':'❄️')+'<i>→'+j+'</i>')+'<span class="tok">'+toks+'</span></div>'}).join('')+'</div>';
+    const L=s.last;let msg='';if(L){const w=s.seats[L.by]?s.seats[L.by].w:0;msg=be(w)+' rolled '+L.roll+(L.jump!=null?(L.jump>L.to?' · 🍭 zoom to '+L.jump:' · ❄️ slide to '+L.jump):'')}
+    board='<div class="die"><b>'+(L?L.roll:'🎲')+'</b>'+(s.st==='play'?'<button class="big" data-mroll="1"'+(myTurn?'':' disabled style="opacity:.45"')+'>🎲 Roll</button>':'')+'</div><p class="mhelp">'+msg+'</p>'+board;
+  }
+  el.innerHTML='<div class="mstat">'+stat+'</div>'+pls+board+foot;
+}
 /* logic puzzles for big kids */
 const PIC=['🍎','⭐','🎄','🎁','🔔','❄️','🦌','⛄','🍪','🚗','🐶','🌙','🍌','🐸','🎈','🧦'];
 const PNAME={'🍎':'apple','⭐':'star','🎄':'tree','🎁':'present','🔔':'bell','❄️':'snowflake','🦌':'reindeer','⛄':'snowman','🍪':'cookie','🚗':'car','🐶':'dog','🌙':'moon','🍌':'banana','🐸':'frog','🎈':'balloon','🧦':'sock'};
@@ -823,7 +929,8 @@ function newSud(){
 }
 function sudBad(){const b={};for(let k=0;k<16;k++){const v=SU.cur[k];if(v<0)continue;SU.cur[k]=-1;if(!ok(SU.cur,k>>2,k&3,v))b[k]=1;SU.cur[k]=v}return b}
 function renderGame(){
-  document.querySelectorAll('#gpick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===G.game));
+  if(MPR.includes(G.game)){document.querySelectorAll('.gpick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===G.game));renderMP($('game'));if(!MP.tm||MP.s&&MP.s.room!==G.game)mpTick();return}
+  document.querySelectorAll('.gpick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===G.game));
   const el=$('game');
   if(G.game==='bingo'){
     el.innerHTML='<div class="gbar"><p>Spot it out the window, then tap it!</p><div class="opts"><button class="ghost" data-gs="3" aria-pressed="'+(G.size===3)+'">Small card</button><button class="ghost" data-gs="4" aria-pressed="'+(G.size===4)+'">Big card</button><button class="ghost" data-gnew="1">New card</button></div></div><div class="bingo" style="--n:'+G.size+'">'+G.card.map((k,i)=>'<button class="bcell'+(G.marks[i]?' on':'')+'" data-b="'+i+'"><span class="e">'+SPOT[k][0]+'</span>'+SPOT[k][1]+'</button>').join('')+'</div>';
@@ -873,7 +980,8 @@ function setupPad(){
     cv.addEventListener('touchstart',T(dn),{passive:false});cv.addEventListener('touchmove',T(mv),{passive:false});cv.addEventListener('touchend',upf);cv.addEventListener('touchcancel',upf);
     cv.onmousedown=dn;cv.onmousemove=mv;cv.onmouseup=cv.onmouseleave=upf}
 }
-$('gpick').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;G.game=b.dataset.g;gsave();renderGame();say({bingo:'Road trip bingo!',hunt:'Scavenger hunt!',guess:'Guess what I am!',spy:'I spy!',mem:'Memory! Find two that match.',ani:'Animal sounds!',cnt:'Let us count!',pad:'Drawing time!',pat:'What comes next? Look at the pattern!',odd:'Which one does not belong?',sud:'Picture sudoku! Every row, every column and every box needs one of each picture.'}[G.game]);if(G.game==='ani'&&G.aniQuiz&&AQ)setTimeout(()=>say('Who says '+ANI[AQ.ans][2]),1200);if(G.game==='spy')say('I spy something '+SPY[G.spy%SPY.length][0]+'!')});
+const pickGame=e=>{const b=e.target.closest('[data-g]');if(!b)return;G.game=b.dataset.g;gsave();renderGame();say({bingo:'Road trip bingo!',hunt:'Scavenger hunt!',guess:'Guess what I am!',spy:'I spy!',mem:'Memory! Find two that match.',ani:'Animal sounds!',cnt:'Let us count!',pad:'Drawing time!',pat:'What comes next? Look at the pattern!',odd:'Which one does not belong?',sud:'Picture sudoku! Every row, every column and every box needs one of each picture.',ttt:'Tic tac toe! Play with a friend.',bs:'Sea battle! Find the hidden boats.',race:'Reindeer race! Roll the dice and race to the Christmas tree.'}[G.game]);if(G.game==='ani'&&G.aniQuiz&&AQ)setTimeout(()=>say('Who says '+ANI[AQ.ans][2]),1200);if(G.game==='spy')say('I spy something '+SPY[G.spy%SPY.length][0]+'!');setTimeout(()=>{const g=$('game');try{g.scrollIntoView({behavior:'smooth',block:'start'})}catch(x){g.scrollIntoView(true)}},60)};
+$('gpick').addEventListener('click',pickGame);$('gpick2').addEventListener('click',pickGame);
 $('game').addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;const d=t.dataset;tapFx(t);
   if(d.gs){G.size=+d.gs;newCard();renderGame();return}
@@ -903,6 +1011,15 @@ $('game').addEventListener('click',e=>{
   if(d.pc){PAD.c=d.pc;renderGame();return}
   if(d.pw){PAD.w=PAD.w>14?10:24;renderGame();return}
   if(d.pclear){PAD.img=null;beep('tap');renderGame();return}
+  if(MPR.includes(G.game)){
+    if(d.mjoin!=null){mpSend({op:'join',w:+d.mjoin});say(BUD[+d.mjoin][1]+' is playing!');return}
+    if(d.mleave!=null){mpSend({op:'leave',seat:+d.mleave});return}
+    if(d.mstart){mpSend({op:'start'});say('Ready, set, go!');return}
+    if(d.mreset){mpSend({op:'reset'});return}
+    if(d.mclear){mpSend({op:'clear'});return}
+    if(d.mshuf!=null){mpSend({op:'shuffle',seat:+d.mshuf});beep('tap');return}
+    if(d.mk!=null||d.mroll){mpSend({op:'move',k:d.mk!=null?+d.mk:0});return}
+    return}
   if(d.pz!=null){if(PZ.done)return;if(d.pz===PZ.ans){PZ.done=1;t.classList.add('right');beep('yes');pzStreak++;const up=pzStreak>=4&&(G.pzLvl||0)<2;say(PZ.num?'Yes! Counting by '+PZ.step+'s!':'Yes! The '+(PNAME[PZ.ans]||PZ.ans)+' comes next!');
       if(up){G.pzLvl=(G.pzLvl||0)+1;pzStreak=0;gsave();setTimeout(()=>cheer('Level up!','Level '+(G.pzLvl+1)+'!','🧩','Level up! These patterns are trickier.'),900)}if(pzStreak>=5)pzStreak=0;setTimeout(()=>{newPat();renderGame()},up?2600:1700)}
     else{beep('no');say('Hmm, not that one. Look at the pattern again!');t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake')}return}

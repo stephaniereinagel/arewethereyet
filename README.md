@@ -9,6 +9,7 @@ Built for preschoolers who can't read yet: big pictures everywhere, and the app 
 - **Snack Shack**: photos of the snacks we packed. Tap one to make a ticket for Mom and Dad, or tap 📨 Send to put it on the grown-up's phone. The "I need…" row (potty, tummy hurts, cold, hug, help) is always there, even when snacks are closed.
 - **North Pole Theater**: each movie has its own picture scene, and the name is read aloud when tapped.
 - **Games**: Road Trip Bingo, a Scavenger Hunt for things on our actual route, Guess What? (a 20 Questions game for little kids), I Spy colors, Memory match, Animal Sounds with a quiz, Counting, a Drawing pad, and three logic puzzles for the bigger kids: What Comes Next? (picture and number patterns), Odd One Out, and Picture Sudoku (4×4, easy to hard). The puzzles level up after a few right answers.
+- **Play together**: Tic-Tac-Toe (the buddies' animals are the marks), Sea Battle (a 5×5 battleship game with three hidden boats each, one tablet per player), and Reindeer Race (2–4 players roll the dice to the Christmas tree, with candy-cane jumps and snowdrift slides). Kids join by tapping their animal; two players can share one tablet for Tic-Tac-Toe and the race. Each tablet hears "Your turn!" and everyone sees who won.
 - **Map**: the route with landmarks, a family van that moves as we go, and a big "Are we there yet?" button that answers in movies-to-go.
 - **Buddies**: each tablet picks an animal buddy, so orders and stars know who's who. The grown-up's phone picks 🧑 Grown-up.
 
@@ -27,6 +28,7 @@ Press and hold the ⚙️ / "Grown-ups: hold" button (a single tap on the grown-
 
 - `public/index.html` is the whole app.
 - `netlify/functions/trip.mjs` keeps the shared state (where the van is, menus, requests, stars, switches) in Netlify Blobs. Every device checks in every 10 seconds.
+- `netlify/functions/game.mjs` runs the multiplayer games: one room per game, moves checked on the server, Sea Battle boats kept hidden from the other tablet. Tablets check it every 1.5 seconds while a game is open.
 - `public/sw.js` saves a copy of the app and the snack photos so it still opens when the hotspot drops.
 - Game progress (bingo card, scavenger hunt stars) stays on each tablet.
 
