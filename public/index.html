@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Are We There Yet?</title>
-<meta name="claude:search" content="Are We There Yet? is a Christmas-themed kid-friendly road trip app for a long family drive from Gravette, Arkansas to Mesa, Arizona. Kids pick an animal buddy, tap big photo and picture buttons to ask for a snack or a potty break or pick a holiday movie from picture tiles that say their names out loud, play picture games like road trip bingo, a scavenger hunt, guess-what riddles, I spy, memory match, animal sounds, counting and drawing, and follow a map of the route that can move along with a grown-up's phone location with fun facts at each stop. Snowy night sky, Christmas lights and a candy-cane progress road with a car moving toward Mesa. Grown-ups can move the car and hide or add snacks and movies, and those changes show on every device with the app open.">
+<meta name="claude:search" content="Are We There Yet? is a Christmas-themed kid-friendly road trip app for a long family drive from Gravette, Arkansas to Mesa, Arizona. Kids pick an animal buddy, tap big photo and picture buttons to ask for a snack or a potty break or pick a holiday movie from picture tiles that say their names out loud, play picture games like road trip bingo, a scavenger hunt, guess-what riddles, I spy, memory match, animal sounds, counting, drawing, and logic puzzles like patterns, odd one out and picture sudoku, and follow a map of the route that can move along with a grown-up's phone location with fun facts at each stop. Snowy night sky, Christmas lights and a candy-cane progress road with a car moving toward Mesa. Grown-ups can move the car and hide or add snacks and movies, and those changes show on every device with the app open.">
 <meta name="theme-color" content="#0b2238">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -226,6 +226,27 @@ body.net nav{padding-bottom:calc(max(10px,env(safe-area-inset-bottom)) + 34px)}
 .count button.on{border-color:#0f9ea3;background:#dff5f6}
 .count button b{position:absolute;top:-10px;right:-10px;width:34px;height:34px;border-radius:50%;background:#0f9ea3;color:#fff;font:800 19px/34px Nunito,system-ui,sans-serif}
 .bignum{text-align:center;font-family:Fredoka,system-ui,sans-serif;font-weight:700;font-size:clamp(44px,10vw,72px);color:#0f9ea3;min-height:1.2em;margin:10px 0}
+.seq{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(4px,1.2vw,8px);margin:6px auto 18px;max-width:760px}
+.seq span{display:flex;align-items:center;justify-content:center;width:clamp(38px,9.5vw,76px);height:clamp(38px,9.5vw,76px);border-radius:14px;background:var(--card);border:3px solid var(--line);font-size:clamp(28px,6vw,46px);font-family:Fredoka,system-ui,sans-serif;font-weight:700}
+.seq span.q{border:3px dashed var(--red);color:var(--hred)}
+.choices{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.choices button{width:clamp(88px,22vw,130px);height:clamp(88px,22vw,130px);border-radius:24px;border:4px solid var(--line);background:var(--card);font-size:clamp(44px,11vw,70px);font-family:Fredoka,system-ui,sans-serif;font-weight:700;box-shadow:0 5px 0 var(--line)}
+.choices button.right{border-color:#2e8f52;background:#e3f4e8;color:#231512}
+.level{font-weight:800;color:var(--mute);text-align:center;margin:-4px 0 12px}
+.oddg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:420px;margin:0 auto}
+.oddg.five{grid-template-columns:repeat(3,minmax(0,1fr));max-width:560px}
+.oddg button{height:clamp(110px,26vw,150px);border-radius:26px;border:4px solid var(--line);background:var(--card);font-size:clamp(56px,13vw,84px);box-shadow:0 5px 0 var(--line)}
+.oddg button.right{border-color:#2e8f52;background:#e3f4e8}
+.sud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(420px,86vw);margin:0 auto 14px;border:5px solid var(--ink);border-radius:18px;overflow:hidden;background:var(--ink);gap:2px}
+.sud button{height:min(103px,21vw);border:0;border-radius:0;background:var(--card);font-size:min(54px,11vw);padding:0}
+.sud button.r1{margin-right:3px}.sud button.b1{margin-bottom:3px}
+.sud button.giv{background:var(--bg);cursor:default}
+.sud button.sel{background:#fff3b0;box-shadow:inset 0 0 0 4px #f2c14e}
+.sud button.bad{background:#ffd9dd}
+:root[data-theme=dark] .sud button.sel{background:#5a4a10}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sud button.sel{background:#5a4a10}}
+.pal{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.pal button{width:72px;height:72px;border-radius:20px;border:4px solid var(--line);background:var(--card);font-size:40px;box-shadow:0 4px 0 var(--line)}
 .pad{position:relative;height:min(58vh,560px);min-height:300px;border:4px solid var(--line);border-radius:24px;background:#fff;overflow:hidden;touch-action:none}
 .pad canvas{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;touch-action:none}
 .swatches{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-bottom:12px}
@@ -271,6 +292,9 @@ body.net nav{padding-bottom:calc(max(10px,env(safe-area-inset-bottom)) + 34px)}
       <button data-g="ani" style="--c:#e8742c"><span>🐮</span>Animal Sounds</button>
       <button data-g="cnt" style="--c:#0f9ea3"><span>🔢</span>Counting</button>
       <button data-g="pad" style="--c:#e0559a"><span>🖍️</span>Drawing</button>
+      <button data-g="pat" style="--c:#c8102e"><span>🧩</span>What Comes Next?</button>
+      <button data-g="odd" style="--c:#1f6b3a"><span>🤔</span>Odd One Out</button>
+      <button data-g="sud" style="--c:#2f7fd6"><span>🔲</span>Picture Sudoku</button>
     </div>
     <div id="game"></div>
   </section>
@@ -759,6 +783,45 @@ let MEM=null,AQ=null,CN=null,PAD={c:'#e0262f',w:10,img:null},memLock=false;
 function newMem(){const n=G.memHard?8:6,pick=shuffle([...MEMSET.keys()]).slice(0,n);MEM={cards:shuffle(pick.concat(pick)),open:[],done:{}}}
 function newQuiz(){const opts=shuffle([...ANI.keys()]).slice(0,3);AQ={opts:opts,ans:opts[Math.floor(Math.random()*3)]}}
 function newCount(){const max=G.cntBig?10:5;CN={n:1+Math.floor(Math.random()*max),t:Math.floor(Math.random()*CNT.length),on:[]}}
+/* logic puzzles for big kids */
+const PIC=['🍎','⭐','🎄','🎁','🔔','❄️','🦌','⛄','🍪','🚗','🐶','🌙','🍌','🐸','🎈','🧦'];
+const PNAME={'🍎':'apple','⭐':'star','🎄':'tree','🎁':'present','🔔':'bell','❄️':'snowflake','🦌':'reindeer','⛄':'snowman','🍪':'cookie','🚗':'car','🐶':'dog','🌙':'moon','🍌':'banana','🐸':'frog','🎈':'balloon','🧦':'sock'};
+const PATS=[['AB',0],['AAB',0],['ABB',0],['ABC',1],['AABB',1],['ABAC',1],['ABCD',2],['AABBC',2],['ABCB',2]];
+let PZ=null,OD=null,SU=null,pzStreak=0,odStreak=0;
+function newPat(){
+  const lvl=G.pzLvl||0;
+  if(lvl>=2&&Math.random()<.35){const step=[2,5,10,3][Math.floor(Math.random()*4)],start=step*(1+Math.floor(Math.random()*3)),seq=[...Array(5).keys()].map(i=>String(start+i*step)),ans=seq.pop();const wrong=shuffle([String(+ans+step),String(+ans-1),String(+ans+1),String(+ans-step)].filter(x=>x!==ans&&+x>0)).slice(0,2);PZ={seq:seq,ans:ans,opts:shuffle([ans].concat(wrong)),num:1,step:step};return}
+  const pool=PATS.filter(p=>p[1]<=lvl),pt=pool[Math.floor(Math.random()*pool.length)][0],letters=[...new Set(pt.split(''))],pics=shuffle(PIC).slice(0,letters.length+1),m={};letters.forEach((l,i)=>m[l]=pics[i]);
+  const len=Math.max(7,pt.length*2+2),full=[...Array(len)].map((_,i)=>m[pt[i%pt.length]]),ans=full.pop();
+  const opts=shuffle([ans].concat(shuffle(pics.filter(x=>x!==ans)).slice(0,2)));PZ={seq:full,ans:ans,opts:opts};
+}
+const ODDC=[['a fruit',[['🍎','apple'],['🍌','banana'],['🍇','grapes'],['🍓','strawberry'],['🍊','orange'],['🍐','pear'],['🍉','watermelon']]],
+ ['a farm animal',[['🐄','cow'],['🐷','pig'],['🐑','sheep'],['🐔','chicken'],['🐴','horse'],['🦆','duck']]],
+ ['something that goes',[['🚗','car'],['🚌','bus'],['🚂','train'],['✈️','airplane'],['🚜','tractor'],['🚲','bike'],['🚀','rocket']]],
+ ['something you wear',[['🧦','sock'],['🧤','mittens'],['🧣','scarf'],['👟','shoe'],['👕','shirt'],['🧢','hat']]],
+ ['a sea animal',[['🐟','fish'],['🐙','octopus'],['🦀','crab'],['🐳','whale'],['🐬','dolphin'],['🦈','shark']]],
+ ['something in the sky',[['☀️','sun'],['🌙','moon'],['☁️','cloud'],['🌈','rainbow'],['⚡','lightning']]],
+ ['something that makes music',[['🎸','guitar'],['🥁','drum'],['🎺','trumpet'],['🎻','violin'],['🎹','piano']]],
+ ['a Christmas thing',[['🎄','Christmas tree'],['🎅','Santa'],['⛄','snowman'],['🎁','present'],['🔔','bell'],['🧸','teddy bear']]],
+ ['a bug',[['🐝','bee'],['🐞','ladybug'],['🦋','butterfly'],['🐜','ant'],['🐛','caterpillar']]]];
+function newOdd(){
+  const n=(G.odLvl||0)>=1?5:4,ci=shuffle([...ODDC.keys()]),A=ODDC[ci[0]],B=ODDC[ci[1]],same=shuffle(A[1]).slice(0,n-1),odd=shuffle(B[1])[0];
+  OD={items:shuffle(same.concat([odd])),odd:odd[0],oddName:odd[1],cat:A[0]};
+}
+const SBASE=[[0,1,2,3],[2,3,0,1],[1,0,3,2],[3,2,1,0]];
+function sudSolutions(g,limit){let n=0;const f=()=>{const k=g.indexOf(-1);if(k<0){n++;return}const r=k>>2,c=k&3;for(let v=0;v<4&&n<limit;v++){if(ok(g,r,c,v)){g[k]=v;f();g[k]=-1}}};f();return n}
+function ok(g,r,c,v){for(let i=0;i<4;i++){if(g[r*4+i]===v||g[i*4+c]===v)return false}const br=r&2,bc=c&2;for(let i=0;i<2;i++)for(let j=0;j<2;j++)if(g[(br+i)*4+bc+j]===v)return false;return true}
+function newSud(){
+  let rows=SBASE.map(r=>r.slice());
+  if(Math.random()<.5)rows=[rows[1],rows[0],rows[2],rows[3]];if(Math.random()<.5)rows=[rows[0],rows[1],rows[3],rows[2]];if(Math.random()<.5)rows=[rows[2],rows[3],rows[0],rows[1]];
+  let cols=[0,1,2,3];if(Math.random()<.5)cols=[1,0,2,3];if(Math.random()<.5)cols=[cols[0],cols[1],cols[3],cols[2]];if(Math.random()<.5)cols=[cols[2],cols[3],cols[0],cols[1]];
+  const sym=shuffle([...Array(4).keys()]),sol=[];rows.forEach(r=>cols.forEach(c=>sol.push(sym[r[c]])));
+  const pics=shuffle(['🍎','⭐','🐶','🚗','🎄','🔔','🐸','🎈']).slice(0,4);
+  const blanks=[5,7,9][G.sudLvl||0],g=sol.slice();
+  for(const k of shuffle([...Array(16).keys()])){if(16-g.filter(x=>x>=0).length>=blanks)break;const keep=g[k];g[k]=-1;if(sudSolutions(g.slice(),2)!==1)g[k]=keep}
+  SU={pics:pics,given:g.map(x=>x>=0),cur:g.slice(),sel:g.indexOf(-1),won:false};
+}
+function sudBad(){const b={};for(let k=0;k<16;k++){const v=SU.cur[k];if(v<0)continue;SU.cur[k]=-1;if(!ok(SU.cur,k>>2,k&3,v))b[k]=1;SU.cur[k]=v}return b}
 function renderGame(){
   document.querySelectorAll('#gpick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===G.game));
   const el=$('game');
@@ -779,6 +842,15 @@ function renderGame(){
   }else if(G.game==='cnt'){
     if(!CN)newCount();const t=CNT[CN.t],all=CN.on.length===CN.n;
     el.innerHTML='<div class="gbar"><p>Tap each one to count it!</p><div class="opts"><button class="ghost" data-cl="0" aria-pressed="'+!G.cntBig+'">Up to 5</button><button class="ghost" data-cl="1" aria-pressed="'+!!G.cntBig+'">Up to 10</button><button class="big" data-cnew="1">More!</button></div></div><div class="count">'+[...Array(CN.n).keys()].map(i=>{const k=CN.on.indexOf(i);return '<button class="'+(k>=0?'on':'')+'" data-ct="'+i+'">'+t[0]+(k>=0?'<b>'+(k+1)+'</b>':'')+'</button>'}).join('')+'</div><div class="bignum">'+(all?CN.n+' '+t[1]+'!':CN.on.length?String(CN.on.length):'')+'</div>';
+  }else if(G.game==='pat'){
+    if(!PZ)newPat();
+    el.innerHTML='<div class="qhead">What comes next?</div><div class="level">Level '+((G.pzLvl||0)+1)+(pzStreak?' · '+'⭐'.repeat(pzStreak):'')+'</div><div class="seq">'+PZ.seq.map(x=>'<span>'+x+'</span>').join('')+'<span class="q">?</span></div><div class="choices">'+PZ.opts.map(o=>'<button data-pz="'+o+'" aria-label="'+(PNAME[o]||o)+'">'+o+'</button>').join('')+'</div>';
+  }else if(G.game==='odd'){
+    if(!OD)newOdd();
+    el.innerHTML='<div class="qhead">Which one does not belong?</div><div class="level">Level '+((G.odLvl||0)+1)+(odStreak?' · '+'⭐'.repeat(odStreak):'')+'</div><div class="oddg'+(OD.items.length>4?' five':'')+'">'+OD.items.map(it=>'<button data-od="'+it[0]+'" aria-label="'+it[1]+'">'+it[0]+'</button>').join('')+'</div>';
+  }else if(G.game==='sud'){
+    if(!SU)newSud();const bad=sudBad();
+    el.innerHTML='<div class="gbar"><p>One of each in every row, column and box!</p><div class="opts"><button class="ghost" data-sl="0" aria-pressed="'+!G.sudLvl+'">Easy</button><button class="ghost" data-sl="1" aria-pressed="'+(G.sudLvl===1)+'">Medium</button><button class="ghost" data-sl="2" aria-pressed="'+(G.sudLvl===2)+'">Hard</button><button class="ghost" data-snew="1">New</button></div></div><div class="sud">'+SU.cur.map((v,k)=>'<button class="'+((k&3)===1?'r1 ':'')+((k>>2)===1?'b1 ':'')+(SU.given[k]?'giv':'')+(k===SU.sel&&!SU.given[k]?' sel':'')+(bad[k]&&!SU.given[k]?' bad':'')+'" data-sc="'+k+'" aria-label="'+(v>=0?PNAME[SU.pics[v]]:'empty')+'">'+(v>=0?SU.pics[v]:'')+'</button>').join('')+'</div><div class="pal">'+SU.pics.map((p,i)=>'<button data-sp="'+i+'" aria-label="'+PNAME[p]+'">'+p+'</button>').join('')+'<button data-sp="-1" aria-label="Erase">🧽</button></div>';
   }else if(G.game==='pad'){
     el.innerHTML='<div class="swatches">'+PADC.map(c=>'<button data-pc="'+c+'" style="background:'+c+'" aria-label="Color" aria-pressed="'+(PAD.c===c)+'"></button>').join('')+'<button class="tool" data-pw="1" aria-pressed="'+(PAD.w>14)+'">'+(PAD.w>14?'● Big':'• Small')+'</button><button class="tool" data-pc="#ffffff" aria-pressed="'+(PAD.c==='#ffffff')+'">🧽</button><button class="tool" data-pclear="1">🗑️</button></div><div class="pad"><canvas id="padc"></canvas></div>';
     setupPad();
@@ -801,7 +873,7 @@ function setupPad(){
     cv.addEventListener('touchstart',T(dn),{passive:false});cv.addEventListener('touchmove',T(mv),{passive:false});cv.addEventListener('touchend',upf);cv.addEventListener('touchcancel',upf);
     cv.onmousedown=dn;cv.onmousemove=mv;cv.onmouseup=cv.onmouseleave=upf}
 }
-$('gpick').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;G.game=b.dataset.g;gsave();renderGame();say({bingo:'Road trip bingo!',hunt:'Scavenger hunt!',guess:'Guess what I am!',spy:'I spy!',mem:'Memory! Find two that match.',ani:'Animal sounds!',cnt:'Let us count!',pad:'Drawing time!'}[G.game]);if(G.game==='ani'&&G.aniQuiz&&AQ)setTimeout(()=>say('Who says '+ANI[AQ.ans][2]),1200);if(G.game==='spy')say('I spy something '+SPY[G.spy%SPY.length][0]+'!')});
+$('gpick').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;G.game=b.dataset.g;gsave();renderGame();say({bingo:'Road trip bingo!',hunt:'Scavenger hunt!',guess:'Guess what I am!',spy:'I spy!',mem:'Memory! Find two that match.',ani:'Animal sounds!',cnt:'Let us count!',pad:'Drawing time!',pat:'What comes next? Look at the pattern!',odd:'Which one does not belong?',sud:'Picture sudoku! Every row, every column and every box needs one of each picture.'}[G.game]);if(G.game==='ani'&&G.aniQuiz&&AQ)setTimeout(()=>say('Who says '+ANI[AQ.ans][2]),1200);if(G.game==='spy')say('I spy something '+SPY[G.spy%SPY.length][0]+'!')});
 $('game').addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;const d=t.dataset;tapFx(t);
   if(d.gs){G.size=+d.gs;newCard();renderGame();return}
@@ -831,6 +903,19 @@ $('game').addEventListener('click',e=>{
   if(d.pc){PAD.c=d.pc;renderGame();return}
   if(d.pw){PAD.w=PAD.w>14?10:24;renderGame();return}
   if(d.pclear){PAD.img=null;beep('tap');renderGame();return}
+  if(d.pz!=null){if(PZ.done)return;if(d.pz===PZ.ans){PZ.done=1;t.classList.add('right');beep('yes');pzStreak++;const up=pzStreak>=4&&(G.pzLvl||0)<2;say(PZ.num?'Yes! Counting by '+PZ.step+'s!':'Yes! The '+(PNAME[PZ.ans]||PZ.ans)+' comes next!');
+      if(up){G.pzLvl=(G.pzLvl||0)+1;pzStreak=0;gsave();setTimeout(()=>cheer('Level up!','Level '+(G.pzLvl+1)+'!','🧩','Level up! These patterns are trickier.'),900)}if(pzStreak>=5)pzStreak=0;setTimeout(()=>{newPat();renderGame()},up?2600:1700)}
+    else{beep('no');say('Hmm, not that one. Look at the pattern again!');t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake')}return}
+  if(d.od!=null){if(OD.done)return;if(d.od===OD.odd){OD.done=1;t.classList.add('right');beep('yes');odStreak++;const up=odStreak>=4&&!(G.odLvl||0);say('Yes! The '+OD.oddName+' is not '+OD.cat+'!');
+      if(up){G.odLvl=1;odStreak=0;gsave();setTimeout(()=>cheer('Level up!','Now find it in five!','🤔','Level up! Now there are five pictures.'),900)}if(odStreak>=5)odStreak=0;setTimeout(()=>{newOdd();renderGame()},up?2800:2200)}
+    else{beep('no');const nm=(OD.items.find(it=>it[0]===d.od)||[,''])[1];say('The '+nm+' is '+OD.cat+'. Try again!');t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake')}return}
+  if(d.sl!=null){G.sudLvl=+d.sl;gsave();newSud();renderGame();return}
+  if(d.snew){newSud();renderGame();say('New puzzle! Every row, column and box gets one of each picture.');return}
+  if(d.sc!=null){const k=+d.sc;if(SU.given[k]){beep('tap');return}SU.sel=k;renderGame();return}
+  if(d.sp!=null){if(SU.won||SU.sel<0||SU.given[SU.sel])return;const v=+d.sp;SU.cur[SU.sel]=v;beep('tap');if(v>=0)say(PNAME[SU.pics[v]]);
+    const bad=sudBad();if(SU.cur.every(x=>x>=0)&&!Object.keys(bad).length){SU.won=true;renderGame();setTimeout(()=>cheer('Puzzle solved!','You did it!','🏆','You solved the puzzle! Amazing thinking!'),400);return}
+    if(bad[SU.sel])say('Oops, that one is already in that row, column or box.');else{const nx=SU.cur.indexOf(-1);if(nx>=0)SU.sel=nx}
+    renderGame();return}
   if(d.sy){if(d.sy==='next'){let n;do{n=Math.floor(Math.random()*SPY.length)}while(n===G.spy%SPY.length);G.spy=n;gsave();renderGame()}say('I spy something '+SPY[G.spy%SPY.length][0]+'!')}
 });
 showBud();renderOrders();renderStars();

@@ -8,7 +8,7 @@ Built for preschoolers who can't read yet: big pictures everywhere, and the app 
 
 - **Snack Shack**: photos of the snacks we packed. Tap one to make a ticket for Mom and Dad, or tap 📨 Send to put it on the grown-up's phone. The "I need…" row (potty, tummy hurts, cold, hug, help) is always there, even when snacks are closed.
 - **North Pole Theater**: each movie has its own picture scene, and the name is read aloud when tapped.
-- **Games**: Road Trip Bingo, a Scavenger Hunt for things on our actual route, Guess What? (a 20 Questions game for little kids), I Spy colors, Memory match, Animal Sounds with a quiz, Counting and a Drawing pad.
+- **Games**: Road Trip Bingo, a Scavenger Hunt for things on our actual route, Guess What? (a 20 Questions game for little kids), I Spy colors, Memory match, Animal Sounds with a quiz, Counting, a Drawing pad, and three logic puzzles for the bigger kids: What Comes Next? (picture and number patterns), Odd One Out, and Picture Sudoku (4×4, easy to hard). The puzzles level up after a few right answers.
 - **Map**: the route with landmarks, a family van that moves as we go, and a big "Are we there yet?" button that answers in movies-to-go.
 - **Buddies**: each tablet picks an animal buddy, so orders and stars know who's who. The grown-up's phone picks 🧑 Grown-up.
 
