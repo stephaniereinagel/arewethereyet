@@ -19,7 +19,8 @@ Press and hold the ⚙️ / "Grown-ups: hold" button (a single tap on the grown-
 - see and clear snack, movie and potty requests
 - give or take stars per buddy (the kid's tablet celebrates)
 - turn on **Quiet time** (every kid tablet shows a calm night screen and goes silent) or close the Snack Shack
-- move the van to where we are, hide snacks or movies that ran out, or add new ones
+- move the van: on the phone set to 🧑 Grown-up, the app checks the phone's location each time it's opened (and every 5 minutes while open), matches it to the route, and updates the van and time left on every tablet. You can also tap a stop to move it by hand.
+- hide snacks or movies that ran out, or add new ones
 - turn talking and sounds on or off for that tablet
 
 ## How it works

@@ -7,7 +7,7 @@ const KEY = "state";
 const MAX_ITEMS = 60;
 const headers = { "content-type": "application/json", "cache-control": "no-store" };
 
-const blank = () => ({ at: 0, hide: {}, add: { s: [], m: [] }, req: [], stars: {}, quiet: false, shut: false, t: 0 });
+const blank = () => ({ at: 0, hide: {}, add: { s: [], m: [] }, req: [], stars: {}, quiet: false, shut: false, pos: null, t: 0 });
 const str = (v, n = 80) => String(v == null ? "" : v).slice(0, n);
 const id = (v) => str(v, 40).replace(/[^\w-]/g, "");
 
@@ -27,7 +27,17 @@ function cleanItem(k, it) {
 
 function apply(st, o) {
   if (!o || typeof o !== "object") return;
-  if (o.op === "at") st.at = Math.max(0, Math.min(50, parseInt(o.at, 10) || 0));
+  if (o.op === "at") {
+    st.at = Math.max(0, Math.min(50, parseInt(o.at, 10) || 0));
+    st.pos = null; // a stop picked by hand replaces the phone's location
+  } else if (o.op === "pos") {
+    // the grown-up's phone location, already matched to the route by the app
+    const n = (v, lo, hi) => { v = Number(v); return Number.isFinite(v) ? Math.max(lo, Math.min(hi, v)) : null; };
+    const la = n(o.la, -90, 90), lo = n(o.lo, -180, 180), h = n(o.h, 0, 100);
+    if (la === null || lo === null || h === null) return;
+    st.pos = { la, lo, h, mi: n(o.mi, 0, 5000) || 0, t: Date.now() };
+    st.at = Math.max(0, Math.min(50, parseInt(o.at, 10) || 0));
+  }
   else if (o.op === "hide") {
     const k = id(o.id);
     if (!k) return;

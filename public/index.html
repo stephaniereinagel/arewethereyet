@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Are We There Yet?</title>
-<meta name="claude:search" content="Are We There Yet? is a Christmas-themed kid-friendly road trip app for a long family drive from Gravette, Arkansas to Mesa, Arizona. Kids pick an animal buddy, tap big photo and picture buttons to ask for a snack or a potty break or pick a holiday movie from picture tiles that say their names out loud, play picture games like road trip bingo, a scavenger hunt, guess-what riddles, I spy, memory match, animal sounds, counting and drawing, and follow a map of the route with fun facts at each stop. Snowy night sky, Christmas lights and a candy-cane progress road with a car moving toward Mesa. Grown-ups can move the car and hide or add snacks and movies, and those changes show on every device with the app open.">
+<meta name="claude:search" content="Are We There Yet? is a Christmas-themed kid-friendly road trip app for a long family drive from Gravette, Arkansas to Mesa, Arizona. Kids pick an animal buddy, tap big photo and picture buttons to ask for a snack or a potty break or pick a holiday movie from picture tiles that say their names out loud, play picture games like road trip bingo, a scavenger hunt, guess-what riddles, I spy, memory match, animal sounds, counting and drawing, and follow a map of the route that can move along with a grown-up's phone location with fun facts at each stop. Snowy night sky, Christmas lights and a candy-cane progress road with a car moving toward Mesa. Grown-ups can move the car and hide or add snacks and movies, and those changes show on every device with the app open.">
 <meta name="theme-color" content="#0b2238">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -195,7 +195,7 @@ body.net nav{padding-bottom:calc(max(10px,env(safe-area-inset-bottom)) + 34px)}
 .stop.now .d{background:var(--red);border-color:var(--red)}
 </style>
   <section class="view" id="v-map" hidden>
-    <div class="hd"><h2 class="xm">Our Route to Mesa</h2><p>About 18 hours of driving, 1,150 miles</p></div>
+    <div class="hd"><h2 class="xm">Our Route to Mesa</h2><p id="mapsub">About 18 hours of driving, 1,150 miles</p></div>
     <button class="ask" id="ask2"><span style="font-size:38px">🙋</span> Are we there yet?</button>
     <div class="mapcard"><div class="fig" id="mapfig"><svg id="mapsvg" role="img" aria-label="Map of the route from Gravette, Arkansas to Mesa, Arizona"></svg></div></div>
     <ol class="stops" id="stops"></ol>
@@ -308,6 +308,8 @@ nav button[aria-current=true]{background:var(--red);color:#fff}
 .where{display:flex;flex-wrap:wrap;gap:8px}
 .where button{border:2px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;min-height:44px;font-weight:800}
 .where button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.gps{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px}
+.gpsmsg{margin:2px 0 10px;font-size:14px;font-weight:700;color:var(--mute)}
 .ghost[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 .ghost{border:2px solid var(--line);background:transparent;border-radius:99px;padding:10px 18px;min-height:48px;font-weight:800}
 </style>
@@ -331,7 +333,10 @@ nav button[aria-current=true]{background:var(--red);color:#fff}
   <h3 class="f">Give stars ⭐</h3><div class="stars-g" id="starsg"></div>
   <h3 class="f">Switches for every tablet</h3>
   <div class="flags"><button class="flag" id="fq" aria-pressed="false"><span>😴</span>Quiet time</button><button class="flag" id="fs" aria-pressed="false"><span>🚫</span>Snack Shack closed</button></div>
-  <h3 class="f">Where are we now?</h3><div class="where" id="where"></div>
+  <h3 class="f">Where are we now?</h3>
+  <div class="gps"><label class="row spk"><input type="checkbox" id="gpson" checked> Use this phone's location to move the van</label><button class="ghost" id="gpsnow">📍 Update now</button></div>
+  <p class="gpsmsg" id="gpsmsg"></p>
+  <div class="where" id="where"></div>
   <h3 class="f">Snacks</h3><div style="color:var(--mute);font-size:15px">Untick anything that's run out.</div><div id="edS"></div>
   <form class="add" id="addS"><input class="em" id="aSe" maxlength="4" placeholder="🥨" aria-label="Snack picture (emoji)"><input class="nm" id="aSn" placeholder="New snack" aria-label="Snack name"><select id="aSc" aria-label="Snack group"></select><button class="ghost">Add</button></form>
   <h3 class="f">Movies</h3><div id="edM"></div>
@@ -342,6 +347,8 @@ nav button[aria-current=true]{background:var(--red);color:#fff}
 <script>
 (function(){
 const K='roadtrip-mesa-v1';
+let GPS=true,gpsT=0;
+try{GPS=localStorage.getItem(K+'-gps')!=='off'}catch(e){}
 const CAT={'Fruit and pouches':'#1f8a4c','Crunchy':'#e8742c','Protein':'#c8102e','Sweet':'#a8790a','Drinks':'#2f7fd6'};
 const SN=[
  {id:'banana',img:'banana.jpg',e:'🍌',n:'Banana',c:'Fruit and pouches'},
@@ -450,7 +457,7 @@ function confetti(){
 }
 function tapFx(el){if(!el)return;el.classList.remove('tap');void el.offsetWidth;el.classList.add('tap')}
 function howLong(){$('tksend').hidden=true;
-  const left=TOT-ST[S.at].h,mv=Math.max(1,Math.round(left/1.5));
+  const left=Math.max(0,TOT-hNow()),mv=Math.max(1,Math.round(left/1.5));
   $('tkk').textContent='Are we there yet?';
   if(S.at===ST.length-1){$('tke').textContent='🎉';$('tkn').textContent='Yes! We made it!';$('tkp').textContent='Welcome to Mesa!';CUR='Yes! We made it to Mesa!';beep('win');confetti()}
   else if(left<1){$('tke').textContent='🏁';$('tkn').textContent='Almost!';$('tkp').textContent='Less than one movie to go!';CUR='Almost there! Less than one movie to go!';beep('yes')}
@@ -470,7 +477,7 @@ function showBud(){const n=ME>=0&&ME!==GROWN?(STARS[ME]||0):0;$('budst').hidden=
 function pickBud(){const n=ME>=0&&ME!==GROWN?(STARS[ME]||0):0;$('mystars').textContent=n?BUD[ME][1]+' has '+n+' star'+(n>1?'s':'')+'! '+'⭐'.repeat(Math.min(n,30)):'';$('buds').innerHTML=BUD.map((b,i)=>'<button data-bud="'+i+'" aria-pressed="'+(i===ME)+'"><span>'+b[0]+'</span>'+b[1]+'</button>').join('');$('budov').hidden=false;say('Who is playing? Tap your buddy!')}
 $('buddy').onclick=pickBud;
 $('budx').onclick=()=>{$('budov').hidden=true};
-$('buds').addEventListener('click',e=>{const b=e.target.closest('[data-bud]');if(!b)return;ME=+b.dataset.bud;try{localStorage.setItem(K+'-buddy',String(ME))}catch(x){}showBud();renderOrders();renderFlags();beep('yes');say(ME===GROWN?'Hi, grown-up! Snack orders will show up here.':'Hi, '+BUD[ME][1]+'!');setTimeout(()=>{$('budov').hidden=true},700)});
+$('buds').addEventListener('click',e=>{const b=e.target.closest('[data-bud]');if(!b)return;ME=+b.dataset.bud;try{localStorage.setItem(K+'-buddy',String(ME))}catch(x){}showBud();renderOrders();renderFlags();if(ME===GROWN&&MODE==='net')setTimeout(()=>locate(true),900);beep('yes');say(ME===GROWN?'Hi, grown-up! Snack orders will show up here.':'Hi, '+BUD[ME][1]+'!');setTimeout(()=>{$('budov').hidden=true},700)});
 function renderStars(){
   $('starsg').innerHTML=BUD.slice(0,GROWN).map((b,i)=>'<div class="stg"><span class="w">'+b[0]+'</span><b>⭐ '+(STARS[i]||0)+'</b><button data-st="'+i+'" data-sd="-1" aria-label="Take a star from '+b[1]+'">−</button><button class="plus" data-st="'+i+'" data-sd="1" aria-label="Give '+b[1]+' a star">+</button></div>').join('');
 }
@@ -497,6 +504,8 @@ function onReq(list){
   Object.keys(MINE).forEach(id=>{if(SEEN[id]&&!ids[id]){beep('yes');say('Mom and Dad saw your order for '+MINE[id]+'!');delete MINE[id];saveMine()}});
   SEEN=ids;S.req=list||[];renderOrders();
 }
+$('gpson').checked=GPS;$('gpson').onchange=e=>{GPS=e.target.checked;try{localStorage.setItem(K+'-gps',GPS?'on':'off')}catch(x){}if(GPS)locate(true);else gpsMsg('Location is off. Tap a stop below to move the van by hand.')};
+$('gpsnow').onclick=()=>locate(true);
 $('fq').onclick=()=>{const v=!FL.quiet;setFlags({quiet:v,shut:FL.shut});send({op:'flag',f:'quiet',v:v})};
 $('fs').onclick=()=>{const v=!FL.shut;setFlags({quiet:FL.quiet,shut:v});send({op:'flag',f:'shut',v:v})};
 {const q=$('qgu');let qt=null;onHold(q,e=>{e.preventDefault();clearTimeout(qt);qt=setTimeout(openEd,1200)},()=>clearTimeout(qt))}
@@ -524,12 +533,40 @@ $('snd').checked=SOUND;$('snd').onchange=e=>{SOUND=e.target.checked;try{localSto
 $('spk').checked=SPEAK;$('spk').onchange=e=>{SPEAK=e.target.checked;try{localStorage.setItem(K+'-speak',SPEAK?'on':'off')}catch(x){}if(!SPEAK)try{speechSynthesis.cancel()}catch(x){}};
 $('tkov').onclick=e=>{if(e.target===$('tkov'))$('tkov').hidden=true};
 
+function hNow(){return S.pos?Math.min(TOT,Math.max(0,S.pos.h)):ST[S.at].h}
+/* match a GPS point to the route: nearest point on the line between stops, as hours along the drive */
+function onRoute(la,lo){
+  const k=Math.cos(35*Math.PI/180);let best=null;
+  for(let i=0;i<ST.length-1;i++){const A=ST[i],B=ST[i+1],ax=A.lo*k,ay=A.la,bx=B.lo*k,by=B.la,px=lo*k,py=la;
+    const dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,((px-ax)*dx+(py-ay)*dy)/(dx*dx+dy*dy))),qx=ax+t*dx,qy=ay+t*dy,d=Math.hypot(px-qx,py-qy);
+    if(!best||d<best.d)best={d:d,h:A.h+t*(B.h-A.h)}}
+  let at=0;ST.forEach((s,i)=>{if(s.h<=best.h+.05)at=i});
+  return {h:best.h,mi:Math.round(best.d*69),at:at};
+}
+function gpsMsg(t){const m=$('gpsmsg');if(m)m.textContent=t}
+function locate(force){
+  if(ME!==GROWN){gpsMsg('Set this phone\'s buddy to 🧑 Grown-up to use its location.');return}
+  if(!GPS&&!force)return;
+  if(!navigator.geolocation){gpsMsg('This browser cannot share its location.');return}
+  if(!force&&Date.now()-gpsT<60e3)return;gpsT=Date.now();
+  gpsMsg('📍 Finding where we are…');
+  navigator.geolocation.getCurrentPosition(p=>{
+    const la=p.coords.latitude,lo=p.coords.longitude,r=onRoute(la,lo);
+    S.pos={la:la,lo:lo,h:r.h,mi:r.mi,t:Date.now()};S.at=r.at;save();progress();
+    send({op:'pos',la:la,lo:lo,h:r.h,at:r.at,mi:r.mi});
+    const left=Math.max(0,TOT-r.h);
+    gpsMsg('📍 Updated at '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+'. Near '+ST[r.at].n+', about '+(left<1?'less than an hour':Math.round(left)+' hours')+' to go'+(r.mi>60?' (you are about '+r.mi+' miles off the route line, so this is a rough guess)':'')+'.');
+  },e=>{
+    gpsMsg(e.code===1?'Location is turned off for this site. On iPhone: Settings → Privacy & Security → Location Services → Safari Websites → While Using the App, then tap Update now.':'Could not find our location right now. It will try again next time you open the app.');
+  },{enableHighAccuracy:false,maximumAge:60000,timeout:20000});
+}
 function progress(){
-  const cur=ST[S.at],pct=cur.h/TOT*100;
+  const h=hNow(),pct=Math.min(100,h/TOT*100),done=S.at===ST.length-1;
   $('car').style.left=pct+'%';$('fill').style.width=pct+'%';
-  const left=TOT-cur.h;
-  $('togot').textContent=S.at===ST.length-1?'We made it! 🎉':left<1?'Less than an hour to go':'About '+Math.round(left)+' hours to go';$('togo').dataset.s=S.at===ST.length-1?'🎉':left<1?'Almost!':Math.round(left)+' hrs';
-  $('next').textContent=S.at<ST.length-1?'Next: '+ST[S.at+1].n:'Merry Christmas!';
+  const left=Math.max(0,TOT-h),nx=ST.find(s=>s.h>h+.05);
+  $('togot').textContent=done?'We made it! 🎉':left<1?'Less than an hour to go':'About '+Math.round(left)+' hours to go';$('togo').dataset.s=done?'🎉':left<1?'Almost!':Math.round(left)+' hrs';
+  $('next').textContent=!done&&nx?'Next: '+nx.n:'Merry Christmas!';
+  $('mapsub').textContent=S.pos?'Updated from the grown-up\'s phone at '+new Date(S.pos.t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):'About 18 hours of driving, 1,150 miles';
   $('stops').innerHTML=ST.map((s,i)=>'<li class="stop '+(i<S.at?'done':i===S.at?'now':'')+'"><span class="t">'+(i?'~'+Math.round(s.h)+' hr':'Start')+'</span><span class="d"></span><span><b>'+s.n+'</b>, '+s.s+(i===S.at?' · we are here':'')+'<small>'+s.f+'</small></span></li>').join('');
   $('where').innerHTML=ST.map((s,i)=>'<button type="button" data-at="'+i+'" aria-pressed="'+(i===S.at)+'">'+s.n+'</button>').join('');
   draw();
@@ -557,7 +594,8 @@ function draw(){
   const all=ST.map(s=>[s.lo,s.la]);
   o+='<polyline points="'+pts(all)+'" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>';
   o+='<polyline points="'+pts(all)+'" fill="none" stroke="#5a3a2a" stroke-width="4" stroke-dasharray="2 7" stroke-linecap="round" stroke-linejoin="round"/>';
-  if(S.at>0)o+='<polyline points="'+pts(all.slice(0,S.at+1))+'" fill="none" stroke="#c8102e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>';
+  const doneLine=all.slice(0,S.at+1).concat(S.pos?[[S.pos.lo,S.pos.la]]:[]);
+  if(doneLine.length>1)o+='<polyline points="'+pts(doneLine)+'" fill="none" stroke="#c8102e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>';
   ST.forEach((s,i)=>{const [x,y]=P(s.lo,s.la);
     o+='<circle cx="'+x+'" cy="'+y+'" r="'+(i===0||i===ST.length-1?8:6)+'" fill="'+(i<=S.at?'#c8102e':'#fff')+'" stroke="#1f6b3a" stroke-width="3"/>';
     const show=W>=520||i===0||i===ST.length-1||i===S.at;if(!show)return;
@@ -565,7 +603,7 @@ function draw(){
     o+='<text x="'+(x+d[0])+'" y="'+(y+d[1])+'" text-anchor="'+d[2]+'" font-size="'+fs+'" font-weight="600" fill="var(--ink)">'+s.n+'</text>'});
   const LM=[['🛢️',-96.75,35.8,0,22],['🌬️',-99.7,35.33,0,-20],['🚗',-102.1,35.2,0,-18],['⛰️',-106.2,35.12,0,-20],['🪨',-108.0,35.32,0,22],['🦖',-110.16,34.9,0,-20],['🌲',-111.33,34.23,20,4],['🌵',-111.83,33.42,22,4]];
   LM.forEach((m,i)=>{if(W<520&&i%2)return;const q=P(m[1],m[2]);o+='<text x="'+(q[0]+m[3])+'" y="'+(q[1]+m[4])+'" text-anchor="middle" dominant-baseline="middle" font-size="'+(W<520?15:19)+'" style="stroke:none">'+m[0]+'</text>'});
-  const c=P(ST[S.at].lo,ST[S.at].la),vw=W<520?44:58;
+  const c=S.pos?P(S.pos.lo,S.pos.la):P(ST[S.at].lo,ST[S.at].la),vw=W<520?44:58;
   o+='<svg x="'+(c[0]-vw/2)+'" y="'+(c[1]-vw*.62-(ST[S.at].p==='n'?20:6))+'" width="'+vw+'" height="'+(vw*.625)+'" viewBox="0 0 64 40">'+VAN+'</svg>';
   svg.innerHTML=o;
 }
@@ -592,7 +630,7 @@ function renderEd(){$('edS').innerHTML=rowsFor(snacks(),S.add.s);$('edM').innerH
 function openEd(){renderEd();renderOrders();$('edov').hidden=false;const d=$('edov').querySelector('.ed');d.scrollTop=0;$('edh').focus({preventScroll:true})}
 function all(){renderSnacks();renderMovies();renderEd()}
 /* shared sync: on claude.ai it uses the artifact's database; on the family website it uses the site's own small server at /api/trip; otherwise it stays on this device */
-let MODE='local',DB=null,PEND=[],LAST='',busy=false;
+let MODE='local',DB=null,PEND=[],LAST='',LAST0=false,busy=false;
 const API='/api/trip';
 try{PEND=JSON.parse(localStorage.getItem(K+'-pending')||'[]')||[]}catch(e){PEND=[]}
 const savePend=()=>{try{localStorage.setItem(K+'-pending',JSON.stringify(PEND.slice(-100)))}catch(e){}};
@@ -619,7 +657,10 @@ function send(o){if(MODE==='db')dbOp(o);else if(MODE==='net'){PEND.push(o);saveP
 function applyRemote(st){
   if(!st||typeof st!=='object')return;
   const j=JSON.stringify(st);if(j===LAST)return;LAST=j;
+  const wasAt=S.at,first=!LAST0;LAST0=true;
   S.at=Math.min(ST.length-1,Math.max(0,st.at|0));
+  const q=st.pos;S.pos=q&&isFinite(q.la)&&isFinite(q.lo)&&isFinite(q.h)?{la:+q.la,lo:+q.lo,h:+q.h,mi:+q.mi||0,t:+q.t||Date.now()}:null;
+  if(!first&&S.at>wasAt&&ME!==GROWN){beep('yes');say(S.at===ST.length-1?'We made it to Mesa!':'We made it to '+ST[S.at].n+'!')}
   const h={};if(st.hide&&typeof st.hide==='object')Object.keys(st.hide).forEach(id=>{if(st.hide[id])h[String(id)]=true});S.hide=h;
   const A=st.add||{};S.add={s:(Array.isArray(A.s)?A.s:[]).map(cleanS).filter(Boolean),m:(Array.isArray(A.m)?A.m:[]).map(cleanM).filter(Boolean)};
   setFlags({quiet:st.quiet,shut:st.shut},true);
@@ -635,7 +676,7 @@ async function poll(){
   }catch(e){fail()}
   busy=false;
 }
-function setAt(i){S.at=i;save();progress();send({op:'at',at:i})}
+function setAt(i){S.at=i;S.pos=null;save();progress();send({op:'at',at:i})}
 function setHide(id,off){if(off)S.hide[id]=true;else delete S.hide[id];save();renderSnacks();renderMovies();send({op:'hide',id:id,off:!!off})}
 function addItem(k,it){it.t=Date.now();(k==='m'?S.add.m:S.add.s).push(it);save();all();send({op:'add',k:k,item:it})}
 function delItem(id){S.add.s=S.add.s.filter(x=>x.id!==id);S.add.m=S.add.m.filter(x=>x.id!==id);delete S.hide[id];save();all();send({op:'del',id:id})}
@@ -667,6 +708,9 @@ if(inClaude){
   setInterval(()=>{if(!document.hidden)poll()},10000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
   addEventListener('online',poll);
+  setTimeout(()=>locate(),1500);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)locate()});
+  setInterval(()=>{if(!document.hidden)locate()},5*60e3);
   if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 $('edok').onclick=()=>{$('edov').hidden=true};
