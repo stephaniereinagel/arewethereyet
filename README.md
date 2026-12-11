@@ -10,6 +10,8 @@ Built for preschoolers who can't read yet: big pictures everywhere, and the app 
 - **North Pole Theater**: each movie has its own picture scene, and the name is read aloud when tapped.
 - **Games**: Road Trip Bingo, a Scavenger Hunt for things on our actual route, Guess What? (a 20 Questions game for little kids), I Spy colors, Memory match, Animal Sounds with a quiz, Counting, a Drawing pad, and three logic puzzles for the bigger kids: What Comes Next? (picture and number patterns), Odd One Out, and Picture Sudoku (4×4, easy to hard). The puzzles level up after a few right answers.
 - **Play together**: Tic-Tac-Toe (the buddies' animals are the marks), Sea Battle (a 5×5 battleship game with three hidden boats each, one tablet per player), and Reindeer Race (2–4 players roll the dice to the Christmas tree, with candy-cane jumps and snowdrift slides). Kids join by tapping their animal; two players can share one tablet for Tic-Tac-Toe and the race. Each tablet hears "Your turn!" and everyone sees who won.
+- **Countdowns**: on the Map tab, the next planned stop (🍔 lunch, ⛽ gas, 🚽 potty, 🛝 play), tonight's hotel 🛏️, and the end of the trip, each in hours and a row of 🎬 movies that shrinks as we drive. "Are we there yet?" reads all three out loud.
+- **Going home**: flip the trip to Mesa → Gravette in the grown-up menu; the van, countdowns, map and fun facts all turn around (including the clock jumping ahead an hour in Texas).
 - **Map**: the route with landmarks, a family van that moves as we go, and a big "Are we there yet?" button that answers in movies-to-go.
 - **Buddies**: each tablet picks an animal buddy, so orders and stars know who's who. The grown-up's phone picks 🧑 Grown-up.
 
@@ -20,6 +22,7 @@ Press and hold the ⚙️ / "Grown-ups: hold" button (a single tap on the grown-
 - see and clear snack, movie and potty requests
 - give or take stars per buddy (the kid's tablet celebrates)
 - turn on **Quiet time** (every kid tablet shows a calm night screen and goes silent) or close the Snack Shack
+- pick the direction (To Mesa / Going home) and mark planned stops in the Trip plan
 - move the van: on the phone set to 🧑 Grown-up, the app checks the phone's location each time it's opened (and every 5 minutes while open), matches it to the route, and updates the van and time left on every tablet. You can also tap a stop to move it by hand.
 - hide snacks or movies that ran out, or add new ones
 - turn talking and sounds on or off for that tablet

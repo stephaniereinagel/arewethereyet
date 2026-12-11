@@ -7,7 +7,7 @@ const KEY = "state";
 const MAX_ITEMS = 60;
 const headers = { "content-type": "application/json", "cache-control": "no-store" };
 
-const blank = () => ({ at: 0, hide: {}, add: { s: [], m: [] }, req: [], stars: {}, quiet: false, shut: false, pos: null, t: 0 });
+const blank = () => ({ at: 0, hide: {}, add: { s: [], m: [] }, req: [], stars: {}, quiet: false, shut: false, pos: null, dir: "out", plan: {}, t: 0 });
 const str = (v, n = 80) => String(v == null ? "" : v).slice(0, n);
 const id = (v) => str(v, 40).replace(/[^\w-]/g, "");
 
@@ -69,6 +69,19 @@ function apply(st, o) {
     const w = String(Math.max(0, Math.min(20, parseInt(o.w, 10) || 0)));
     const n = Math.max(0, Math.min(999, (st.stars[w] || 0) + (o.d < 0 ? -1 : 1)));
     st.stars[w] = n;
+  } else if (o.op === "dir") {
+    // which way we are driving: to Mesa ("out") or back home ("home"); starts the van over
+    st.dir = o.v === "home" ? "home" : "out";
+    st.at = 0;
+    st.pos = null;
+  } else if (o.op === "plan") {
+    // a planned stop in a town on the route: lunch, gas, potty, play or the night's hotel
+    const town = str(o.n, 30);
+    if (!town) return;
+    if (["lunch", "gas", "potty", "play", "sleep"].includes(o.k)) st.plan[town] = o.k;
+    else delete st.plan[town];
+  } else if (o.op === "planclear") {
+    st.plan = {};
   } else if (o.op === "flag") {
     // grown-up switches every tablet follows: quiet time, snack shack closed
     if (o.f === "quiet" || o.f === "shut") st[o.f] = !!o.v;
@@ -86,6 +99,8 @@ export default async (req) => {
   st.add = { s: (st.add && st.add.s) || [], m: (st.add && st.add.m) || [] };
   st.req = Array.isArray(st.req) ? st.req : [];
   st.stars = st.stars && typeof st.stars === "object" ? st.stars : {};
+  st.plan = st.plan && typeof st.plan === "object" ? st.plan : {};
+  st.dir = st.dir === "home" ? "home" : "out";
 
   if (req.method === "GET") return new Response(JSON.stringify(st), { headers });
   if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
