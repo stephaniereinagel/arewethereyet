@@ -2,6 +2,72 @@
 // movies are hidden, and any snacks or movies the grown-ups added.
 // GET /api/trip returns the state; POST /api/trip takes one change or a list of them.
 import { getStore } from "@netlify/blobs";
+import crypto from "node:crypto";
+
+// ---- phone alerts (web push) ----
+// The signing key is made on the server the first time it is needed and kept in a private
+// store; only its public half is ever sent out. Phone subscriptions live there too, never in
+// the trip state that every tablet can read.
+const BUD = [["🦊", "Fox"], ["🐻", "Bear"], ["🐰", "Bunny"], ["🐸", "Frog"], ["🦁", "Lion"], ["🐧", "Penguin"], ["🦄", "Unicorn"], ["🐶", "Puppy"], ["🐱", "Kitty"], ["🐵", "Monkey"]];
+const b64u = (buf) => buf.toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const secrets = () => getStore({ name: "road-trip-secrets", consistency: "strong" });
+async function vapid() {
+  const sec = secrets();
+  let v = await sec.get("vapid", { type: "json" });
+  if (!v) {
+    const e = crypto.createECDH("prime256v1");
+    e.generateKeys();
+    await sec.setJSON("vapid", { pub: b64u(e.getPublicKey()), priv: b64u(e.getPrivateKey()) }, { onlyIfNew: true });
+    v = await sec.get("vapid", { type: "json" });
+  }
+  return v;
+}
+async function pushTo(subs, payload) {
+  if (!subs.length) return { sent: 0, gone: [] };
+  const webpush = (await import("web-push")).default;
+  const v = await vapid();
+  webpush.setVapidDetails("https://arewethereyet-christmas.netlify.app", v.pub, v.priv);
+  const gone = [];
+  let sent = 0;
+  await Promise.allSettled(subs.map((s) => webpush.sendNotification({ endpoint: s.endpoint, keys: s.keys }, JSON.stringify(payload), { TTL: 900, urgency: "high" })
+    .then(() => { sent++; })
+    .catch((err) => { if (err && (err.statusCode === 404 || err.statusCode === 410)) gone.push(s.endpoint); })));
+  return { sent, gone };
+}
+async function handlePush(ops, me) {
+  const sec = secrets();
+  let subs = (await sec.get("subs", { type: "json" })) || [];
+  let changed = false, result = null;
+  for (const o of ops) {
+    if (o.op === "pushsub" && o.sub && typeof o.sub.endpoint === "string" && /^https:\/\//.test(o.sub.endpoint) && o.sub.keys && o.sub.keys.p256dh && o.sub.keys.auth) {
+      subs = subs.filter((x) => x.endpoint !== o.sub.endpoint).concat({ endpoint: o.sub.endpoint.slice(0, 1000), keys: { p256dh: String(o.sub.keys.p256dh).slice(0, 200), auth: String(o.sub.keys.auth).slice(0, 100) }, dev: str(o.dev, 40), t: Date.now() }).slice(-8);
+      changed = true;
+    } else if (o.op === "pushunsub") {
+      subs = subs.filter((x) => x.endpoint !== o.endpoint && !(o.dev && x.dev === str(o.dev, 40)));
+      changed = true;
+    } else if (o.op === "pushtest") {
+      const mine = subs.filter((x) => x.dev === str(o.dev, 40));
+      result = await pushTo(mine, { title: "🔔 Alerts are on!", body: "You will get a ping when a kid sends a request.", tag: "test" });
+      if (result.gone.length) { subs = subs.filter((x) => !result.gone.includes(x.endpoint)); changed = true; }
+    }
+  }
+  if (changed) await sec.setJSON("subs", subs);
+  return result;
+}
+async function alertNew(reqs) {
+  const sec = secrets();
+  let subs = (await sec.get("subs", { type: "json" })) || [];
+  for (const r of reqs) {
+    const b = BUD[r.w] || ["🙂", "Someone"];
+    const { gone } = await pushTo(subs, {
+      title: b[0] + " " + b[1] + (r.k === "h" ? " needs " : " wants ") + r.n,
+      body: r.k === "h" ? "Help request from the back seat" : r.k === "m" ? "Movie request" : "Snack request",
+      tag: "req-" + r.id,
+    });
+    if (gone.length) { subs = subs.filter((x) => !gone.includes(x.endpoint)); await sec.setJSON("subs", subs); }
+  }
+}
+
 
 const KEY = "state";
 const MAX_ITEMS = 60;
@@ -102,7 +168,10 @@ export default async (req) => {
   st.plan = st.plan && typeof st.plan === "object" ? st.plan : {};
   st.dir = st.dir === "home" ? "home" : "out";
 
-  if (req.method === "GET") return new Response(JSON.stringify(st), { headers });
+  if (req.method === "GET") {
+    if (new URL(req.url).searchParams.get("vapid")) return new Response(JSON.stringify({ pub: (await vapid()).pub }), { headers });
+    return new Response(JSON.stringify(st), { headers });
+  }
   if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
 
   let ops;
@@ -112,9 +181,17 @@ export default async (req) => {
   } catch {
     return new Response("Bad request", { status: 400 });
   }
-  ops.slice(0, 100).forEach((o) => apply(st, o));
+  ops = ops.slice(0, 100).filter((o) => o && typeof o === "object");
+  const pushOps = ops.filter((o) => typeof o.op === "string" && o.op.startsWith("push"));
+  const before = new Set(st.req.map((r) => r.id));
+  ops.filter((o) => !pushOps.includes(o)).forEach((o) => apply(st, o));
+  const fresh = st.req.filter((r) => !before.has(r.id));
+  let pushed = null;
+  if (pushOps.length) pushed = await handlePush(pushOps);
+  if (pushOps.length === ops.length) return new Response(JSON.stringify(Object.assign({}, st, { pushed })), { headers });
   st.t = Date.now();
   await store.setJSON(KEY, st);
+  if (fresh.length) { try { await alertNew(fresh); } catch (e) { console.log("push failed", e && e.message); } }
   return new Response(JSON.stringify(st), { headers });
 };
 

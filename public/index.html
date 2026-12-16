@@ -396,6 +396,7 @@ nav button[aria-current=true]{background:var(--red);color:#fff}
 <div class="ov" id="edov" hidden><div class="ed" role="dialog" aria-modal="true" aria-labelledby="edh">
   <h2 class="f" id="edh" tabindex="-1">Grown-up menu</h2>
   <div class="sync" id="sync">Checking sync…</div>
+  <div id="alertbox" hidden><h3 class="f">🔔 Alerts on this phone</h3><p class="gpsmsg" id="pushmsg" style="margin-top:0"></p><div class="gps"><button class="big" id="pushon">🔔 Turn on alerts</button><button class="ghost" id="pushtest" hidden>Send a test</button></div></div>
   <div id="ordbox" hidden><h3 class="f">Orders and needs</h3><div id="orders"></div></div>
   <label class="row spk"><input type="checkbox" id="spk" checked> Talk out loud on this tablet</label>
   <label class="row spk"><input type="checkbox" id="snd" checked> Play happy sounds on this tablet</label>
@@ -567,7 +568,7 @@ function showBud(){const n=ME>=0&&ME!==GROWN?(STARS[ME]||0):0;$('budst').hidden=
 function pickBud(){const n=ME>=0&&ME!==GROWN?(STARS[ME]||0):0;$('mystars').textContent=n?BUD[ME][1]+' has '+n+' star'+(n>1?'s':'')+'! '+'⭐'.repeat(Math.min(n,30)):'';$('buds').innerHTML=BUD.map((b,i)=>'<button data-bud="'+i+'" aria-pressed="'+(i===ME)+'"><span>'+b[0]+'</span>'+b[1]+'</button>').join('');$('budov').hidden=false;say('Who is playing? Tap your buddy!')}
 $('buddy').onclick=pickBud;
 $('budx').onclick=()=>{$('budov').hidden=true};
-$('buds').addEventListener('click',e=>{const b=e.target.closest('[data-bud]');if(!b)return;ME=+b.dataset.bud;try{localStorage.setItem(K+'-buddy',String(ME))}catch(x){}showBud();renderOrders();renderFlags();if(ME===GROWN&&MODE==='net')setTimeout(()=>locate(true),900);beep('yes');say(ME===GROWN?'Hi, grown-up! Snack orders will show up here.':'Hi, '+BUD[ME][1]+'!');setTimeout(()=>{$('budov').hidden=true},700)});
+$('buds').addEventListener('click',e=>{const b=e.target.closest('[data-bud]');if(!b)return;ME=+b.dataset.bud;try{localStorage.setItem(K+'-buddy',String(ME))}catch(x){}showBud();renderOrders();renderFlags();pushUI();if(ME===GROWN&&MODE==='net')setTimeout(()=>locate(true),900);beep('yes');say(ME===GROWN?'Hi, grown-up! Snack orders will show up here.':'Hi, '+BUD[ME][1]+'!');setTimeout(()=>{$('budov').hidden=true},700)});
 function renderStars(){
   $('starsg').innerHTML=BUD.slice(0,GROWN).map((b,i)=>'<div class="stg"><span class="w">'+b[0]+'</span><b>⭐ '+(STARS[i]||0)+'</b><button data-st="'+i+'" data-sd="-1" aria-label="Take a star from '+b[1]+'">−</button><button class="plus" data-st="'+i+'" data-sd="1" aria-label="Give '+b[1]+' a star">+</button></div>').join('');
 }
@@ -582,6 +583,44 @@ $('needs').addEventListener('click',e=>{const b=e.target.closest('[data-need]');
   $('tkk').textContent=ME>=0&&ME!==GROWN?BUD[ME][0]+' '+BUD[ME][1]+' needs…':'To: Mom and Dad 🎁';$('tke').textContent=n[0];$('tkn').textContent=n[1];
   $('tkp').textContent=MODE==='local'?'Show this to Mom or Dad!':'Tap Send so Mom and Dad know!';CUR='I need '+n[2];say(CUR);beep('tap');
   CURT={k:'h',id:NK+b.dataset.need,n:n[2],e:n[0],img:''};$('tksend').hidden=MODE==='local'||ME===GROWN;$('tkov').hidden=false;$('tkok').focus()});
+/* phone alerts: web push to the grown-up's phone, even when the app is closed */
+const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const standalone=()=>!!(window.navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
+const canPush=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+let PUSHON=false;try{PUSHON=localStorage.getItem(K+'-push')==='on'}catch(e){}
+function pushUI(t){
+  $('alertbox').hidden=ME!==GROWN;if(ME!==GROWN)return;
+  const m=$('pushmsg'),on=$('pushon'),te=$('pushtest');
+  te.hidden=!PUSHON;on.textContent=PUSHON?'Turn off alerts':'🔔 Turn on alerts';
+  if(t){m.textContent=t;return}
+  if(MODE!=='net')m.textContent='Alerts work on the family website, arewethereyet-christmas.netlify.app.';
+  else if(isIOS&&!standalone())m.textContent='On iPhone, alerts need the Home Screen app: tap Share, then Add to Home Screen, open Are We There Yet? from your Home Screen, and tap Turn on alerts there.';
+  else if(!canPush())m.textContent='This browser cannot show alerts. On iPhone, update to iOS 16.4 or newer and use the Home Screen app.';
+  else if(Notification.permission==='denied')m.textContent='Alerts are blocked for this app. Turn them on in Settings, Notifications, Are We There Yet?, then tap Turn on alerts.';
+  else m.textContent=PUSHON?'✓ Alerts are on. You will get a notification when a kid sends a snack, movie or potty request, even with the app closed.':'Get a notification on this phone when a kid taps Send, even when the app is closed.';
+}
+const u8=b=>{b=b.replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';const r=atob(b),a=new Uint8Array(r.length);for(let i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a};
+const postTrip=ops=>fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(ops)}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+async function pushOn(){
+  if(MODE!=='net'||!canPush()||(isIOS&&!standalone())){pushUI();return}
+  try{
+    pushUI('Asking for permission…');
+    const perm=await Notification.requestPermission();
+    if(perm!=='granted'){pushUI();return}
+    const reg=await navigator.serviceWorker.ready,key=await fetch(API+'?vapid=1',{cache:'no-store'}).then(r=>r.json());
+    let sub=await reg.pushManager.getSubscription();
+    if(sub&&sub.options&&sub.options.applicationServerKey){try{const a=new Uint8Array(sub.options.applicationServerKey),b=u8(key.pub);if(a.length!==b.length||a.some((x,i)=>x!==b[i])){await sub.unsubscribe();sub=null}}catch(e){}}
+    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(key.pub)});
+    await postTrip([{op:'pushsub',sub:sub.toJSON(),dev:DEV}]);
+    PUSHON=true;try{localStorage.setItem(K+'-push','on')}catch(e){}beep('yes');pushUI();
+  }catch(e){pushUI('Could not turn on alerts ('+(e&&e.message||e)+'). Check the internet and try again.')}
+}
+async function pushOff(){
+  try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(sub){await postTrip([{op:'pushunsub',endpoint:sub.endpoint,dev:DEV}]);await sub.unsubscribe()}}catch(e){}
+  PUSHON=false;try{localStorage.setItem(K+'-push','off')}catch(e){}pushUI();
+}
+$('pushon').onclick=()=>{PUSHON?pushOff():pushOn()};
+$('pushtest').onclick=()=>{pushUI('Sending a test… lock your phone to see it pop up.');postTrip([{op:'pushtest',dev:DEV}]).then(r=>{const n=r&&r.pushed?r.pushed.sent:0;pushUI(n?'Test sent! It should pop up in a few seconds.':'The test did not reach this phone. Tap Turn off alerts, then Turn on alerts again.')}).catch(()=>pushUI('Could not send the test. Check the internet.'))};
 function renderOrders(){
   const R=(S.req||[]).slice().sort((a,b)=>(b.k==='h')-(a.k==='h')||a.t-b.t),g=ME===GROWN;
   $('badge').hidden=!(g&&R.length);$('badge').textContent=R.length;
@@ -747,7 +786,7 @@ gu.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefa
 $('aSc').innerHTML=Object.keys(CAT).map(c=>'<option>'+c+'</option>').join('');
 function rowsFor(list,custom){return list.map(x=>'<label class="row"><input type="checkbox" data-h="'+esc(x.id)+'"'+(S.hide[x.id]?'':' checked')+'>'+pic(x,'th')+'<span>'+esc(x.n)+'</span>'+(custom.indexOf(x)>=0?'<button type="button" class="x" data-del="'+esc(x.id)+'" aria-label="Remove '+esc(x.n)+'">✕</button>':'')+'</label>').join('')}
 function renderEd(){$('edS').innerHTML=rowsFor(snacks(),S.add.s);$('edM').innerHTML=rowsFor(movies(),S.add.m)}
-function openEd(){renderEd();renderOrders();$('edov').hidden=false;const d=$('edov').querySelector('.ed');d.scrollTop=0;$('edh').focus({preventScroll:true})}
+function openEd(){renderEd();renderOrders();pushUI();$('edov').hidden=false;const d=$('edov').querySelector('.ed');d.scrollTop=0;$('edh').focus({preventScroll:true})}
 function all(){renderSnacks();renderMovies();renderEd()}
 /* shared sync: on claude.ai it uses the artifact's database; on the family website it uses the site's own small server at /api/trip; otherwise it stays on this device */
 let MODE='local',DB=null,PEND=[],LAST='',LAST0=false,busy=false;

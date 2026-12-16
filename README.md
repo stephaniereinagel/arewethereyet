@@ -26,12 +26,14 @@ Press and hold the ⚙️ / "Grown-ups: hold" button (a single tap on the grown-
 - move the van: on the phone set to 🧑 Grown-up, the app checks the phone's location each time it's opened (and every 5 minutes while open), matches it to the route, and updates the van and time left on every tablet. You can also tap a stop to move it by hand.
 - hide snacks or movies that ran out, or add new ones
 - turn talking and sounds on or off for that tablet
+- turn on **🔔 alerts** on the grown-up's phone: a notification for every snack, movie or potty request, even with the app closed. On iPhone this needs the Home Screen app (Share → Add to Home Screen, iOS 16.4+).
 
 ## How it works
 
 - `public/index.html` is the whole app.
 - `netlify/functions/trip.mjs` keeps the shared state (where the van is, menus, requests, stars, switches) in Netlify Blobs. Every device checks in every 10 seconds.
 - `netlify/functions/game.mjs` runs the multiplayer games: one room per game, moves checked on the server, Sea Battle boats kept hidden from the other tablet. Tablets check it every 1.5 seconds while a game is open.
+- Phone alerts use web push. The server makes its own signing key the first time and keeps it, with the phones' subscriptions, in a private Blobs store (`road-trip-secrets`) that is never sent to the tablets.
 - `public/sw.js` saves a copy of the app and the snack photos so it still opens when the hotspot drops.
 - Game progress (bingo card, scavenger hunt stars) stays on each tablet.
 
