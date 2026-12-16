@@ -405,7 +405,7 @@ nav button[aria-current=true]{background:var(--red);color:#fff}
   <h3 class="f">Which way are we going?</h3>
   <div class="flags"><button class="flag" id="dOut" aria-pressed="true"><span>🌵</span>To Mesa</button><button class="flag" id="dHome" aria-pressed="false"><span>🏠</span>Going home</button></div>
   <h3 class="f">Trip plan</h3>
-  <p class="gpsmsg" style="margin-top:0">Tap a town to mark a stop: 🍔 lunch, ⛽ gas, 🚽 potty, 🛝 play, 🛏️ hotel for the night. Tap again to change it. The kids see countdowns to the next stop and tonight's hotel.</p>
+  <p class="gpsmsg" style="margin-top:0">Tap a town to mark a stop: 🍔 food (lunch or dinner), ⛽ gas, 🚽 potty, 🛝 play, 🛏️ hotel for the night. Tap again to change it. The kids see countdowns to the next stop and tonight's hotel.</p>
   <div class="where" id="plan"></div>
   <p><button class="ghost" id="planclr">Clear plan</button></p>
   <h3 class="f">Where are we now?</h3>
@@ -478,7 +478,7 @@ const HOMEF={Mesa:'Bye-bye, Mesa! Wave to the cactuses. Time to drive home!',
  Gravette:'HOME! Home sweet home. Time to sleep in our own beds!'};
 const ST_OUT=ST.map(x=>Object.assign({},x));
 const ST_HOME=ST_OUT.slice().reverse().map(x=>Object.assign({},x,{h:Math.round((TOT-x.h)*10)/10,f:HOMEF[x.n]||x.f}));
-const KINDS={lunch:['🍔','Lunch'],gas:['⛽','Gas stop'],potty:['🚽','Potty break'],play:['🛝','Play break'],sleep:['🛏️','Hotel for the night']},KORD=['','lunch','gas','potty','play','sleep'];
+const KINDS={lunch:['🍔','Food stop','food'],gas:['⛽','Gas stop','gas'],potty:['🚽','Potty break','a potty break'],play:['🛝','Play break','a play break'],sleep:['🛏️','Hotel for the night','bed']},KORD=['','lunch','gas','potty','play','sleep'];
 const POLY={
  AZ:{c:'#f4a259',l:[-112.7,36.3],p:[[-114.05,37],[-109.05,37],[-109.05,31.33],[-111.07,31.33],[-114.82,32.5],[-114.6,34.9],[-114.05,36]]},
  NM:{c:'#f6c667',l:[-105.2,33.2],p:[[-109.05,37],[-103,37],[-103,32],[-106.62,32],[-106.53,31.78],[-108.21,31.78],[-108.21,31.33],[-109.05,31.33]]},
@@ -782,7 +782,7 @@ function applyRemote(st){
   useDir(st.dir);const pl={};if(st.plan&&typeof st.plan==='object')Object.keys(st.plan).forEach(n=>{if(KINDS[st.plan[n]])pl[String(n)]=st.plan[n]});S.plan=pl;
   S.at=Math.min(ST.length-1,Math.max(0,st.at|0));
   const q=st.pos;S.pos=q&&isFinite(q.la)&&isFinite(q.lo)&&isFinite(q.h)?{la:+q.la,lo:+q.lo,h:+q.h,mi:+q.mi||0,t:+q.t||Date.now()}:null;
-  if(!first&&wasDir===S.dir&&S.at>wasAt&&ME!==GROWN){const k=S.plan[ST[S.at].n];beep('yes');say(S.at===ST.length-1?(S.dir==='home'?'We are home!':'We made it to Mesa!'):'We made it to '+ST[S.at].n+'!'+(k?' Time for '+KINDS[k][1].toLowerCase()+'!':''))}
+  if(!first&&wasDir===S.dir&&S.at>wasAt&&ME!==GROWN){const k=S.plan[ST[S.at].n];beep('yes');say(S.at===ST.length-1?(S.dir==='home'?'We are home!':'We made it to Mesa!'):'We made it to '+ST[S.at].n+'!'+(k?' Time for '+KINDS[k][2]+'!':''))}
   if(!first&&wasDir!==S.dir&&ME!==GROWN){beep('yes');say(S.dir==='home'?'Time to drive home! Buckle up!':'Off to Mesa! Buckle up!')}
   const h={};if(st.hide&&typeof st.hide==='object')Object.keys(st.hide).forEach(id=>{if(st.hide[id])h[String(id)]=true});S.hide=h;
   const A=st.add||{};S.add={s:(Array.isArray(A.s)?A.s:[]).map(cleanS).filter(Boolean),m:(Array.isArray(A.m)?A.m:[]).map(cleanM).filter(Boolean)};
