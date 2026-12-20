@@ -391,8 +391,9 @@ body.net nav{padding-bottom:calc(max(10px,env(safe-area-inset-bottom)) + 34px)}
 .mslot.hid{background:repeating-linear-gradient(45deg,#c8102e 0 8px,#e8384f 8px 16px)}
 .mslot.hid::before{content:"?";color:#fff;font-weight:800;font-family:Fredoka,system-ui,sans-serif}
 .mslot.rev{background:#fff}
-.mslot.gr{border-color:#2e9a4a;background:#e3f4e8}
-.mslot.yl{border-color:#e0a800;background:#fff3b0}
+.mslot.gr{border:5px solid #2e9a4a;background:#e3f4e8;box-shadow:0 0 0 2px #2e9a4a}
+.mslot.yl{border:5px solid #e0a800;background:#fff3b0;box-shadow:0 0 0 2px #e0a800}
+.mslot.no{opacity:.4;filter:grayscale(.6)}
 .mrow.cur .mslot{border:3px dashed var(--line);background:var(--bg)}
 .mrow.cur .mslot.nx{border-color:var(--red)}
 .mfb{display:grid;grid-template-columns:repeat(2,14px);gap:4px;min-width:32px}
@@ -1476,17 +1477,17 @@ PZX.sort={L:SRV.length,intro:'Color sort! Put each color in its own tube.',
 const MMP=[['🎄','tree'],['⛄','snowman'],['🦌','reindeer'],['🎁','present'],['⭐','star'],['🔔','bell']],MMV=[['Easy',3,4,false,true,8],['Medium',4,5,false,false,10],['Hard',4,6,true,false,10]];
 function mmMark(code,g){const n=code.length,res=Array(n).fill(0),left={};code.forEach((c,i)=>{if(g[i]===c)res[i]=2;else left[c]=(left[c]||0)+1});g.forEach((c,i)=>{if(res[i]!==2&&left[c]){res[i]=1;left[c]--}});return res}
 PZX.code={L:3,intro:'Mastermind! Can you crack the secret picture code?',
- h(){const v=MMV[PL('code').l];return 'Santa hid a secret code of '+v[1]+' pictures. Pick pictures and tap Check. '+(v[4]?'A green ring means right picture, right spot. A yellow ring means that picture is in the code, but in a different spot.':'Green dots tell how many pictures are in the right spot. Yellow dots tell how many are in the code but in the wrong spot.')+(v[3]?' The same picture can be used more than once.':'')},
+ h(){const v=MMV[PL('code').l];return 'Santa hid a secret code of '+v[1]+' pictures. Pick pictures and tap Check. '+'After each check, every picture gets a clue. A green ring means right picture, right spot. A yellow ring means that picture is in the code, but in a different spot. A faded picture is not in the code at all.'+(v[3]?' The same picture can be used more than once.':'')},
  n(){const v=MMV[PL('code').l],[,len,np,rep]=v,pics=[...Array(np).keys()];this.s={v,code:rep?[...Array(len)].map(()=>Math.floor(Math.random()*np)):shuffle(pics).slice(0,len),rows:[],cur:Array(len).fill(-1),won:false,lost:false}},
  r(el){const s=this.s,[,len,np,,easy,max]=s.v,over=s.won||s.lost;
   const slot=(k,cls,attr)=>'<span class="mslot '+(cls||'')+'"'+(attr||'')+'>'+(k>=0?MMP[k][0]:'')+'</span>';
   const fb=(m)=>{const g=m.filter(x=>x===2).length,y=m.filter(x=>x===1).length;return '<span class="mfb" aria-label="'+g+' right spot, '+y+' wrong spot">'+'<i class="g"></i>'.repeat(g)+'<i class="y"></i>'.repeat(y)+'<i></i>'.repeat(len-g-y)+'</span>'};
   el.innerHTML='<div class="gbar"><p>Crack the secret code!</p>'+lvBar('code',MMV.map(x=>x[0]))+'</div>'+xtools(s,['say','new'])+'<div class="mm" style="--len:'+len+'">'
    +'<div class="mrow secret">'+s.code.map(k=>over?slot(k,'rev'):slot(-1,'hid')).join('')+'<span class="mfb lbl">'+(over?(s.won?'🎉':'🔓'):'🔒')+'</span></div>'
-   +s.rows.map(r=>'<div class="mrow">'+r.g.map((k,i)=>slot(k,easy?['','yl','gr'][r.m[i]]:'')).join('')+(easy?'<span class="mfb"></span>':fb(r.m))+'</div>').join('')
+   +s.rows.map(r=>'<div class="mrow">'+r.g.map((k,i)=>slot(k,['no','yl','gr'][r.m[i]],' aria-label="'+MMP[k][1]+', '+['not in the code','in the code, different spot','right spot'][r.m[i]]+'"')).join('')+'<span class="mfb"></span></div>').join('')
    +(over?'':'<div class="mrow cur">'+s.cur.map((k,i)=>'<button class="mslot'+(k<0&&s.cur.indexOf(-1)===i?' nx':'')+'" data-xa="clr" data-v="'+i+'" aria-label="'+(k>=0?MMP[k][1]+'. Tap to clear':'empty')+'">'+(k>=0?MMP[k][0]:'')+'</button>').join('')+'<span class="mfb lbl">'+(max-s.rows.length)+' left</span></div>')
    +'</div>'+(over?'<div class="xtools"><button class="big" data-xa="new">Play again</button></div>':'<div class="pal">'+MMP.slice(0,np).map((p,k)=>'<button data-xa="pick" data-v="'+k+'" aria-label="'+p[1]+'">'+p[0]+'</button>').join('')+'</div><div class="xtools"><button class="ghost" data-xa="back">⌫ Erase</button><button class="big" data-xa="check"'+(s.cur.includes(-1)?' disabled':'')+'>✔️ Check</button></div>')
-   +'<p class="mleg">'+(easy?'<b class="gr">◯</b> right picture, right spot · <b class="yl">◯</b> in the code, different spot':'<i class="g"></i> right picture, right spot · <i class="y"></i> in the code, wrong spot')+'</p>'+xmsg(this.msg);this.msg='';
+   +'<p class="mleg"><b class="gr">◯</b> right spot · <b class="yl">◯</b> in the code, different spot · <b style="opacity:.45">faded</b> not in the code</p>'+xmsg(this.msg);this.msg='';
   const rs=el.querySelectorAll('.mrow');if(over||rs.length>4){const last=over?rs[0]:rs[rs.length-1];setTimeout(()=>{try{last.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(x){}},30)}},
  c(d){const s=this.s,[,len,,,easy,max]=s.v;
   if(d.xa==='new'){this.n();renderGame();say('New secret code!');return}
@@ -1498,8 +1499,7 @@ PZX.code={L:3,intro:'Mastermind! Can you crack the secret picture code?',
    if(g===len){s.won=true;renderGame();xwin('code','🔓','You cracked the code in '+s.rows.length+(s.rows.length>1?' tries!':' try!'),'You cracked the secret code!');return}
    if(s.rows.length>=max){s.lost=true;beep('no');this.msg='Out of tries! Here was the secret code.';renderGame();say('Out of tries! The secret code was '+s.code.map(k=>MMP[k][1]).join(', ')+'.');return}
    beep(g||y?'yes':'tap');
-   if(easy){const parts=guess.map((k,i)=>m[i]===2?'The '+MMP[k][1]+' is in the right spot!':m[i]===1?'The '+MMP[k][1]+' is in the code, but in a different spot.':'No '+MMP[k][1]+'.');say(parts.join(' '))}
-   else say(g+' in the right spot. '+y+' in the wrong spot.');
+   {const parts=guess.map((k,i)=>m[i]===2?'The '+MMP[k][1]+' is in the right spot!':m[i]===1?'The '+MMP[k][1]+' is in the code, but in a different spot.':'No '+MMP[k][1]+'.');say(parts.join(' '))}
    renderGame()}}};
 $('gpick3').addEventListener('click',pickGame);
 
