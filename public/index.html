@@ -126,6 +126,14 @@ body.net nav{padding-bottom:calc(max(10px,env(safe-area-inset-bottom)) + 34px)}
 .ask{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin:0 0 14px;border:0;border-radius:24px;padding:16px;min-height:72px;background:linear-gradient(90deg,#c8102e,#e8384f);color:#fff;font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:clamp(22px,4.5vw,30px);box-shadow:0 5px 0 #7a0c1c}
 .ask:active{transform:translateY(4px);box-shadow:0 1px 0 #7a0c1c}
 .send{background:var(--red)}
+.qrow{display:flex;align-items:center;gap:8px;padding:6px 2px;border-bottom:1px solid var(--line)}
+.qrow b{flex:1;font-weight:700;font-size:16px;line-height:1.15}
+.qrow b small{display:block;font-size:13px;font-weight:800}
+.qrow .low{color:#c26a00}.qrow .gone{color:var(--hred)}
+.qrow button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;font-weight:800;flex:none}
+.qrow input{width:64px;height:44px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:800 18px Nunito,system-ui,sans-serif;text-align:center;flex:none}
+.item.out{opacity:.5;filter:grayscale(1)}
+.item.out small{display:block;font:800 14px Nunito,system-ui,sans-serif;color:var(--hred)}
 .flags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .flag{display:flex;align-items:center;gap:10px;border:3px solid var(--line);border-radius:18px;background:var(--card);padding:10px 12px;min-height:56px;font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:17px;text-align:left}
 .flag span{font-size:28px}.flag[aria-pressed=true]{border-color:var(--red);background:#ffe9ec;color:#231512}
@@ -494,6 +502,7 @@ nav button[aria-current=true]{background:var(--red);color:#fff}
   <h2 class="f" id="edh" tabindex="-1">Grown-up menu</h2>
   <div class="sync" id="sync">Checking sync…</div>
   <div id="alertbox" hidden><h3 class="f">🔔 Alerts on this phone</h3><p class="gpsmsg" id="pushmsg" style="margin-top:0"></p><div class="gps"><button class="big" id="pushon">🔔 Turn on alerts</button><button class="ghost" id="pushtest" hidden>Send a test</button></div></div>
+  <div id="qtybox"><h3 class="f">How many do we have?</h3><p class="gpsmsg" style="margin-top:0">Count what's left of each snack. Marking an order ✓ Done takes one off. At 0 the kids see "All gone." Leave a count blank to stop counting that snack.</p><div id="qty"></div></div>
   <div id="ordbox" hidden><h3 class="f">Orders and needs</h3><div id="orders"></div></div>
   <label class="row spk"><input type="checkbox" id="spk" checked> Talk out loud on this tablet</label>
   <label class="row spk"><input type="checkbox" id="snd" checked> Play happy sounds on this tablet</label>
@@ -585,7 +594,7 @@ const POLY={
  AR:{c:'#93c98a',l:[-93.3,34.4],p:[[-94.62,36.5],[-90.15,36.5],[-89.7,36],[-90.6,34.9],[-91.2,33],[-94.04,33],[-94.04,33.55],[-94.48,33.64],[-94.43,35.4]]}};
 
 let S={hide:{},add:{s:[],m:[]},at:0};
-try{const r=localStorage.getItem(K);if(r){const o=JSON.parse(r);S.hide=o.hide||{};S.add={s:(o.add&&o.add.s)||[],m:(o.add&&o.add.m)||[]};S.at=Math.min(ST.length-1,Math.max(0,o.at|0));S.dir=o.dir==='home'?'home':'out';S.plan=o.plan&&typeof o.plan==='object'?o.plan:{}}}catch(e){}
+try{const r=localStorage.getItem(K);if(r){const o=JSON.parse(r);S.hide=o.hide||{};S.add={s:(o.add&&o.add.s)||[],m:(o.add&&o.add.m)||[]};S.at=Math.min(ST.length-1,Math.max(0,o.at|0));S.dir=o.dir==='home'?'home':'out';S.plan=o.plan&&typeof o.plan==='object'?o.plan:{};S.qty=o.qty&&typeof o.qty==='object'?o.qty:{}}}catch(e){}
 S.add.s.forEach(x=>{if(!CAT[x.c])x.c='Sweet'});
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -595,7 +604,7 @@ const len=m=>{if(!m)return '';const h=Math.floor(m/60),r=m%60;return 'About '+(h
 
 const pic=(x,c)=>x.img?'<img class="'+(c||'ph')+'" src="img/'+esc(x.img)+'" alt="">':'<span class="'+(c?c+' em':'e')+'">'+esc(x.e)+'</span>';
 const scene=(x,big)=>x.sc?'<span class="sc'+(big?' big':'')+'" style="background:linear-gradient('+x.sc[0]+','+x.sc[1]+');--gr:'+x.sc[2]+'"><i class="a">'+x.sc[4]+'</i><i class="b">'+x.sc[5]+'</i><i class="h">'+x.sc[3]+'</i></span>':'<span class="e">'+esc(x.e)+'</span>';
-let FL={quiet:false,shut:false};S.plan=S.plan||{};S.dir=S.dir||'out';
+let FL={quiet:false,shut:false};S.plan=S.plan||{};S.qty=S.qty||{};S.dir=S.dir||'out';
 function renderFlags(){
   $('fq').setAttribute('aria-pressed',FL.quiet);$('fs').setAttribute('aria-pressed',FL.shut);
   $('quiet').hidden=!(FL.quiet&&ME!==GROWN);
@@ -612,7 +621,7 @@ function renderSnacks(){
   if(!list.length){$('snackList').innerHTML='<div class="empty">The Snack Shack is empty! Grown-ups can add snacks.</div>';return}
   $('snackList').innerHTML=Object.keys(CAT).map(c=>{
     const it=list.filter(x=>x.c===c);if(!it.length)return '';
-    return '<h3 class="cat f" style="color:'+CAT[c]+'">'+c+'</h3><div class="grid">'+it.map(x=>'<button class="item" style="--c:'+esc(x.col||CAT[c])+'" data-k="s" data-id="'+esc(x.id)+'">'+pic(x)+esc(x.n)+'</button>').join('')+'</div>'}).join('');
+    return '<h3 class="cat f" style="color:'+CAT[c]+'">'+c+'</h3><div class="grid">'+it.map(x=>{const out=S.qty[x.id]===0;return '<button class="item'+(out?' out':'')+'" style="--c:'+esc(x.col||CAT[c])+'" data-k="s" data-id="'+esc(x.id)+'">'+pic(x)+esc(x.n)+(out?'<small>All gone</small>':'')+'</button>'}).join('')+'</div>'}).join('');
 }
 function renderMovies(){
   const list=movies().filter(x=>!S.hide[x.id]);
@@ -739,7 +748,7 @@ $('planclr').onclick=()=>{S.plan={};save();progress();send({op:'planclear'})};
 $('fq').onclick=()=>{const v=!FL.quiet;setFlags({quiet:v,shut:FL.shut});send({op:'flag',f:'quiet',v:v})};
 $('fs').onclick=()=>{const v=!FL.shut;setFlags({quiet:FL.quiet,shut:v});send({op:'flag',f:'shut',v:v})};
 {const q=$('qgu');let qt=null;onHold(q,e=>{e.preventDefault();clearTimeout(qt);qt=setTimeout(openEd,1200)},()=>clearTimeout(qt))}
-$('orders').addEventListener('click',e=>{const b=e.target.closest('[data-done]');if(!b)return;const id=b.dataset.done;if(id==='*'){send({op:'reqclear'});onReq([])}else{send({op:'reqdone',id:id});onReq(S.req.filter(r=>r.id!==id))}});
+$('orders').addEventListener('click',e=>{const b=e.target.closest('[data-done]');if(!b)return;const id=b.dataset.done;{const r=(S.req||[]).find(x=>x.id===id);if(r&&r.k==='s'&&r.i&&S.qty[r.i]>0)setQty(r.i,S.qty[r.i]-1)}if(id==='*'){send({op:'reqclear'});onReq([])}else{send({op:'reqdone',id:id});onReq(S.req.filter(r=>r.id!==id))}});
 $('tksend').onclick=()=>{
   if(!CURT)return;const x=CURT,id='r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   const r={id:id,w:ME>=0?ME:0,k:x.k,i:x.id,n:x.n,e:x.e||'',img:x.img||'',t:Date.now()};
@@ -752,7 +761,8 @@ function ticket(k,id){
   CURT=Object.assign({k:k},x);$('tksend').hidden=MODE==='local'||ME===GROWN;
   if(x.img)$('tke').innerHTML='<img src="img/'+esc(x.img)+'" alt="">';else if(x.sc)$('tke').innerHTML=scene(x,1);else $('tke').textContent=x.e;
   CUR=x.n;say(x.n);$('tkn').textContent=x.n;
-  if(k==='s')$('tkp').textContent='May I please have this snack?';
+  if(k==='s'&&S.qty[id]===0){$('tksend').hidden=true;$('tkp').textContent='All gone! Pick a different snack.';CUR='Sorry, the '+x.n+' is all gone. Pick a different snack!';try{speechSynthesis.cancel()}catch(e){}say(CUR)}
+  else if(k==='s')$('tkp').textContent='May I please have this snack?';
   else $('tkp').textContent=x.m?'Can we watch this next? We will drive about '+Math.max(10,Math.round(x.m/60*MPH/10)*10)+' miles while it plays.':'Can we watch this next?';
   $('tkov').hidden=false;$('tkok').focus();
 }
@@ -882,7 +892,17 @@ gu.addEventListener('contextmenu',e=>e.preventDefault());
 gu.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEd()}});
 $('aSc').innerHTML=Object.keys(CAT).map(c=>'<option>'+c+'</option>').join('');
 function rowsFor(list,custom){return list.map(x=>'<label class="row"><input type="checkbox" data-h="'+esc(x.id)+'"'+(S.hide[x.id]?'':' checked')+'>'+pic(x,'th')+'<span>'+esc(x.n)+'</span>'+(custom.indexOf(x)>=0?'<button type="button" class="x" data-del="'+esc(x.id)+'" aria-label="Remove '+esc(x.n)+'">✕</button>':'')+'</label>').join('')}
-function renderEd(){$('edS').innerHTML=rowsFor(snacks(),S.add.s);$('edM').innerHTML=rowsFor(movies(),S.add.m)}
+function renderQty(){
+  const el=$('qty');if(!el)return;const a=document.activeElement;if(a&&a.dataset&&a.dataset.qi!=null&&el.contains(a))return;
+  el.innerHTML=snacks().filter(x=>!S.hide[x.id]).map(x=>{const q=S.qty[x.id],t=q===undefined?'':q===0?'<small class="gone">All gone</small>':q<=2?'<small class="low">Running low</small>':'';
+    return '<div class="qrow">'+pic(x,'th')+'<b>'+esc(x.n)+t+'</b><button type="button" data-qd="-1" data-qid="'+esc(x.id)+'" aria-label="One less '+esc(x.n)+'">−</button><input type="number" inputmode="numeric" min="0" max="999" placeholder="–" data-qi="'+esc(x.id)+'" value="'+(q===undefined?'':q)+'" aria-label="How many '+esc(x.n)+'"><button type="button" data-qd="1" data-qid="'+esc(x.id)+'" aria-label="One more '+esc(x.n)+'">+</button></div>'}).join('');
+}
+function setQty(id,n){if(n===null)delete S.qty[id];else S.qty[id]=Math.max(0,Math.min(999,n));save();renderSnacks();renderQty();if(MODE==='db')put('trip/qty',{qty:S.qty})}
+$('qty').addEventListener('click',e=>{const b=e.target.closest('[data-qd]');if(!b)return;const id=b.dataset.qid,d=+b.dataset.qd,q=S.qty[id];
+  if(q===undefined){if(d<0)return;setQty(id,1)}else setQty(id,q+d);beep('tap');if(MODE!=='db')send({op:'qtyd',id:id,d:d})});
+$('qty').addEventListener('change',e=>{const i=e.target.closest('[data-qi]');if(!i)return;const id=i.dataset.qi,v=i.value.trim(),n=parseInt(v,10);
+  if(v===''||!isFinite(n)){setQty(id,null);if(MODE!=='db')send({op:'qty',id:id,n:null})}else{setQty(id,n);if(MODE!=='db')send({op:'qty',id:id,n:n})}i.blur();renderQty()});
+function renderEd(){renderQty();$('edS').innerHTML=rowsFor(snacks(),S.add.s);$('edM').innerHTML=rowsFor(movies(),S.add.m)}
 function openEd(){renderEd();renderOrders();pushUI();$('edov').hidden=false;const d=$('edov').querySelector('.ed');d.scrollTop=0;$('edh').focus({preventScroll:true})}
 function all(){renderSnacks();renderMovies();renderEd()}
 /* shared sync: on claude.ai it uses the artifact's database; on the family website it uses the site's own small server at /api/trip; otherwise it stays on this device */
@@ -924,7 +944,8 @@ function applyRemote(st){
   const A=st.add||{};S.add={s:(Array.isArray(A.s)?A.s:[]).map(cleanS).filter(Boolean),m:(Array.isArray(A.m)?A.m:[]).map(cleanM).filter(Boolean)};
   setFlags({quiet:st.quiet,shut:st.shut},true);
   setStars(st.stars,true);
-  onReq((Array.isArray(st.req)?st.req:[]).filter(r=>r&&r.id&&r.n).map(r=>({id:String(r.id),w:r.w|0,k:r.k==='m'?'m':r.k==='h'?'h':'s',n:String(r.n),e:String(r.e||''),img:/^[\w.-]+$/.test(r.img||'')?r.img:'',t:+r.t||0})));
+  S.qty={};if(st.qty&&typeof st.qty==='object')Object.keys(st.qty).forEach(k=>{const n=parseInt(st.qty[k],10);if(isFinite(n)&&n>=0)S.qty[String(k)]=Math.min(999,n)});
+  onReq((Array.isArray(st.req)?st.req:[]).filter(r=>r&&r.id&&r.n).map(r=>({id:String(r.id),w:r.w|0,k:r.k==='m'?'m':r.k==='h'?'h':'s',n:String(r.n),i:String(r.i||''),e:String(r.e||''),img:/^[\w.-]+$/.test(r.img||'')?r.img:'',t:+r.t||0})));
   save();progress();all();
 }
 async function poll(){
@@ -955,9 +976,10 @@ if(inClaude){
       db.doc('trip/state').onSnapshot(s=>{if(!s.exists)return;S.at=Math.min(ST.length-1,Math.max(0,s.data().at|0));save();progress()},fail);
       db.collection('hidden').onSnapshot(q=>{if(q.metadata&&q.metadata.fromCache&&!q.docs.length)return;const h={};q.docs.forEach(d=>{const x=d.data();if(x&&x.off)h[String(x.id||d.id)]=true});S.hide=h;save();all()},fail);
       db.collection('stars').onSnapshot(q=>{if(q.metadata&&q.metadata.fromCache&&!q.docs.length)return;const o={};q.docs.forEach(d=>{const v=d.data();if(v&&v.w!=null)o[v.w]=v.n|0});setStars(o,true)},fail);
+      db.doc('trip/qty').onSnapshot(q=>{if(!q.exists)return;const v=(q.data()||{}).qty||{};S.qty={};Object.keys(v).forEach(k=>{const n=parseInt(v[k],10);if(isFinite(n)&&n>=0)S.qty[k]=n});save();renderSnacks();renderQty()},fail);
       db.doc('trip/plan').onSnapshot(q=>{if(!q.exists)return;const v=q.data()||{};useDir(v.dir);S.plan=v.plan&&typeof v.plan==='object'?Object.assign({},v.plan):{};save();progress()},fail);
       db.doc('trip/flags').onSnapshot(s=>{if(!s.exists)return;const v=s.data()||{};setFlags({quiet:v.quiet,shut:v.shut},true)},fail);
-      db.collection('req').onSnapshot(q=>{if(q.metadata&&q.metadata.fromCache&&!q.docs.length)return;onReq(q.docs.map(d=>d.data()).filter(r=>r&&r.id&&r.n).sort((a,b)=>(a.t||0)-(b.t||0)).map(r=>({id:String(r.id),w:r.w|0,k:r.k==='m'?'m':r.k==='h'?'h':'s',n:String(r.n),e:String(r.e||''),img:/^[\w.-]+$/.test(r.img||'')?r.img:'',t:+r.t||0})))},fail);
+      db.collection('req').onSnapshot(q=>{if(q.metadata&&q.metadata.fromCache&&!q.docs.length)return;onReq(q.docs.map(d=>d.data()).filter(r=>r&&r.id&&r.n).sort((a,b)=>(a.t||0)-(b.t||0)).map(r=>({id:String(r.id),w:r.w|0,k:r.k==='m'?'m':r.k==='h'?'h':'s',n:String(r.n),i:String(r.i||''),e:String(r.e||''),img:/^[\w.-]+$/.test(r.img||'')?r.img:'',t:+r.t||0})))},fail);
       db.collection('custom').onSnapshot(q=>{if(q.metadata&&q.metadata.fromCache&&!q.docs.length)return;const a={s:[],m:[]};
         q.docs.map(d=>d.data()).filter(x=>x&&x.n&&x.id).sort((x,y)=>(x.t||0)-(y.t||0)).forEach(x=>{if(x.k==='m')a.m.push(cleanM(x));else a.s.push(cleanS(x))});
         S.add=a;save();all()},fail);

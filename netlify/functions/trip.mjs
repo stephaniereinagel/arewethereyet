@@ -73,7 +73,7 @@ const KEY = "state";
 const MAX_ITEMS = 60;
 const headers = { "content-type": "application/json", "cache-control": "no-store" };
 
-const blank = () => ({ at: 0, hide: {}, add: { s: [], m: [] }, req: [], stars: {}, quiet: false, shut: false, pos: null, dir: "out", plan: {}, t: 0 });
+const blank = () => ({ at: 0, hide: {}, add: { s: [], m: [] }, req: [], stars: {}, quiet: false, shut: false, pos: null, dir: "out", plan: {}, qty: {}, t: 0 });
 const str = (v, n = 80) => String(v == null ? "" : v).slice(0, n);
 const id = (v) => str(v, 40).replace(/[^\w-]/g, "");
 
@@ -126,8 +126,23 @@ function apply(st, o) {
     if (!it.id || !it.n) return;
     st.req = st.req.filter((x) => x.id !== it.id).concat(it).slice(-40);
   } else if (o.op === "reqdone") {
-    const k = id(o.id);
+    // marking a snack order done uses one up, if we are counting that snack
+    const k = id(o.id), r = st.req.find((x) => x.id === k);
+    if (r && r.k === "s" && r.i && st.qty[r.i] > 0) st.qty[r.i]--;
     st.req = st.req.filter((x) => x.id !== k);
+  } else if (o.op === "qty") {
+    // how many of a snack we have; blank means we are not counting it
+    const k = id(o.id);
+    if (!k) return;
+    const n = parseInt(o.n, 10);
+    if (o.n === null || o.n === "" || !Number.isFinite(n)) delete st.qty[k];
+    else st.qty[k] = Math.max(0, Math.min(999, n));
+  } else if (o.op === "qtyd") {
+    const k = id(o.id);
+    if (!k) return;
+    const d = o.d < 0 ? -1 : 1;
+    if (st.qty[k] === undefined) { if (d > 0) st.qty[k] = 1; }
+    else st.qty[k] = Math.max(0, Math.min(999, st.qty[k] + d));
   } else if (o.op === "reqclear") {
     st.req = [];
   } else if (o.op === "star") {
@@ -166,6 +181,7 @@ export default async (req) => {
   st.req = Array.isArray(st.req) ? st.req : [];
   st.stars = st.stars && typeof st.stars === "object" ? st.stars : {};
   st.plan = st.plan && typeof st.plan === "object" ? st.plan : {};
+  st.qty = st.qty && typeof st.qty === "object" ? st.qty : {};
   st.dir = st.dir === "home" ? "home" : "out";
 
   if (req.method === "GET") {

@@ -25,6 +25,7 @@ Press and hold the ⚙️ / "Grown-ups: hold" button (a single tap on the grown-
 - turn on **Quiet time** (every kid tablet shows a calm night screen and goes silent) or close the Snack Shack
 - pick the direction (To Mesa / Going home) and mark planned stops in the Trip plan
 - move the van: on the phone set to 🧑 Grown-up, the app checks the phone's location each time it's opened (and every 5 minutes while open), matches it to the route, and updates the van and time left on every tablet. You can also tap a stop to move it by hand.
+- keep count of each snack under **How many do we have?** (marking an order ✓ Done uses one up; at 0 the kids' tile says "All gone")
 - hide snacks or movies that ran out, or add new ones
 - turn talking and sounds on or off for that tablet
 - turn on **🔔 alerts** on the grown-up's phone: a notification for every snack, movie or potty request, even with the app closed. On iPhone this needs the Home Screen app (Share → Add to Home Screen, iOS 16.4+).
