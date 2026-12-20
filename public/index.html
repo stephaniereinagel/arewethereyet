@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Are We There Yet?</title>
-<meta name="claude:search" content="Are We There Yet? is a Christmas-themed kid-friendly road trip app for a long family drive from Gravette, Arkansas to Mesa, Arizona. Kids pick an animal buddy, tap big photo and picture buttons to ask for a snack or a potty break or pick a holiday movie from picture tiles that say their names out loud, play picture games like road trip bingo, a scavenger hunt, guess-what riddles, I spy, memory match, animal sounds, counting, drawing, logic puzzles like patterns, odd one out and picture sudoku, and play tic-tac-toe, a battleship-style sea battle or a reindeer race with each other across tablets, and count down to the next planned stop, tonight's hotel and the end of the trip in either direction, and follow a map of the route that can move along with a grown-up's phone location with fun facts at each stop. Snowy night sky, Christmas lights and a candy-cane progress road with a car moving toward Mesa. Grown-ups can move the car and hide or add snacks and movies, and those changes show on every device with the app open.">
+<meta name="claude:search" content="Are We There Yet? is a Christmas-themed kid-friendly road trip app for a long family drive from Gravette, Arkansas to Mesa, Arizona. Kids pick an animal buddy, tap big photo and picture buttons to ask for a snack or a potty break or pick a holiday movie from picture tiles that say their names out loud, play picture games like road trip bingo, a scavenger hunt, guess-what riddles, I spy, memory match, animal sounds, counting, drawing, logic puzzles like patterns, odd one out and picture sudoku, brain puzzles like a slide puzzle, Klotski, Sokoban, Tower of Hanoi, peg solitaire, lights out, ball and water sort and Mastermind, and play tic-tac-toe, a battleship-style sea battle or a reindeer race with each other across tablets, and count down to the next planned stop, tonight's hotel and the end of the trip in either direction, and follow a map of the route that can move along with a grown-up's phone location with fun facts at each stop. Snowy night sky, Christmas lights and a candy-cane progress road with a car moving toward Mesa. Grown-ups can move the car and hide or add snacks and movies, and those changes show on every device with the app open.">
 <meta name="theme-color" content="#0b2238">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -309,6 +309,92 @@ body.net nav{padding-bottom:calc(max(10px,env(safe-area-inset-bottom)) + 34px)}
 .swatch{width:200px;height:200px;width:min(220px,60vw);height:min(220px,60vw);aspect-ratio:1;border-radius:50%;margin:8px auto 14px;border:6px solid var(--line);box-shadow:0 8px 0 rgba(0,0,0,.12)}
 .spy h3{font-size:clamp(28px,6vw,40px);margin-bottom:16px}
 </style>
+<style>
+/* brain puzzles */
+.lvls{display:flex;gap:6px;flex-wrap:wrap}
+.lvls .ghost{min-height:44px;padding:8px 14px}
+.xtools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 0 10px}
+.xtools .ghost:disabled,.xtools .big:disabled{opacity:.4}
+.xstat{text-align:center;font-weight:800;color:var(--mute);margin:0 0 10px}
+.xmsg{text-align:center;font-weight:800;min-height:1.4em;margin:12px 0 0;font-size:18px}
+.hint{animation:glow 1s ease-in-out infinite alternate}
+@keyframes glow{from{box-shadow:0 0 0 4px #f2c14e}to{box-shadow:0 0 0 10px rgba(242,193,78,.35)}}
+.slide{position:relative;width:min(420px,86vw);aspect-ratio:1;margin:0 auto;background:var(--g);border:6px solid var(--ink);border-radius:20px;box-sizing:content-box}
+.slide button{position:absolute;width:calc(100% / var(--n));height:calc(100% / var(--n));border:3px solid var(--g);border-radius:16px;background:var(--c);color:#fff;font-family:Fredoka,system-ui,sans-serif;font-weight:700;font-size:min(calc(44vw / var(--n)),calc(190px / var(--n)));transition:left .14s,top .14s;box-shadow:inset 0 -6px 0 rgba(0,0,0,.22)}
+.slide button.home{box-shadow:inset 0 -6px 0 rgba(0,0,0,.22),inset 0 0 0 4px #f2c14e}
+.klot{width:min(340px,72vw);margin:0 auto 28px;position:relative}
+.kb{position:relative;aspect-ratio:4/5;background:#7a4a24;border:8px solid #4a2a12;border-bottom-color:#4a2a12;border-radius:16px 16px 6px 6px;touch-action:none;user-select:none;-webkit-user-select:none}
+.kdoor{position:absolute;left:calc(25% + 2px);width:calc(50% - 4px);bottom:-6px;height:12px;background:#2e9a4a;border-radius:4px;color:#fff;font-weight:800;font-size:13px;text-align:center;line-height:30px;height:30px;bottom:-30px;border-radius:0 0 12px 12px}
+.kp{position:absolute;padding:3px;box-sizing:border-box;transition:left .12s,top .25s;touch-action:none;cursor:grab}
+.kp span{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:12px;font-size:min(9vw,40px);box-shadow:inset 0 -5px 0 rgba(0,0,0,.25)}
+.kp.kbig span{background:#c8102e;font-size:min(20vw,92px)}
+.kp.ktall span{background:#1f6b3a}.kp.kwide span{background:#2f7fd6}.kp.ksmall span{background:#f2c14e}
+.kp.sel span{outline:4px solid #fff;outline-offset:-4px}
+.kp.hint span{animation:glow 1s ease-in-out infinite alternate}
+.kp.hint::after{content:attr(data-arrow);position:absolute;right:4px;top:4px;font-size:26px}
+.soko{display:grid;grid-template-columns:repeat(var(--w),minmax(0,1fr));width:min(calc(var(--w) * 62px),94vw);margin:0 auto 12px;touch-action:none;user-select:none;-webkit-user-select:none}
+.soko div{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:min(calc(70vw / var(--w)),40px)}
+.soko .sw{background:#9c3b2a;border:2px solid #7a2a1c;border-radius:4px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
+.soko .sf{background:var(--card);outline:1px solid var(--line)}
+.soko .sg{background:#fff3b0}
+:root[data-theme=dark] .soko .sg{background:#4a4010}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .soko .sg{background:#4a4010}}
+.soko .sst{opacity:.45}
+.soko .sbx.ok{filter:drop-shadow(0 0 6px #2e9a4a);transform:scale(.9)}
+.dpad{display:grid;grid-template-columns:repeat(3,72px);grid-template-rows:repeat(3,60px);gap:6px;justify-content:center}
+.dpad button{font-size:30px;padding:0;border-radius:18px}
+.dpad button:nth-child(1){grid-column:2;grid-row:1}.dpad button:nth-child(2){grid-column:1;grid-row:2}.dpad button:nth-child(3){grid-column:3;grid-row:2}.dpad button:nth-child(4){grid-column:2;grid-row:3}
+.hanoi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:640px;margin:0 auto}
+.hanoi button{position:relative;height:calc(90px + var(--n) * 30px);border:4px solid var(--line);border-radius:20px;background:var(--card);padding:0 4px 30px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.hanoi button.sel{border-color:#f2c14e}
+.hanoi button.hf,.hanoi button.ht{animation:glow 1s ease-in-out infinite alternate}
+.hanoi button.ht::before{content:"⬇️";position:absolute;top:4px;font-size:26px}
+.hanoi .pole{position:absolute;bottom:30px;left:calc(50% - 5px);width:10px;height:calc(100% - 64px);background:#8a5a2b;border-radius:5px 5px 0 0}
+.hanoi .base{position:absolute;bottom:6px;left:6px;right:6px;height:24px;background:#8a5a2b;border-radius:8px;font-style:normal;font-size:18px;line-height:24px}
+.hanoi .stack{display:flex;flex-direction:column-reverse;align-items:center;width:100%;position:relative}
+.hanoi .ring{display:block;height:26px;width:calc(18% + var(--w) * 13%);max-width:100%;background:var(--c);border-radius:13px;margin-top:3px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.25);position:relative}
+.hanoi .ring.up{position:absolute;top:8px;left:50%;transform:translateX(-50%)}
+.peg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;width:min(440px,90vw);margin:0 auto;padding:12px;background:#8a5a2b;border-radius:28px}
+.peg i{aspect-ratio:1}
+.peg button{aspect-ratio:1;border-radius:50%;border:0;padding:0;background:#4a2a12;box-shadow:inset 0 4px 6px rgba(0,0,0,.5)}
+.peg button.on{background:radial-gradient(circle at 35% 30%,#ff8a8a,#c8102e 55%,#7a0c1c);box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.peg button.sel{outline:4px solid #fff;outline-offset:2px;transform:scale(1.08)}
+.peg button.tg{background:#2e9a4a;box-shadow:inset 0 0 0 4px #b9f5c9}
+.lo{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px;width:min(440px,88vw);margin:0 auto;padding:14px;background:#0b2238;border-radius:24px}
+.lo button{aspect-ratio:1;border-radius:50% 50% 46% 46%;border:0;background:radial-gradient(circle at 40% 35%,#5a6478,#2a3242 70%);box-shadow:inset 0 -4px 0 rgba(0,0,0,.35)}
+.lo button.on{background:radial-gradient(circle at 40% 35%,#fff 0 12%,var(--b) 50%);box-shadow:0 0 22px var(--b),0 0 6px var(--b)}
+.lo.dark{background:#050c16}
+.sorts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 10px;max-width:640px;margin:0 auto}
+.tube{width:62px;height:calc(var(--cap) * 54px + 34px);border:4px solid #9fb4c8;border-top:0;border-radius:0 0 31px 31px;background:rgba(160,190,220,.18);display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start;padding:6px 0 4px;gap:4px;position:relative}
+.tube b{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.75) 0 12%,var(--c) 45%);box-shadow:inset 0 -4px 0 rgba(0,0,0,.2);flex:none;transition:transform .15s}
+.tube b.up{transform:translateY(-28px)}
+.tube.sel{border-color:#f2c14e}
+.tube.full{border-color:#2e9a4a}
+.tube.hf,.tube.ht{animation:glow 1s ease-in-out infinite alternate}
+.tube.ht::before{content:"⬇️";position:absolute;top:-30px;font-size:24px}
+.sorts.water .tube{gap:0;padding:0 0 4px;overflow:hidden}
+.sorts.water .tube b{width:100%;height:calc((100% - 34px) / var(--cap));border-radius:0;background:var(--c);box-shadow:none}
+.sorts.water .tube b.up{transform:none;filter:brightness(1.25)}
+.sorts.water .tube.sel{box-shadow:0 -10px 0 -2px #f2c14e}
+.mm{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0 auto 12px}
+.mrow{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:18px;background:var(--card);border:3px solid var(--line)}
+.mrow.secret{background:#0b2238;border-color:#0b2238}
+.mslot{width:min(60px,15vw);height:min(60px,15vw);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:min(36px,9vw);background:var(--g);border:4px solid transparent;padding:0;box-sizing:border-box}
+.mslot.hid{background:repeating-linear-gradient(45deg,#c8102e 0 8px,#e8384f 8px 16px)}
+.mslot.hid::before{content:"?";color:#fff;font-weight:800;font-family:Fredoka,system-ui,sans-serif}
+.mslot.rev{background:#fff}
+.mslot.gr{border-color:#2e9a4a;background:#e3f4e8}
+.mslot.yl{border-color:#e0a800;background:#fff3b0}
+.mrow.cur .mslot{border:3px dashed var(--line);background:var(--bg)}
+.mrow.cur .mslot.nx{border-color:var(--red)}
+.mfb{display:grid;grid-template-columns:repeat(2,14px);gap:4px;min-width:32px}
+.mfb.lbl{display:block;min-width:64px;font-weight:800;color:var(--mute);font-size:14px;text-align:center}
+.mrow.secret .mfb.lbl{font-size:28px}
+.mfb i,.mleg i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--line)}
+.mfb i.g,.mleg i.g{background:#2e9a4a}.mfb i.y,.mleg i.y{background:#e0a800}
+.mleg{text-align:center;font-weight:700;color:var(--mute);font-size:14px;margin:10px 0 0}
+.mleg .gr{color:#2e9a4a}.mleg .yl{color:#e0a800}
+</style>
   <section class="view" id="v-games" hidden>
     <div class="hd"><h2 class="xm">Game Time</h2><p>Pick a game to play!</p></div>
     <h3 class="cat f" style="color:var(--hred);margin-top:4px">Play together</h3>
@@ -330,6 +416,17 @@ body.net nav{padding-bottom:calc(max(10px,env(safe-area-inset-bottom)) + 34px)}
       <button data-g="pat" style="--c:#c8102e"><span>🧩</span>What Comes Next?</button>
       <button data-g="odd" style="--c:#1f6b3a"><span>🤔</span>Odd One Out</button>
       <button data-g="sud" style="--c:#2f7fd6"><span>🔲</span>Picture Sudoku</button>
+    </div>
+    <h3 class="cat f" style="color:#2f7fd6">Brain puzzles</h3>
+    <div class="gpick" id="gpick3">
+      <button data-g="slide" style="--c:#c8102e"><span>🔢</span>Slide Puzzle</button>
+      <button data-g="klot" style="--c:#8a5a2b"><span>🚪</span>Klotski</button>
+      <button data-g="soko" style="--c:#1f6b3a"><span>📦</span>Sokoban</button>
+      <button data-g="hanoi" style="--c:#7d4fc4"><span>🗼</span>Tower of Hanoi</button>
+      <button data-g="peg" style="--c:#e8742c"><span>📍</span>Peg Solitaire</button>
+      <button data-g="lights" style="--c:#a8790a"><span>💡</span>Lights Out</button>
+      <button data-g="sort" style="--c:#0f9ea3"><span>🧪</span>Ball Sort</button>
+      <button data-g="code" style="--c:#2f7fd6"><span>🔐</span>Mastermind</button>
     </div>
     <div id="game" style="scroll-margin-top:8px"></div>
   </section>
@@ -1037,6 +1134,7 @@ function renderGame(){
   if(MPR.includes(G.game)){document.querySelectorAll('.gpick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===G.game));renderMP($('game'));if(!MP.tm||MP.s&&MP.s.room!==G.game)mpTick();return}
   document.querySelectorAll('.gpick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===G.game));
   const el=$('game');
+  if(PZX[G.game]){const P=PZX[G.game];PL(G.game);if(!P.s)P.n();P.r(el);return}
   if(G.game==='bingo'){
     el.innerHTML='<div class="gbar"><p>Spot it out the window, then tap it!</p><div class="opts"><button class="ghost" data-gs="3" aria-pressed="'+(G.size===3)+'">Small card</button><button class="ghost" data-gs="4" aria-pressed="'+(G.size===4)+'">Big card</button><button class="ghost" data-gnew="1">New card</button></div></div><div class="bingo" style="--n:'+G.size+'">'+G.card.map((k,i)=>'<button class="bcell'+(G.marks[i]?' on':'')+'" data-b="'+i+'"><span class="e">'+SPOT[k][0]+'</span>'+SPOT[k][1]+'</button>').join('')+'</div>';
   }else if(G.game==='hunt'){
@@ -1085,10 +1183,16 @@ function setupPad(){
     cv.addEventListener('touchstart',T(dn),{passive:false});cv.addEventListener('touchmove',T(mv),{passive:false});cv.addEventListener('touchend',upf);cv.addEventListener('touchcancel',upf);
     cv.onmousedown=dn;cv.onmousemove=mv;cv.onmouseup=cv.onmouseleave=upf}
 }
-const pickGame=e=>{const b=e.target.closest('[data-g]');if(!b)return;G.game=b.dataset.g;gsave();renderGame();say({bingo:'Road trip bingo!',hunt:'Scavenger hunt!',guess:'Guess what I am!',spy:'I spy!',mem:'Memory! Find two that match.',ani:'Animal sounds!',cnt:'Let us count!',pad:'Drawing time!',pat:'What comes next? Look at the pattern!',odd:'Which one does not belong?',sud:'Picture sudoku! Every row, every column and every box needs one of each picture.',ttt:'Tic tac toe! Play with a friend.',bs:'Sea battle! Find the hidden boats.',race:'Reindeer race! Roll the dice and race to the Christmas tree.'}[G.game]);if(G.game==='ani'&&G.aniQuiz&&AQ)setTimeout(()=>say('Who says '+ANI[AQ.ans][2]),1200);if(G.game==='spy')say('I spy something '+SPY[G.spy%SPY.length][0]+'!');setTimeout(()=>{const g=$('game');try{g.scrollIntoView({behavior:'smooth',block:'start'})}catch(x){g.scrollIntoView(true)}},60)};
+const pickGame=e=>{const b=e.target.closest('[data-g]');if(!b)return;G.game=b.dataset.g;gsave();renderGame();say(PZX[G.game]?PZX[G.game].intro:{bingo:'Road trip bingo!',hunt:'Scavenger hunt!',guess:'Guess what I am!',spy:'I spy!',mem:'Memory! Find two that match.',ani:'Animal sounds!',cnt:'Let us count!',pad:'Drawing time!',pat:'What comes next? Look at the pattern!',odd:'Which one does not belong?',sud:'Picture sudoku! Every row, every column and every box needs one of each picture.',ttt:'Tic tac toe! Play with a friend.',bs:'Sea battle! Find the hidden boats.',race:'Reindeer race! Roll the dice and race to the Christmas tree.'}[G.game]);if(G.game==='ani'&&G.aniQuiz&&AQ)setTimeout(()=>say('Who says '+ANI[AQ.ans][2]),1200);if(G.game==='spy')say('I spy something '+SPY[G.spy%SPY.length][0]+'!');setTimeout(()=>{const g=$('game');try{g.scrollIntoView({behavior:'smooth',block:'start'})}catch(x){g.scrollIntoView(true)}},60)};
 $('gpick').addEventListener('click',pickGame);$('gpick2').addEventListener('click',pickGame);
 $('game').addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;const d=t.dataset;tapFx(t);
+  if(PZX[G.game]&&!MPR.includes(G.game)){const P=PZX[G.game],o=PL(G.game);
+    if(d.xl!=null){o.l=+d.xl;gsave();P.n();renderGame();say(P.h());return}
+    if(d.xa==='next'){o.l=Math.min(o.l+1,P.L-1);gsave();P.n();renderGame();say(P.h());return}
+    if(d.xa==='say'){say(P.h());return}
+    if(d.xa==='redo'){P.n(true);renderGame();say('Start over!');return}
+    P.c(d,t);return}
   if(d.gs){G.size=+d.gs;newCard();renderGame();return}
   if(d.gnew){newCard();renderGame();say('New card!');return}
   if(d.b!=null){const i=+d.b,before=wins();G.marks[i]=!G.marks[i];beep(G.marks[i]?'yes':'tap');gsave();renderGame();say(SPOT[G.card[i]][1]);if(wins()>before)setTimeout(()=>cheer('You did it!','BINGO!','🎉','Bingo! You got a whole row!'),500);return}
@@ -1140,6 +1244,243 @@ $('game').addEventListener('click',e=>{
     renderGame();return}
   if(d.sy){if(d.sy==='next'){let n;do{n=Math.floor(Math.random()*SPY.length)}while(n===G.spy%SPY.length);G.spy=n;gsave();renderGame()}say('I spy something '+SPY[G.spy%SPY.length][0]+'!')}
 });
+
+/* brain puzzles: slide, Klotski, Sokoban, Tower of Hanoi, peg jump, lights out, sort and Mastermind.
+   Each game: L (levels), intro, h() spoken help, n(same) new or restart, r(el) draw, c(d,t) taps. Levels and stars stay on the tablet. */
+const PZX={};
+if(!G.pzx||typeof G.pzx!=='object')G.pzx={};
+const PL=k=>{let o=G.pzx[k];if(!o||typeof o!=='object')o=G.pzx[k]={l:0,w:{}};if(!o.w||typeof o.w!=='object')o.w={};if(!(o.l>=0&&o.l<PZX[k].L))o.l=0;return o};
+const lvBar=(k,names)=>{const o=PL(k);return '<div class="lvls">'+names.map((n,i)=>'<button class="ghost" data-xl="'+i+'" aria-pressed="'+(o.l===i)+'">'+n+(o.w[i]?' ⭐':'')+'</button>').join('')+'</div>'};
+const xtools=(s,list)=>'<div class="xtools">'+list.map(a=>({say:'<button class="ghost" data-xa="say" aria-label="Say how to play">🔊</button>',undo:'<button class="ghost" data-xa="undo"'+(s.hist&&s.hist.length&&!s.won?'':' disabled')+'>↩️ Undo</button>',redo:'<button class="ghost" data-xa="redo">🔄 Start over</button>',help:'<button class="ghost" data-xa="help"'+(s.won?' disabled':'')+'>💡 Help</button>',new:'<button class="ghost" data-xa="new">🆕 New</button>'}[a])).join('')+(s.won?'<button class="big" data-xa="next">Next ▶</button>':'')+'</div>';
+const xmsg=t=>'<p class="xmsg" id="xmsg" aria-live="polite">'+(t||'')+'</p>';
+const setMsg=t=>{const m=$('xmsg');if(m)m.textContent=t||''};
+function xwin(k,emo,text,speech){const o=PL(k);o.w[o.l]=1;gsave();setTimeout(()=>cheer('You did it!',text,emo,speech),450)}
+const meEmo=()=>ME>=0&&ME!==GROWN?BUD[ME][0]:'🧝';
+const DIRW={'1,0':'right','-1,0':'left','0,1':'down','0,-1':'up'},ARW={'1,0':'➡️','-1,0':'⬅️','0,1':'⬇️','0,-1':'⬆️'};
+
+/* 1. Slide puzzle (the 15 puzzle): tiles slide into the empty space */
+const SLV=[['Easy',3,6],['Medium',3,150],['Hard',4,300]],SLC=['#c8102e','#1f6b3a','#2f7fd6','#a8790a'];
+PZX.slide={L:3,intro:'Slide puzzle! Put the numbers in order.',
+ h(){return 'Tap a tile next to the empty space to slide it. Put the numbers in order: 1, 2, 3, with the empty space at the very end.'},
+ n(same){const s=this.s;if(same&&s&&s.start){s.b=s.start.slice();s.m=0;s.won=false;return}
+  const o=PL('slide'),[,n,mix]=SLV[o.l],N=n*n,done=b=>b.every((v,i)=>v===(i+1)%N);let b,t=0;
+  do{b=[...Array(N).keys()].map(i=>(i+1)%N);let e=N-1,prev=-1;for(let i=0;i<mix;i++){const nb=[e-n,e+n,e%n?e-1:-1,(e+1)%n?e+1:-1].filter(x=>x>=0&&x<N&&x!==prev);const p=nb[Math.floor(Math.random()*nb.length)];b[e]=b[p];b[p]=0;prev=e;e=p}}while(done(b)&&++t<30);
+  this.s={n,b,start:b.slice(),m:0,won:false}},
+ r(el){const s=this.s,n=s.n;
+  el.innerHTML='<div class="gbar"><p>Put the numbers in order!</p>'+lvBar('slide',SLV.map(x=>x[0]))+'</div>'+xtools(s,['say','redo','new'])+'<div class="xstat" id="xst"></div><div class="slide" id="slb" style="--n:'+n+'">'+[...Array(n*n-1).keys()].map(i=>'<button data-xi="'+(i+1)+'" style="--c:'+SLC[Math.floor(i/n)]+'">'+(i+1)+'</button>').join('')+'</div>'+xmsg(s.won?'All in order! 🎉':'');
+  this.upd()},
+ upd(){const s=this.s,n=s.n,box=$('slb');if(!box)return;box.querySelectorAll('[data-xi]').forEach(b=>{const p=s.b.indexOf(+b.dataset.xi);b.style.left=(p%n)*100/n+'%';b.style.top=Math.floor(p/n)*100/n+'%';b.classList.toggle('home',p===+b.dataset.xi-1)});$('xst').textContent='Moves: '+s.m},
+ c(d,t){const s=this.s;if(d.xi==null||s.won)return;const n=s.n,p=s.b.indexOf(+d.xi),e=s.b.indexOf(0);
+  let st=0;if(Math.floor(p/n)===Math.floor(e/n))st=p>e?1:-1;else if(p%n===e%n)st=p>e?n:-n;
+  if(!st){beep('no');t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake');return}
+  for(let i=e;i!==p;i+=st){s.b[i]=s.b[i+st];s.m++}s.b[p]=0;beep('tap');this.upd();
+  if(s.b.every((v,i)=>v===(i+1)%(n*n))){s.won=true;renderGame();xwin('slide','🔢','All in order in '+s.m+' moves!','You did it! All the numbers are in order!')}}};
+
+/* 2. Klotski: slide the big reindeer block out the door at the bottom. 4 wide, 5 tall. Pieces [w,h,x,y]. */
+const KLV=[
+ [[2,2,1,1],[1,2,0,0],[1,2,3,0]],
+ [[2,2,1,1],[1,2,0,3],[2,1,0,0],[1,1,1,4]],
+ [[2,2,1,0],[1,2,0,1],[2,1,1,2],[1,1,0,3],[1,1,0,0]],
+ [[2,2,2,1],[1,2,0,3],[1,2,0,1],[2,1,2,3],[1,1,1,0],[1,1,1,2]],
+ [[2,2,2,0],[1,2,3,3],[1,2,2,2],[2,1,0,3],[2,1,0,0],[1,1,1,1],[1,1,1,2]],
+ [[2,2,0,0],[1,2,3,2],[1,2,0,2],[1,2,2,2],[2,1,0,4],[1,1,3,4],[1,1,3,0],[1,1,2,0]],
+ [[2,2,2,1],[1,2,3,3],[1,2,1,1],[1,2,0,2],[2,1,1,3],[2,1,2,0],[1,1,2,4],[1,1,0,4],[1,1,0,1]],
+ [[2,2,0,1],[1,2,3,2],[1,2,2,3],[1,2,2,0],[1,2,0,3],[2,1,0,0],[1,1,1,3],[1,1,3,4],[1,1,3,0],[1,1,1,4]],
+ [[2,2,2,1],[1,2,1,3],[1,2,0,0],[1,2,1,1],[1,2,0,2],[2,1,2,4],[1,1,2,3],[1,1,1,0],[1,1,3,3],[1,1,3,0]],
+ [[2,2,1,0],[1,2,0,3],[1,2,2,2],[1,2,0,1],[1,2,1,3],[2,1,2,4],[1,1,0,0],[1,1,3,2],[1,1,3,3],[1,1,1,2]],
+ [[1,2,0,0],[2,2,1,0],[1,2,3,0],[1,2,0,2],[2,1,1,2],[1,2,3,2],[1,1,1,3],[1,1,2,3],[1,1,0,4],[1,1,3,4]]];
+const kType=p=>p[0]===2&&p[1]===2?'big':p[0]===2?'wide':p[1]===2?'tall':'small',KEMO={big:'🦌',wide:'🛷',tall:'🎄',small:'🎁'};
+function kOcc(ps,skip){const g=new Uint8Array(20);ps.forEach((p,k)=>{if(k===skip)return;for(let j=0;j<p[1];j++)for(let i=0;i<p[0];i++)g[(p[3]+j)*4+p[2]+i]=1});return g}
+function kCan(ps,k,dx,dy){const[w,h,x,y]=ps[k],nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx+w>4||ny+h>5)return false;const g=kOcc(ps,k);for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(g[(ny+j)*4+nx+i])return false;return true}
+const kWon=ps=>ps.some(p=>p[0]===2&&p[1]===2&&p[2]===1&&p[3]===3);
+function kKey(ps){const g=Array(20).fill('.');ps.forEach(p=>{const c=kType(p)[0];for(let j=0;j<p[1];j++)for(let i=0;i<p[0];i++)g[(p[3]+j)*4+p[2]+i]=c});return g.join('')}
+function kHint(ps0){if(kWon(ps0))return null;const seen=new Set([kKey(ps0)]),D=[[1,0],[-1,0],[0,1],[0,-1]];let fr=[[ps0,null]];
+ while(fr.length){const nf=[];for(const[ps,first]of fr){const g=new Int8Array(20).fill(-1);ps.forEach((p,k)=>{for(let j=0;j<p[1];j++)for(let i=0;i<p[0];i++)g[(p[3]+j)*4+p[2]+i]=k});
+  for(let k=0;k<ps.length;k++){const[w,h,x,y]=ps[k];for(const[dx,dy]of D){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx+w>4||ny+h>5)continue;let ok=true;for(let j=0;j<h&&ok;j++)for(let i=0;i<w;i++){const v=g[(ny+j)*4+nx+i];if(v>=0&&v!==k){ok=false;break}}if(!ok)continue;
+   const n=ps.slice();n[k]=[w,h,nx,ny];const f=first||{k,dx,dy};if(w===2&&h===2&&nx===1&&ny===3)return f;const key=kKey(n);if(!seen.has(key)){seen.add(key);nf.push([n,f])}}}}fr=nf;if(seen.size>250000)return null}return null}
+PZX.klot={L:KLV.length,intro:'Klotski! Help the big reindeer slide out the door at the bottom.',
+ h(){return 'Slide the blocks with your finger. Blocks can only slide into empty spaces. Get the big reindeer out the door at the bottom!'},
+ n(){const o=PL('klot');this.s={p:KLV[o.l].map(q=>q.slice()),m:0,last:-1,won:false,hist:[],sel:-1,hint:null}},
+ r(el){const s=this.s,o=PL('klot');
+  el.innerHTML='<div class="gbar"><p>Get the big reindeer out the door!</p>'+lvBar('klot',KLV.map((_,i)=>i===KLV.length-1?'Classic':String(i+1)))+'</div>'+xtools(s,['say','undo','redo','help'])+'<div class="xstat" id="xst"></div><div class="klot"><div class="kb" id="klb">'+s.p.map((p,k)=>'<div class="kp k'+kType(p)+'" data-kp="'+k+'"><span>'+KEMO[kType(p)]+'</span></div>').join('')+'</div><div class="kdoor">EXIT ⬇️</div></div>'+xmsg(s.won?'The reindeer is free! 🎉':o.l===KLV.length-1?'This is the famous old puzzle. It takes over 80 moves!':'');
+  this.upd();this.wire()},
+ upd(){const s=this.s,b=$('klb');if(!b)return;b.querySelectorAll('[data-kp]').forEach(e=>{const k=+e.dataset.kp,[w,h,x,y]=s.p[k];e.style.left=x*25+'%';e.style.top=(s.won&&kType(s.p[k])==='big'?y+2:y)*20+'%';e.style.width=w*25+'%';e.style.height=h*20+'%';e.classList.toggle('sel',k===s.sel);const hn=s.hint&&s.hint.k===k;e.classList.toggle('hint',!!hn);e.dataset.arrow=hn?ARW[s.hint.dx+','+s.hint.dy]:''});
+  $('xst').textContent='Moves: '+s.m;const u=document.querySelector('[data-xa=undo]');if(u)u.disabled=!s.hist.length||s.won},
+ mv(k,dx,dy){const s=this.s;if(s.won||!kCan(s.p,k,dx,dy))return false;s.hist.push({p:s.p.map(q=>q.slice()),m:s.m,last:s.last});if(s.hist.length>300)s.hist.shift();
+  s.p[k][2]+=dx;s.p[k][3]+=dy;if(k!==s.last)s.m++;s.last=k;s.sel=k;s.hint=null;beep('tap');setMsg('');
+  if(kWon(s.p)){s.won=true;s.sel=-1;this.upd();setTimeout(()=>{renderGame();xwin('klot','🦌','The reindeer is free in '+s.m+' moves!','Hooray! The reindeer got out the door!')},500);return true}
+  this.upd();return true},
+ wire(){const b=$('klb'),me=this;let dr=null;if(!b)return;
+  b.onpointerdown=e=>{const s=me.s;if(s.won)return;const pe=e.target.closest('[data-kp]'),r=b.getBoundingClientRect();
+   if(!pe){if(s.sel<0)return;const cx=Math.floor((e.clientX-r.left)/r.width*4),cy=Math.floor((e.clientY-r.top)/r.height*5),[w,h,x,y]=s.p[s.sel];
+    let dx=cx<x?-1:cx>=x+w?1:0,dy=cy<y?-1:cy>=y+h?1:0;if(dx&&dy){if(Math.abs(cx-x)>Math.abs(cy-y))dy=0;else dx=0}if((dx||dy)&&!me.mv(s.sel,dx,dy))beep('no');return}
+   e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(z){}dr={k:+pe.dataset.kp,x:e.clientX,y:e.clientY};s.sel=dr.k;me.upd()};
+  b.onpointermove=e=>{if(!dr)return;e.preventDefault();const r=b.getBoundingClientRect(),cw=r.width/4,ch=r.height/5,dx=e.clientX-dr.x,dy=e.clientY-dr.y;
+   if(Math.abs(dx)>cw*.45&&Math.abs(dx)>=Math.abs(dy)){if(me.mv(dr.k,Math.sign(dx),0))dr.x+=Math.sign(dx)*cw}
+   else if(Math.abs(dy)>ch*.45&&Math.abs(dy)>Math.abs(dx)){if(me.mv(dr.k,0,Math.sign(dy)))dr.y+=Math.sign(dy)*ch}};
+  b.onpointerup=b.onpointercancel=()=>{dr=null}},
+ c(d){const s=this.s;if(d.xa==='undo'&&s.hist.length){const h=s.hist.pop();s.p=h.p;s.m=h.m;s.last=h.last;s.hint=null;s.sel=-1;beep('tap');this.upd();return}
+  if(d.xa==='help'){if(s.won)return;setMsg('Thinking… 🤔');setTimeout(()=>{if(this.s!==s||s.won)return;const h=kHint(s.p);if(!h){setMsg('Hmm, try Start over.');return}s.hint=h;s.sel=h.k;this.upd();const m='Try sliding the '+({big:'big reindeer',wide:'sled',tall:'tree',small:'present'}[kType(s.p[h.k])])+' '+DIRW[h.dx+','+h.dy]+'.';setMsg(m+' '+ARW[h.dx+','+h.dy]);say(m)},30)}}};
+
+/* 3. Sokoban: push every present onto a star. # wall, $ present, . star, * present on star, @ player, + player on star */
+const SKV=['#######\n#@ $ .#\n#######','######\n#@   #\n# $  #\n#    #\n#  . #\n######','#######\n#     #\n# @$  #\n##### #\n    #.#\n    ###','#######\n#  .  #\n#  $  #\n#.$@$.#\n#  $  #\n#  .  #\n#######','#######\n#.  # #\n# $   #\n#  @$ #\n#   . #\n#######','######\n#    #\n# #@ #\n# $* #\n# .* #\n#    #\n######','########\n#   #  #\n# $  $ #\n#  @   #\n## ##  #\n #.  . #\n #######','########\n#      #\n# .**$@#\n#      #\n#####  #\n    ####',' ####\n #  ###\n #  $ #\n # .$ #\n## ## #\n#  .@ #\n#     #\n#######','  #####\n###   #\n#.@$  #\n### $.#\n#.##$ #\n# # . ##\n#$ *$$.#\n#   .  #\n########'];
+function skParse(str){const rows=str.split('\n'),H=rows.length,W=Math.max(...rows.map(r=>r.length)),wall=new Uint8Array(W*H),goal=new Uint8Array(W*H),box=[];let p=0;
+ rows.forEach((r,y)=>{for(let x=0;x<W;x++){const c=r[x]||' ',i=y*W+x;if(c==='#')wall[i]=1;if('.*+'.includes(c))goal[i]=1;if('$*'.includes(c))box.push(i);if('@+'.includes(c))p=i}});
+ const inside=new Uint8Array(W*H),st=[p];inside[p]=1;while(st.length){const i=st.pop();for(const dd of[1,-1,W,-W]){const n=i+dd;if(n>=0&&n<W*H&&!wall[n]&&!inside[n]){inside[n]=1;st.push(n)}}}
+ return {W,H,wall,goal,inside,box,p}}
+const skWon=s=>s.box.every(b=>s.goal[b]);
+function skLive(s){if(s.live)return s.live;const W=s.W,live=new Uint8Array(s.W*s.H),q=[];for(let i=0;i<live.length;i++)if(s.goal[i]){live[i]=1;q.push(i)}
+ while(q.length){const m=q.pop();for(const dd of[1,-1,W,-W]){const n=m-dd,pl=n-dd;if(n>=0&&pl>=0&&n<live.length&&pl<live.length&&!s.wall[n]&&!s.wall[pl]&&!live[n]){live[n]=1;q.push(n)}}}return s.live=live}
+function skHint(s){const W=s.W,live=skLive(s),DD=[[1,1,0],[-1,-1,0],[W,0,1],[-W,0,-1]],key=(p,b)=>p+':'+b.slice().sort((a,c)=>a-c).join(',');const seen=new Set([key(s.p,s.box)]);let fr=[[s.p,s.box,null]];
+ while(fr.length){const nf=[];for(const[p,b,f]of fr){for(const[dd,dx,dy]of DD){const n=p+dd;if(s.wall[n])continue;const bi=b.indexOf(n);let nb=b;if(bi>=0){const m=n+dd;if(s.wall[m]||b.includes(m)||!live[m])continue;nb=b.slice();nb[bi]=m}const ff=f||{dx,dy};if(nb.every(x=>s.goal[x]))return ff;const k=key(n,nb);if(!seen.has(k)){seen.add(k);nf.push([n,nb,ff])}}}fr=nf;if(seen.size>400000)return null}return null}
+const skCorner=(s,b)=>!s.goal[b]&&((s.wall[b-1]||s.wall[b+1])&&(s.wall[b-s.W]||s.wall[b+s.W]));
+PZX.soko={L:SKV.length,intro:'Sokoban! Push every present onto a star.',
+ h(){return 'Push every present onto a star. You can push a present, but you can not pull it. Use the arrows, swipe, or tap where you want to go.'},
+ n(){const o=PL('soko');this.s=Object.assign(skParse(SKV[o.l]),{m:0,hist:[],won:false,hint:null})},
+ r(el){const s=this.s,me=meEmo();let cells='';
+  for(let i=0;i<s.W*s.H;i++){const bx=s.box.includes(i);cells+='<div data-sc="'+i+'" class="'+(s.wall[i]?'sw':s.inside[i]?'sf'+(s.goal[i]?' sg':''):'so')+'">'+(i===s.p?'<span class="sme">'+me+'</span>':bx?'<span class="sbx'+(s.goal[i]?' ok':'')+'">🎁</span>':s.goal[i]?'<span class="sst">⭐</span>':'')+'</div>'}
+  const left=s.box.filter(b=>!s.goal[b]).length,hd=s.hint&&s.hint.dx+','+s.hint.dy,pad=(dx,dy,a)=>'<button class="ghost'+(hd===dx+','+dy?' hint':'')+'" data-xa="go" data-dx="'+dx+'" data-dy="'+dy+'" aria-label="'+DIRW[dx+','+dy]+'">'+a+'</button>';
+  el.innerHTML='<div class="gbar"><p>Push every 🎁 onto a ⭐!</p>'+lvBar('soko',SKV.map((_,i)=>String(i+1)))+'</div>'+xtools(s,['say','undo','redo','help'])+'<div class="xstat">'+(s.won?'All presents on stars!':left+' to go · Moves: '+s.m)+'</div><div class="soko" id="skb" style="--w:'+s.W+';--h:'+s.H+'">'+cells+'</div><div class="dpad">'+pad(0,-1,'⬆️')+pad(-1,0,'⬅️')+pad(1,0,'➡️')+pad(0,1,'⬇️')+'</div>'+xmsg(this.msg);this.msg='';
+  const b=$('skb'),me2=this;let sw=null,skip=false;
+  b.onpointerdown=e=>{sw={x:e.clientX,y:e.clientY}};
+  b.onpointerup=e=>{if(!sw)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;sw=null;if(Math.max(Math.abs(dx),Math.abs(dy))>28){skip=true;Math.abs(dx)>Math.abs(dy)?me2.step(Math.sign(dx),0):me2.step(0,Math.sign(dy))}};
+  b.onclick=e=>{if(skip){skip=false;return}const c=e.target.closest('[data-sc]');if(c)me2.tap(+c.dataset.sc)}},
+ save(){const s=this.s;s.hist.push({p:s.p,box:s.box.slice(),m:s.m});if(s.hist.length>500)s.hist.shift()},
+ step(dx,dy){const s=this.s;if(s.won)return;const dd=dx+dy*s.W,n=s.p+dd;if(s.wall[n]){beep('no');return}const bi=s.box.indexOf(n);
+  if(bi>=0){const m=n+dd;if(s.wall[m]||s.box.includes(m)){beep('no');this.msg='That present is blocked.';renderGame();return}this.save();s.box[bi]=m;beep(s.goal[m]?'yes':'tap');if(skCorner(s,m)||!skLive(s)[m])this.msg='Oh no, that present is stuck! Tap Undo.'}else this.save();
+  s.p=n;s.m++;s.hint=null;if(skWon(s)){s.won=true;renderGame();xwin('soko','🎁','All the presents are on the stars!','You did it! Every present is on a star!');return}renderGame()},
+ tap(i){const s=this.s;if(s.won||!s.inside[i])return;const W=s.W,d=i-s.p;if([1,-1,W,-W].includes(d)){this.step(d===1?1:d===-1?-1:0,d===W?1:d===-W?-1:0);return}
+  if(s.box.includes(i)||s.wall[i])return;const prev=new Map([[s.p,-1]]),q=[s.p];while(q.length){const c=q.shift();if(c===i)break;for(const dd of[1,-1,W,-W]){const n=c+dd;if(!s.wall[n]&&!s.box.includes(n)&&!prev.has(n)){prev.set(n,c);q.push(n)}}}
+  if(!prev.has(i)){beep('no');return}let len=0;for(let c=i;c!==s.p;c=prev.get(c))len++;this.save();s.p=i;s.m+=len;s.hint=null;beep('tap');renderGame()},
+ c(d){const s=this.s;if(d.xa==='go'){this.step(+d.dx,+d.dy);return}
+  if(d.xa==='undo'&&s.hist.length){const h=s.hist.pop();s.p=h.p;s.box=h.box;s.m=h.m;s.hint=null;beep('tap');renderGame();return}
+  if(d.xa==='help'){const h=skHint(s);if(!h){this.msg='Uh oh, a present is stuck. Tap Undo!';say(this.msg);renderGame();return}s.hint=h;this.msg='Go '+DIRW[h.dx+','+h.dy]+' '+ARW[h.dx+','+h.dy];say('Try going '+DIRW[h.dx+','+h.dy]+'.');renderGame()}}};
+
+/* 4. Tower of Hanoi: move the stack to the star pole, never a big ring on a small one */
+const HNC=['#e0262f','#ff8a2f','#ffd23d','#2e9a4a','#2f6fe0','#8a4fd1'],PEGN=['left','middle','right'];
+function hNext(pegs,n,target){const pos=[];pegs.forEach((pg,i)=>pg.forEach(d=>pos[d]=i));const rec=(m,tg)=>{for(let d=m;d>=1;d--)if(pos[d]!==tg){const other=3-pos[d]-tg;return rec(d-1,other)||[pos[d],tg]}return null};return rec(n,target)}
+PZX.hanoi={L:5,intro:'Tower of Hanoi! Move all the rings to the star pole.',
+ h(){return 'Move all the rings to the pole with the star. Tap a pole to pick up its top ring, then tap another pole to put it down. Only one ring at a time, and never put a big ring on a smaller ring.'},
+ n(){const n=PL('hanoi').l+2;this.s={n,pegs:[[...Array(n).keys()].map(i=>n-i),[],[]],sel:-1,m:0,won:false,hint:null}},
+ r(el){const s=this.s,n=s.n,best=Math.pow(2,n)-1;
+  el.innerHTML='<div class="gbar"><p>Move every ring to the ⭐ pole!</p>'+lvBar('hanoi',[2,3,4,5,6].map(k=>k+' rings'))+'</div>'+xtools(s,['say','redo','help'])+'<div class="xstat">Moves: '+s.m+' · Fewest: '+best+'</div><div class="hanoi" style="--n:'+n+'">'+s.pegs.map((pg,i)=>'<button data-xi="'+i+'" class="'+(s.sel===i?'sel ':'')+(s.hint&&s.hint[0]===i?'hf ':'')+(s.hint&&s.hint[1]===i?'ht':'')+'" aria-label="'+PEGN[i]+' pole, '+pg.length+' rings"><i class="pole"></i>'+(s.sel===i&&pg.length?'<b class="ring up" style="--w:'+pg[pg.length-1]+';--c:'+HNC[pg[pg.length-1]-1]+'"></b>':'')+'<span class="stack">'+pg.map((d,j)=>s.sel===i&&j===pg.length-1?'':'<b class="ring" style="--w:'+d+';--c:'+HNC[d-1]+'"></b>').join('')+'</span><i class="base">'+(i===2?'⭐':'')+'</i></button>').join('')+'</div>'+xmsg(this.msg);this.msg=''},
+ c(d,t){const s=this.s;
+  if(d.xa==='help'){if(s.won)return;if(s.sel>=0)s.sel=-1;const h=hNext(s.pegs,s.n,2);s.hint=h;if(h){this.msg='Move the top ring from the '+PEGN[h[0]]+' pole to the '+PEGN[h[1]]+' pole.';say(this.msg)}renderGame();return}
+  if(d.xi==null||s.won)return;const i=+d.xi,pg=s.pegs[i];
+  if(s.sel<0){if(!pg.length){beep('no');return}s.sel=i;beep('tap');renderGame();return}
+  if(s.sel===i){s.sel=-1;renderGame();return}
+  const from=s.pegs[s.sel],ring=from[from.length-1];
+  if(pg.length&&pg[pg.length-1]<ring){beep('no');this.msg='A big ring can not go on a smaller ring!';say('Oops! A big ring can not go on top of a smaller ring.');renderGame();const b=document.querySelector('.hanoi [data-xi="'+i+'"]');if(b){b.classList.add('shake')}return}
+  from.pop();pg.push(ring);s.sel=-1;s.m++;s.hint=null;beep('tap');
+  if(s.pegs[2].length===s.n){s.won=true;renderGame();const best=Math.pow(2,s.n)-1;xwin('hanoi','🗼',s.m===best?'Perfect! '+s.m+' moves, the fewest possible!':'You moved the whole tower in '+s.m+' moves!',s.m===best?'Perfect! You did it in the fewest moves possible!':'You did it! The whole tower moved!');return}
+  renderGame()}};
+
+/* 5. Peg solitaire on the plus-shaped board: jump a peg over a neighbor into an empty hole; end with one peg */
+const PGV=(r,c)=>r>=0&&c>=0&&r<7&&c<7&&(r>=2&&r<=4||c>=2&&c<=4);
+const PGF=[];for(let r=0;r<7;r++)for(let c=0;c<7;c++)if(PGV(r,c)&&!(r===3&&c===3))PGF.push([r,c]);
+const PGL=[['Two pegs',[[3,1],[3,2]]],['Three pegs',[[3,1],[3,2],[2,3]]],['Cross',[[1,3],[2,2],[2,3],[2,4],[3,3],[4,3]]],['Plus',[[1,3],[2,3],[3,1],[3,2],[3,3],[3,4],[3,5],[4,3],[5,3]]],['Fireplace',[[0,2],[0,3],[0,4],[1,2],[1,3],[1,4],[2,2],[2,3],[2,4],[3,2],[3,4],[2,0],[2,1],[2,5],[2,6]]],['Pyramid',[[1,3],[2,2],[2,3],[2,4],[3,1],[3,2],[3,3],[3,4],[3,5],[4,0],[4,1],[4,2],[4,3],[4,4],[4,5],[4,6]]],['Arrow',[[0,3],[1,2],[1,3],[1,4],[2,1],[2,2],[2,3],[2,4],[2,5],[3,3],[4,3],[5,2],[5,3],[5,4],[6,2],[6,3],[6,4]]],['Diamond',[[0,3],[1,2],[1,3],[1,4],[2,1],[2,2],[2,3],[2,4],[2,5],[3,0],[3,1],[3,2],[3,4],[3,5],[3,6],[4,1],[4,2],[4,3],[4,4],[4,5],[5,2],[5,3],[5,4],[6,3]]],['Full board',PGF]];
+function pgJumps(set,from){const r=Math.floor(from/7),c=from%7,out=[];for(const[dr,dc]of[[0,1],[0,-1],[1,0],[-1,0]]){const m=(r+dr)*7+c+dc,t=(r+2*dr)*7+c+2*dc;if(PGV(r+2*dr,c+2*dc)&&set.has(m)&&!set.has(t))out.push([from,m,t])}return out}
+function pgAny(set){for(const p of set)if(pgJumps(set,p).length)return true;return false}
+function pgHint(set0){const memo=new Set();let nodes=0;const rec=set=>{if(set.size===1)return [];const k=[...set].sort((a,b)=>a-b).join(',');if(memo.has(k)||++nodes>250000)return null;
+  for(const p of set)for(const j of pgJumps(set,p)){const n=new Set(set);n.delete(j[0]);n.delete(j[1]);n.add(j[2]);const r=rec(n);if(r)return [j].concat(r)}memo.add(k);return null};const r=rec(set0);return r&&r.length?r[0]:null}
+PZX.peg={L:PGL.length,intro:'Peg jump! Jump the pegs until only one is left.',
+ h(){return 'Tap a peg, then tap an empty hole two spaces away. The peg jumps over its neighbor, and the one it jumps over comes off the board. Try to end with just one peg!'},
+ n(){const o=PL('peg');this.s={set:new Set(PGL[o.l][1].map(([r,c])=>r*7+c)),sel:-1,hist:[],won:false,hint:null}},
+ r(el){const s=this.s,o=PL('peg'),tg=s.sel>=0?pgJumps(s.set,s.sel).map(j=>j[2]):[];let cells='';
+  for(let i=0;i<49;i++){const r=Math.floor(i/7),c=i%7;if(!PGV(r,c)){cells+='<i></i>';continue}const on=s.set.has(i);cells+='<button data-xi="'+i+'" class="'+(on?'on':'')+(i===s.sel?' sel':'')+(tg.includes(i)?' tg':'')+(s.hint&&(s.hint[0]===i||s.hint[2]===i)?' hint':'')+'" aria-label="'+(on?'peg':'empty hole')+'"></button>'}
+  el.innerHTML='<div class="gbar"><p>'+PGL[o.l][0]+': end with one peg!</p>'+lvBar('peg',PGL.map((_,i)=>String(i+1)))+'</div>'+xtools(s,['say','undo','redo','help'])+'<div class="xstat">Pegs left: '+s.set.size+'</div><div class="peg">'+cells+'</div>'+xmsg(this.msg);this.msg=''},
+ c(d,t){const s=this.s;
+  if(d.xa==='undo'&&s.hist.length){s.set=s.hist.pop();s.sel=-1;s.hint=null;beep('tap');renderGame();return}
+  if(d.xa==='help'){const h=pgHint(s.set);s.sel=-1;if(!h){this.msg='There is no way to get to one peg from here. Tap Undo!';say(this.msg);s.hint=null}else{s.hint=h;s.sel=h[0];this.msg='Jump the glowing peg into the glowing hole.';say(this.msg)}renderGame();return}
+  if(d.xi==null||s.won)return;const i=+d.xi;
+  if(s.set.has(i)){s.sel=s.sel===i?-1:i;beep('tap');renderGame();return}
+  if(s.sel<0){beep('no');this.msg='Tap a peg first.';renderGame();return}
+  const j=pgJumps(s.set,s.sel).find(x=>x[2]===i);if(!j){beep('no');this.msg='A peg jumps over one neighbor into an empty hole right behind it.';s.sel=-1;renderGame();return}
+  s.hist.push(new Set(s.set));s.set.delete(j[0]);s.set.delete(j[1]);s.set.add(j[2]);s.sel=-1;s.hint=null;beep('yes');
+  if(s.set.size===1){s.won=true;renderGame();const mid=s.set.has(24);xwin('peg','📍',mid?'Just one peg, right in the middle!':'Just one peg left!',mid?'Wow! One peg left, right in the middle!':'You did it! Only one peg left!');return}
+  if(!pgAny(s.set)){beep('no');this.msg='No more jumps! '+s.set.size+' pegs left. Tap Undo or Start over.';say('No more jumps! '+s.set.size+' pegs left. Try again!')}
+  renderGame()}};
+
+/* 6. Lights Out: tapping a bulb flips it and its neighbors; turn them all off */
+const LOV=[['Tiny',3,1,1],['Easy',3,2,3],['Medium',4,4,6],['Hard',5,7,10]],LOC=['#ff3b4e','#3ddc6a','#ffd23d','#4aa3ff','#ff8a2f','#c77dff'];
+PZX.lights={L:4,intro:'Lights out! Turn off all the Christmas lights for bedtime.',
+ h(){return 'Tapping a light flips it, and the lights next to it flip too. Turn off every light!'},
+ n(same){const s=this.s;if(same&&s&&s.start){s.on=s.start.on.slice();s.sol=new Set(s.start.sol);s.m=0;s.won=false;s.hint=-1;return}
+  const[,n,lo,hi]=LOV[PL('lights').l];let on,sol;do{on=Array(n*n).fill(false);sol=new Set();const k=lo+Math.floor(Math.random()*(hi-lo+1));for(const i of shuffle([...Array(n*n).keys()]).slice(0,k)){this.flip(on,n,i);sol.add(i)}}while(on.every(x=>!x));
+  this.s={n,on,sol,start:{on:on.slice(),sol:new Set(sol)},m:0,won:false,hint:-1}},
+ flip(on,n,i){const r=Math.floor(i/n),c=i%n;[[0,0],[1,0],[-1,0],[0,1],[0,-1]].forEach(([dr,dc])=>{const R=r+dr,C=c+dc;if(R>=0&&C>=0&&R<n&&C<n)on[R*n+C]=!on[R*n+C]})},
+ r(el){const s=this.s,left=s.on.filter(Boolean).length;
+  el.innerHTML='<div class="gbar"><p>Turn off every light!</p>'+lvBar('lights',LOV.map(x=>x[0]))+'</div>'+xtools(s,['say','redo','help','new'])+'<div class="xstat">'+(s.won?'Lights out! 🌙':'Lights on: '+left+' · Taps: '+s.m)+'</div><div class="lo'+(s.won?' dark':'')+'" style="--n:'+s.n+'">'+s.on.map((v,i)=>'<button data-xi="'+i+'" class="'+(v?'on':'')+(s.hint===i?' hint':'')+'" style="--b:'+LOC[i%LOC.length]+'" aria-label="'+(v?'light on':'light off')+'"></button>').join('')+'</div>'+xmsg(s.won?'Good night! 😴':'')},
+ c(d){const s=this.s;if(d.xa==='help'){if(s.won)return;s.hint=[...s.sol][0];say('Try tapping the light with the circle.');renderGame();return}
+  if(d.xa==='new'){this.n();renderGame();return}
+  if(d.xi==null||s.won)return;const i=+d.xi;this.flip(s.on,s.n,i);if(s.sol.has(i))s.sol.delete(i);else s.sol.add(i);s.m++;s.hint=-1;beep('tap');
+  if(s.on.every(x=>!x)){s.won=true;renderGame();xwin('lights','🌙','All the lights are off in '+s.m+' taps!','Lights out! Good night!');return}renderGame()}};
+
+/* 7. Ball sort / water sort: get each color into its own tube */
+const SRV=[[2,3,4],[3,3,5],[3,4,5],[4,4,6],[5,4,7],[6,4,8],[7,4,9]],SRC=[['#e0262f','red'],['#2f6fe0','blue'],['#2e9a4a','green'],['#ffd23d','yellow'],['#8a4fd1','purple'],['#ff8a2f','orange'],['#ff7eb6','pink']];
+const srTop=t=>t[t.length-1],srRun=t=>{let k=1;while(k<t.length&&t[t.length-1-k]===srTop(t))k++;return k};
+const srDone=(t,cap)=>t.every(x=>!x.length||x.length===cap&&x.every(v=>v===x[0]));
+function srCan(t,a,b,cap){return a!==b&&t[a].length&&t[b].length<cap&&(!t[b].length||srTop(t[b])===srTop(t[a]))}
+function srDo(t,a,b,cap,water){const n=water?Math.min(srRun(t[a]),cap-t[b].length):1;for(let i=0;i<n;i++)t[b].push(t[a].pop())}
+function srSolve(t0,cap,water,limit){const seen=new Set();let nodes=0;const key=t=>t.map(x=>x.join('')).sort().join('|');
+ const rec=t=>{if(srDone(t,cap))return [];const k=key(t);if(seen.has(k)||++nodes>limit)return null;seen.add(k);const mv=[];
+  for(let a=0;a<t.length;a++){const A=t[a];if(!A.length||A.length===cap&&A.every(v=>v===A[0]))continue;const mono=A.every(v=>v===A[0]);
+   let em=false;for(let b=0;b<t.length;b++){if(!srCan(t,a,b,cap))continue;if(!t[b].length){if(mono||em)continue;em=true}mv.push([a,b,t[b].length?0:1])}}
+  mv.sort((x,y)=>x[2]-y[2]);
+  for(const[a,b]of mv){const n=t.map(x=>x.slice());srDo(n,a,b,cap,water);const r=rec(n);if(r)return [[a,b]].concat(r)}return null};
+ return rec(t0.map(x=>x.slice()))}
+PZX.sort={L:SRV.length,intro:'Color sort! Put each color in its own tube.',
+ h(){return 'Tap a tube to pick up the top '+(G.pzWater?'water':'ball')+', then tap another tube to put it there. It can only go on the same color, or in an empty tube. Fill each tube with just one color!'},
+ n(same){const s=this.s;if(same&&s&&s.start){s.t=s.start.map(x=>x.slice());s.sel=-1;s.hist=[];s.won=false;s.hint=null;s.m=0;return}
+  const[nc,cap,nt]=SRV[PL('sort').l],water=!!G.pzWater;let t,tries=0;
+  do{const all=shuffle([].concat(...[...Array(nc).keys()].map(c=>Array(cap).fill(c))));t=[...Array(nt).keys()].map(i=>i<nc?all.slice(i*cap,i*cap+cap):[]);
+   if(t.some(x=>x.length&&x.every(v=>v===x[0])))continue;if(srSolve(t,cap,water,30000))break}while(++tries<40);
+  this.s={t,cap,water,start:t.map(x=>x.slice()),sel:-1,hist:[],won:false,hint:null,m:0}},
+ r(el){const s=this.s;
+  el.innerHTML='<div class="gbar"><p>One color in each tube!</p><div class="opts"><button class="ghost" data-xa="bw" data-v="0" aria-pressed="'+!G.pzWater+'">🔴 Balls</button><button class="ghost" data-xa="bw" data-v="1" aria-pressed="'+!!G.pzWater+'">💧 Water</button></div>'+lvBar('sort',SRV.map((_,i)=>String(i+1)))+'</div>'+xtools(s,['say','undo','redo','help','new'])+'<div class="xstat">Moves: '+s.m+'</div><div class="sorts'+(s.water?' water':'')+'" style="--cap:'+s.cap+'">'+s.t.map((tb,i)=>'<button data-xi="'+i+'" class="tube'+(s.sel===i?' sel':'')+(s.hint&&s.hint[0]===i?' hf':'')+(s.hint&&s.hint[1]===i?' ht':'')+(tb.length===s.cap&&tb.every(v=>v===tb[0])?' full':'')+'" aria-label="Tube '+(i+1)+(tb.length?', top is '+SRC[srTop(tb)][1]:', empty')+'">'+tb.map((v,j)=>'<b class="'+(s.sel===i&&(s.water?j>=tb.length-srRun(tb):j===tb.length-1)?'up':'')+'" style="--c:'+SRC[v][0]+'"></b>').join('')+'</button>').join('')+'</div>'+xmsg(this.msg);this.msg=''},
+ c(d){const s=this.s;
+  if(d.xa==='bw'){G.pzWater=d.v==='1';gsave();this.n();renderGame();say(G.pzWater?'Water sort! Pour the colors.':'Ball sort!');return}
+  if(d.xa==='new'){this.n();renderGame();return}
+  if(d.xa==='undo'&&s.hist.length){s.t=s.hist.pop();s.sel=-1;s.hint=null;s.m=Math.max(0,s.m-1);beep('tap');renderGame();return}
+  if(d.xa==='help'){if(s.won)return;s.sel=-1;const ck=JSON.stringify(s.t);if(!s.plan||s.planKey!==ck){s.plan=srSolve(s.t,s.cap,s.water,60000);s.planKey=ck}const p=s.plan;if(!p||!p.length){this.msg='Uh oh, it is stuck. Tap Undo!';say(this.msg);s.hint=null}else{s.hint=p[0];this.msg='Move from the glowing tube to the tube with the arrow.';say('Move from the glowing tube to the tube with the arrow.')}renderGame();return}
+  if(d.xi==null||s.won)return;const i=+d.xi;
+  if(s.sel<0){if(!s.t[i].length){beep('no');return}if(s.t[i].length===s.cap&&s.t[i].every(v=>v===s.t[i][0])){beep('tap');say('That tube is all done!');return}s.sel=i;beep('tap');say(SRC[srTop(s.t[i])][1]);renderGame();return}
+  if(s.sel===i){s.sel=-1;renderGame();return}
+  if(!srCan(s.t,s.sel,i,s.cap)){beep('no');this.msg=s.t[i].length>=s.cap?'That tube is full.':'It has to go on the same color, or in an empty tube.';s.sel=-1;renderGame();return}
+  const pre=JSON.stringify(s.t),pm=s.plan&&s.planKey===pre&&s.plan[0];s.hist.push(s.t.map(x=>x.slice()));srDo(s.t,s.sel,i,s.cap,s.water);if(pm&&pm[0]===s.sel&&pm[1]===i){s.plan.shift();s.planKey=JSON.stringify(s.t)}else s.plan=null;s.sel=-1;s.m++;s.hint=null;beep(s.t[i].length===s.cap&&s.t[i].every(v=>v===s.t[i][0])?'yes':'tap');
+  if(srDone(s.t,s.cap)){s.won=true;renderGame();xwin('sort','🧪','Every color has its own tube!','You did it! All the colors are sorted!');return}renderGame()}};
+
+/* 8. Mastermind: find the secret picture code from clues */
+const MMP=[['🎄','tree'],['⛄','snowman'],['🦌','reindeer'],['🎁','present'],['⭐','star'],['🔔','bell']],MMV=[['Easy',3,4,false,true,8],['Medium',4,5,false,false,10],['Hard',4,6,true,false,10]];
+function mmMark(code,g){const n=code.length,res=Array(n).fill(0),left={};code.forEach((c,i)=>{if(g[i]===c)res[i]=2;else left[c]=(left[c]||0)+1});g.forEach((c,i)=>{if(res[i]!==2&&left[c]){res[i]=1;left[c]--}});return res}
+PZX.code={L:3,intro:'Mastermind! Can you crack the secret picture code?',
+ h(){const v=MMV[PL('code').l];return 'Santa hid a secret code of '+v[1]+' pictures. Pick pictures and tap Check. '+(v[4]?'A green ring means right picture, right spot. A yellow ring means that picture is in the code, but in a different spot.':'Green dots tell how many pictures are in the right spot. Yellow dots tell how many are in the code but in the wrong spot.')+(v[3]?' The same picture can be used more than once.':'')},
+ n(){const v=MMV[PL('code').l],[,len,np,rep]=v,pics=[...Array(np).keys()];this.s={v,code:rep?[...Array(len)].map(()=>Math.floor(Math.random()*np)):shuffle(pics).slice(0,len),rows:[],cur:Array(len).fill(-1),won:false,lost:false}},
+ r(el){const s=this.s,[,len,np,,easy,max]=s.v,over=s.won||s.lost;
+  const slot=(k,cls,attr)=>'<span class="mslot '+(cls||'')+'"'+(attr||'')+'>'+(k>=0?MMP[k][0]:'')+'</span>';
+  const fb=(m)=>{const g=m.filter(x=>x===2).length,y=m.filter(x=>x===1).length;return '<span class="mfb" aria-label="'+g+' right spot, '+y+' wrong spot">'+'<i class="g"></i>'.repeat(g)+'<i class="y"></i>'.repeat(y)+'<i></i>'.repeat(len-g-y)+'</span>'};
+  el.innerHTML='<div class="gbar"><p>Crack the secret code!</p>'+lvBar('code',MMV.map(x=>x[0]))+'</div>'+xtools(s,['say','new'])+'<div class="mm" style="--len:'+len+'">'
+   +'<div class="mrow secret">'+s.code.map(k=>over?slot(k,'rev'):slot(-1,'hid')).join('')+'<span class="mfb lbl">'+(over?(s.won?'🎉':'🔓'):'🔒')+'</span></div>'
+   +s.rows.map(r=>'<div class="mrow">'+r.g.map((k,i)=>slot(k,easy?['','yl','gr'][r.m[i]]:'')).join('')+(easy?'<span class="mfb"></span>':fb(r.m))+'</div>').join('')
+   +(over?'':'<div class="mrow cur">'+s.cur.map((k,i)=>'<button class="mslot'+(k<0&&s.cur.indexOf(-1)===i?' nx':'')+'" data-xa="clr" data-v="'+i+'" aria-label="'+(k>=0?MMP[k][1]+'. Tap to clear':'empty')+'">'+(k>=0?MMP[k][0]:'')+'</button>').join('')+'<span class="mfb lbl">'+(max-s.rows.length)+' left</span></div>')
+   +'</div>'+(over?'<div class="xtools"><button class="big" data-xa="new">Play again</button></div>':'<div class="pal">'+MMP.slice(0,np).map((p,k)=>'<button data-xa="pick" data-v="'+k+'" aria-label="'+p[1]+'">'+p[0]+'</button>').join('')+'</div><div class="xtools"><button class="ghost" data-xa="back">⌫ Erase</button><button class="big" data-xa="check"'+(s.cur.includes(-1)?' disabled':'')+'>✔️ Check</button></div>')
+   +'<p class="mleg">'+(easy?'<b class="gr">◯</b> right picture, right spot · <b class="yl">◯</b> in the code, different spot':'<i class="g"></i> right picture, right spot · <i class="y"></i> in the code, wrong spot')+'</p>'+xmsg(this.msg);this.msg='';
+  const rs=el.querySelectorAll('.mrow');if(over||rs.length>4){const last=over?rs[0]:rs[rs.length-1];setTimeout(()=>{try{last.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(x){}},30)}},
+ c(d){const s=this.s,[,len,,,easy,max]=s.v;
+  if(d.xa==='new'){this.n();renderGame();say('New secret code!');return}
+  if(s.won||s.lost)return;
+  if(d.xa==='pick'){const i=s.cur.indexOf(-1);if(i<0){beep('no');return}s.cur[i]=+d.v;beep('tap');say(MMP[+d.v][1]);renderGame();return}
+  if(d.xa==='clr'){s.cur[+d.v]=-1;beep('tap');renderGame();return}
+  if(d.xa==='back'){for(let i=len-1;i>=0;i--)if(s.cur[i]>=0){s.cur[i]=-1;break}beep('tap');renderGame();return}
+  if(d.xa==='check'){if(s.cur.includes(-1))return;const m=mmMark(s.code,s.cur);s.rows.push({g:s.cur.slice(),m});const g=m.filter(x=>x===2).length,y=m.filter(x=>x===1).length,guess=s.cur.slice();s.cur=Array(len).fill(-1);
+   if(g===len){s.won=true;renderGame();xwin('code','🔓','You cracked the code in '+s.rows.length+(s.rows.length>1?' tries!':' try!'),'You cracked the secret code!');return}
+   if(s.rows.length>=max){s.lost=true;beep('no');this.msg='Out of tries! Here was the secret code.';renderGame();say('Out of tries! The secret code was '+s.code.map(k=>MMP[k][1]).join(', ')+'.');return}
+   beep(g||y?'yes':'tap');
+   if(easy){const parts=guess.map((k,i)=>m[i]===2?'The '+MMP[k][1]+' is in the right spot!':m[i]===1?'The '+MMP[k][1]+' is in the code, but in a different spot.':'No '+MMP[k][1]+'.');say(parts.join(' '))}
+   else say(g+' in the right spot. '+y+' in the wrong spot.');
+   renderGame()}}};
+$('gpick3').addEventListener('click',pickGame);
+
 useDir(S.dir);showBud();renderOrders();renderStars();
 renderSnacks();renderMovies();progress();go(location.hash.slice(1));
 if(ME<0)setTimeout(pickBud,700);
